@@ -113,6 +113,18 @@ class ReviewSerializer(serializers.ModelSerializer):
         value = value.strip()
         if not value:
             raise serializers.ValidationError("Yorum boş olamaz.")
+
+        # Yasaklı kelime ve spam kontrolü (madde 6).
+        from moderation.checks import comment_problem
+
+        request = self.context.get("request")
+        problem = comment_problem(
+            value,
+            user=getattr(request, "user", None),
+            exclude_review_id=getattr(self.instance, "pk", None),
+        )
+        if problem:
+            raise serializers.ValidationError(problem)
         return value
 
     def validate(self, attrs):

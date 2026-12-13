@@ -89,7 +89,7 @@ class StatsTests(APITestCase):
             "total_site_visits": 1,
             "total_restaurant_clicks": 3,
             "total_registered_users": 2,  # pasif hesap da sayılır
-            "sponsored_restaurants": None,  # sponsor sistemi henüz yok
+            "sponsored_restaurants": 0,  # gerçek kayıtlardan; henüz sponsor yok
         })
 
     def test_per_restaurant_clicks(self):

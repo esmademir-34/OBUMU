@@ -1,4 +1,4 @@
-from django.db.models import Count, IntegerField, OuterRef, Subquery
+from django.db.models import Count, Exists, IntegerField, OuterRef, Subquery
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from rest_framework import generics
@@ -25,6 +25,7 @@ def count_of(model, field="restaurant"):
 def restaurants_with_counts():
     """Aktif restoranlar + favorites_count, click_count; saatler önceden yüklü."""
     from favorites.models import Favorite
+    from promotions.models import Sponsorship
     from stats.models import RestaurantClick
 
     return (
@@ -32,6 +33,9 @@ def restaurants_with_counts():
         .annotate(
             favorites_count=count_of(Favorite),
             click_count=count_of(RestaurantClick),
+            # "Sponsorlu" etiketi için; sıralamaya ve puana etkisi yoktur (madde 11).
+            is_sponsored=Exists(Sponsorship.objects.filter(
+                restaurant=OuterRef("pk"), is_active=True)),
         )
         .prefetch_related("hours")
     )

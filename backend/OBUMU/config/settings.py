@@ -71,6 +71,8 @@ INSTALLED_APPS = [
     'stats',
     'audit',
     'business',
+    'moderation',
+    'promotions',
 ]
 
 

@@ -19,7 +19,7 @@ def recalculate_restaurant_rating(restaurant_id):
     """Restoran puanı = yorumların (5 kategori ortalamasının) ortalaması."""
     score_sum = sum((F(name) for name, _ in SCORE_FIELDS[1:]), F(SCORE_FIELDS[0][0]))
 
-    stats = Review.objects.filter(restaurant_id=restaurant_id).aggregate(
+    stats = Review.objects.filter(restaurant_id=restaurant_id, is_removed=False).aggregate(
         total=Count("id"),
         average=Avg(score_sum * 1.0 / len(SCORE_FIELDS)),
     )

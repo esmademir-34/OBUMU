@@ -55,6 +55,9 @@ class RestaurantSerializer(serializers.ModelSerializer):
         if hasattr(instance, 'click_count'):
             data['click_count'] = instance.click_count
 
+        if hasattr(instance, 'is_sponsored'):
+            data['is_sponsored'] = instance.is_sponsored
+
         # Yapılandırılmış çalışma saatleri ve şu anki durum (saat yoksa null).
         hours = list(instance.hours.all())
         data['hours'] = [

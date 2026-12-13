@@ -265,7 +265,7 @@ class PublicProfileView(APIView):
             (F(name) for name, _ in SCORE_FIELDS[1:]), F(SCORE_FIELDS[0][0])
         )
         stats = Review.objects.filter(
-            user=user, restaurant__is_active=True
+            user=user, restaurant__is_active=True, is_removed=False
         ).aggregate(
             total=Count("id"),
             average=Avg(score_sum * 1.0 / len(SCORE_FIELDS)),

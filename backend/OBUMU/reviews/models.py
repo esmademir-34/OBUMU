@@ -57,6 +57,14 @@ class Review(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Oluşturulma")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Güncellenme")
 
+    # Moderasyon (madde 6): kaldırılan yorum silinmez, gizlenir; puana sayılmaz.
+    is_removed = models.BooleanField(
+        default=False, db_index=True, verbose_name="Kaldırıldı",
+        help_text="Yalnızca kurallara aykırıysa kaldırın. Olumsuz olması kaldırma "
+                  "sebebi değildir.",
+    )
+    removed_at = models.DateTimeField(null=True, blank=True, verbose_name="Kaldırılma")
+
     class Meta:
         verbose_name = "Yorum"
         verbose_name_plural = "Yorumlar"

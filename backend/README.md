@@ -114,9 +114,13 @@ average_price` JSON'da **sayı**dır. Konum verildiğinde her kayıtta `distance
 ertesi sabah 04:00'e kadar açık); açılış = kapanış ise 24 saat; kaydı olmayan gün kapalı.
 Hiç saat girilmemiş restoranın durumu bilinmez (`is_open: null`) ve `is_open` filtresinin
 ne `true` ne `false` sonucunda çıkar. Saat Türkiye saatine göre hesaplanır. Saatler yönetici
-panelinde restoran sayfasından düzenlenir (işletme paneli 3. aşamada).
+panelinde restoran sayfasından ya da işletme panelinden düzenlenir.
 
-**Henüz yok (bilerek):** `featured/` (sponsor sistemi 4. aşamada).
+**Öne Çıkanlar — `GET /api/restaurants/featured/` (giriş gerekmez, madde 11):**
+`{label: "Sponsorlu", results: [restoran, ...]}` — aktif sponsorlu işletmeler, sıra her gün
+karışır. Her restoran kaydında (listede, detayda, favorilerde) `is_sponsored` vardır; `true`
+ise kartta **"Sponsorlu" etiketi** gösterilmeli. Sponsorluk puanı ve normal listedeki
+sıralamayı **etkilemez**; sponsor olmayanlar normal listede görünmeye devam eder.
 
 ### Yorum ve puan — `/api/restaurants/<id>/reviews/`, `/api/reviews/<id>/` (hepsi giriş ister)
 
@@ -191,7 +195,7 @@ gramajsızlar çıkarılır. `price` JSON'da sayıdır. Pasif restoran ve satı�
 | GET | `/api/stats/restaurants/` | ✔ | Restoran bazında tıklanma: `[{id, name, click_count}]`, çoktan aza. |
 
 Hepsi gerçek kayıtlardan hesaplanır. `total_registered_users` aktif olsun olmasın bütün hesaplar.
-`sponsored_restaurants` sponsor sistemi (4. aşama) gelene kadar `null` — sayı uydurulmaz.
+`sponsored_restaurants` aktif sponsorluğu olan aktif restoran sayısıdır.
 Kayıt uçları herkese açık ve oran sınırlıdır (varsayılan 120/dk, `THROTTLE_TRACKING_RATE`).
 Kişisel bilgi tutulmaz; tıklamada yalnızca girişliyse kullanıcı bağlanır.
 
@@ -217,7 +221,42 @@ yöneticilere bildirim olarak düşer (`/admin/` → *İşletme değişiklikleri
 işletme, işlemi yapan hesap, ne değişti, eski ve yeni değer, tarih-saat. Hiçbir şey
 değişmediyse bildirim açılmaz. Yönetici bildirimi seçip **"geri al"** diyebilir; kayıt
 sonradan yeniden değiştiyse geri alma reddedilir (önce daha yeni değişiklik geri alınır).
-Kampanya başvurusu 4. aşamada.
+
+**Kampanya ve sponsor başvurusu (işletme paneli, madde 10–11):**
+
+| HTTP | Yol | Açıklama |
+|---|---|---|
+| GET / POST | `restaurants/<id>/campaigns/` | Kampanyalarım / yeni kampanya: `title, starts_at, ends_at` (ISO tarih-saat), isteğe bağlı `description, image`. Durum `pending` başlar. Yanıtta `status, is_live, admin_note`. |
+| DELETE | `campaigns/<id>/` | Onay bekleyen kampanyayı geri çek (onaylıysa `400`). |
+| GET | `restaurants/<id>/sponsor-applications/` | `{is_sponsored, results: [başvurular]}` |
+| POST | `restaurants/<id>/sponsor-applications/` | Sponsor başvurusu: isteğe bağlı `message`. Bekleyen başvuru varken ya da zaten sponsorken `400`. Ücretsiz. |
+
+"Öne Çıkanlar" alanındaki "Sponsor ol" bağlantısı: kullanıcı işletme hesabıysa bu forma,
+değilse önce işletme başvurusu formuna gitmeli.
+
+### Kampanyalar — `GET /api/campaigns/` (giriş gerekmez, madde 10)
+
+Ana sayfadaki kampanya alanı: `[{id, title, description, image, starts_at, ends_at,
+restaurant{id, name}}]`, bitişi en yakın önce. Yalnızca **yönetici onaylı**, başlangıcı gelmiş
+ve bitişi gelmemiş kampanyalar döner; süresi dolan **kendiliğinden** düşer. Yönetici
+`/admin/` → *Kampanyalar*'dan onaylar, reddeder ya da süresinden önce kaldırır.
+
+### Yorum şikâyeti ve moderasyon (madde 6)
+
+| HTTP | Yol | Açıklama |
+|---|---|---|
+| GET | `/api/reviews/report-reasons/` | Şikâyet sebepleri: `[{key, label}]` — `insult, threat, spam, misleading, personal_info, other`. |
+| POST | `/api/reviews/<id>/report/` | Şikâyet et: `reason`, `note` (`other` seçilirse zorunlu). Bir yorum kişi başı bir kez; kendi yorumu şikâyet edilemez. |
+
+**Otomatik kontrol (yorum yazarken / düzenlerken):** yasaklı kelime listesindeki bir
+ifadeyle başlayan kelime (Türkçe karakter ve büyük/küçük harf fark etmez, ekler yakalanır),
+bağlantı (link) ya da aynı kişinin 24 saat içinde aynı metni tekrar göndermesi `400` döner;
+mesaj `comment` alanındadır. Olumsuz eleştiri engellenmez. Yasaklı kelimeler `/admin/` →
+*Yasaklı kelimeler*'den yönetilir (liste başlangıçta boştur).
+
+**Yönetici:** şikâyetler *Yorum şikâyetleri*'ne düşer; "Yorumu bırak" ya da "Yorumu kaldır".
+Kaldırılan yorum silinmez, **gizlenir**: listelerde, profilde ve puan hesabında görünmez;
+*Yorumlar* sayfasından geri yüklenebilir. Kullanıcıya yasak veya ceza uygulanmaz.
 
 ### Yönetici işlem kaydı (madde 14)
 
@@ -258,8 +297,7 @@ hiçbir şey yazmadan hata verir. `created_at` içe aktarılmaz (kaynakta saat d
    bekliyor"), #9 Sokak Cafe, #27 Atom Dünyası, #30 Köşem Restoran, #33 Poyraz Lokantası
    (mevsimlik Yaz/Kış). Hangi ayların "yaz" sayılacağı belli değil; saatler girilene kadar
    bu restoranlarda `is_open: null`. Yönetici panelinden girilebilir.
-2. **`featured/` (Öne Çıkanlar):** madde 11'e göre sponsorlu işletmeler; "Sponsorlu"
-   etiketi taşımalı ve organik sıralamayı/puanı etkilememeli. 4. aşamada.
+2. **Yasaklı kelime listesi boş:** ekip yönetici panelinden kelimeleri girmeli.
 3. **`radius` birimi:** kodda km varsayıldı (belgede birim yok). Frontend ile teyit edilmeli.
 4. **Doğrulama e-postası:** gerçek SMTP sağlayıcısı belli değil; süresi dolan/kaybolan
    bağlantı için "yeniden gönder" uç noktası yok (belgede tanımlı değil).

@@ -32,7 +32,7 @@ class IsOwnerOrReadOnly(permissions.BasePermission):
 
 def reviews_queryset():
     return (
-        Review.objects.filter(restaurant__is_active=True)
+        Review.objects.filter(restaurant__is_active=True, is_removed=False)
         .select_related("user__profile", "restaurant")
         .prefetch_related("photos")
     )
@@ -76,7 +76,7 @@ class RestaurantRatingSummaryView(APIView):
 
     def get(self, request, pk):
         restaurant = active_restaurant(pk)
-        averages = Review.objects.filter(restaurant=restaurant).aggregate(
+        averages = Review.objects.filter(restaurant=restaurant, is_removed=False).aggregate(
             **{name: Avg(name) for name, _ in SCORE_FIELDS}
         )
 
