@@ -47,6 +47,17 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS', ['127.0.0.1', 'localhost'])
 
+# Render sunucunun adresini kendisi verir (ör. obumu-backend.onrender.com).
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+# Yönetici paneli formları HTTPS adresinden gönderilebilsin.
+CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', []) + [
+    f'https://{host}' for host in ALLOWED_HOSTS
+    if host not in ('127.0.0.1', 'localhost') and not host.startswith('.')
+]
+
 
 # APPLICATIONS
 INSTALLED_APPS = [
@@ -79,6 +90,8 @@ INSTALLED_APPS = [
 # MIDDLEWARE
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # Yönetici panelinin CSS/JS dosyalarını sunucu kendisi verir.
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -185,11 +198,30 @@ USE_TZ = True
 
 # STATIC FILES
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# MEDIA FILES
+# MEDIA FILES (yüklenen fotoğraflar)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# CLOUDINARY_URL verilirse fotoğraflar Cloudinary'de saklanır. Render gibi
+# sunucularda disk kalıcı değildir; yeniden başlatınca yerel dosyalar silinir.
+CLOUDINARY_URL = os.environ.get('CLOUDINARY_URL', '').strip()
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'config.storage.CloudinaryMediaStorage' if CLOUDINARY_URL
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
+    },
+    'staticfiles': {
+        'BACKEND': (
+            'django.contrib.staticfiles.storage.StaticFilesStorage' if DEBUG
+            else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        ),
+    },
+}
 
 
 # REST FRAMEWORK
@@ -216,8 +248,11 @@ REST_FRAMEWORK = {
 
 # USERS MODULE
 # E-posta doğrulama bağlantısının önekü. Gerçek ortamda domain ile değiştirilmeli.
-EMAIL_VERIFICATION_BASE_URL = os.environ.get(
-    'EMAIL_VERIFICATION_BASE_URL', 'http://127.0.0.1:8000'
+EMAIL_VERIFICATION_BASE_URL = (
+    os.environ.get('EMAIL_VERIFICATION_BASE_URL')
+    # Render'da verilmezse sunucunun kendi https adresi kullanılır.
+    or os.environ.get('RENDER_EXTERNAL_URL')
+    or 'http://127.0.0.1:8000'
 )
 
 # Profil fotoğrafı üst sınırı (bayt). Varsayılan 5 MB.
@@ -264,6 +299,36 @@ EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND') or (
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL') or (
     f'OBUMU <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'OBUMU <webmaster@localhost>'
 )
+
+
+# ÜRETİM GÜVENLİĞİ (DEBUG kapalıyken)
+if not DEBUG:
+    # Render HTTPS'i önde sonlandırır; gerçek protokolü bu başlıktan öğreniriz.
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = env_bool('DJANGO_SECURE_SSL_REDIRECT', True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', 3600))
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+
+
+# LOGGING
+# Hatalar terminale (Render'da "Logs" sekmesine) yazılır. Varsayılan Django ayarı
+# DEBUG kapalıyken hataları hiçbir yere yazmaz.
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'simple': {'format': '{asctime} {levelname} {name}: {message}', 'style': '{'},
+    },
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler', 'formatter': 'simple'},
+    },
+    'root': {'handlers': ['console'], 'level': os.environ.get('LOG_LEVEL', 'INFO')},
+    'loggers': {
+        'django': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+    },
+}
 
 
 # DEFAULT PRIMARY KEY

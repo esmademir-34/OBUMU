@@ -284,6 +284,38 @@ eski / yeni değerler (parolalar yazılmaz). Bu kayıtlar panelde **salt okunurd
 değiştirilemez, silinemez. Üç ekip üyesine yönetici hesabı:
 `python manage.py createsuperuser` (her biri kendi hesabını açar).
 
+## Yayına alma (Render + Neon + Cloudinary)
+
+Hepsi ücretsiz. Veritabanı zaten Neon'da; backend Render'da, fotoğraflar Cloudinary'de çalışır.
+Depo kökündeki `render.yaml` kurulumu tarif eder (derleme, `collectstatic`, `migrate`, gunicorn).
+
+1. **Cloudinary:** cloudinary.com'da ücretsiz hesap aç → panelde (Dashboard) **API environment
+   variable** satırındaki `cloudinary://...` değerini kopyala (gizlidir).
+2. **Render:** render.com'a GitHub hesabıyla gir → **New → Blueprint** → `OBUMU` deposunu seç.
+   Render şu gizli değerleri sorar:
+   - `DATABASE_URL` → Neon "Connect" adresi (`.env`'deki ile aynı)
+   - `EMAIL_HOST_USER` → `obumu33@gmail.com`, `EMAIL_HOST_PASSWORD` → Gmail uygulama şifresi
+   - `CLOUDINARY_URL` → 1. adımdaki değer
+   - `CORS_ALLOWED_ORIGINS` → frontend'in adresi (ör. `https://obumu.netlify.app`; bilinmiyorsa
+     şimdilik `http://localhost:5173`, sonra Render → Environment'tan değiştirilir)
+   `DJANGO_SECRET_KEY` Render tarafından üretilir. **Apply** → ilk kurulum birkaç dakika sürer.
+3. Adres `https://obumu-backend.onrender.com` gibi olur. Kontrol: `.../api/restaurants/` 35
+   restoran döner, `.../admin/` yönetici paneli açılır (hesaplar Neon'da olduğu için aynıdır).
+4. Doğrulama e-postalarındaki bağlantı kendiliğinden bu adresi kullanır.
+
+Bilinmesi gerekenler:
+- Ücretsiz Render 15 dakika istek gelmezse uyur; ilk istek ~1 dakika sürebilir.
+- `main` dalına her `git push`ta Render yeniden kurar ve `migrate` çalıştırır.
+- Hatalar Render → **Logs** sekmesinde görünür.
+- Yayında `DJANGO_DEBUG=False`: HTTPS zorunlu, çerezler güvenli, hata sayfası ayrıntı göstermez.
+
+### Frontend'in backend'e bağlanması
+
+- API adresi tek bir yerde tutulmalı (Vite ise `.env` → `VITE_API_URL=https://obumu-backend.onrender.com`).
+- Giriş sonrası dönen `token`, isteklerde `Authorization: Token <token>` başlığıyla gönderilir.
+- Frontend'in yayındaki adresi `CORS_ALLOWED_ORIGINS`'e eklenmezse tarayıcı istekleri engeller.
+- Frontend statik bir siteyse Netlify, Vercel veya Render Static Site'a ücretsiz konabilir.
+
 ## Çalışma saatlerini içe aktarma
 
 ```bash

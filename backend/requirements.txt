@@ -7,3 +7,7 @@ Pillow>=11
 psycopg[binary]>=3.2
 # Opsiyonel: .env dosyasını otomatik okumak için.
 python-dotenv>=1.0
+# Yayın (Render): uygulama sunucusu, statik dosyalar, fotoğraf depolama.
+gunicorn>=23
+whitenoise>=6.9
+cloudinary>=1.40
