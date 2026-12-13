@@ -794,3 +794,88 @@ class ThrottleTests(UserModuleBase):
 
         self.assertEqual(statuses[0], 401)
         self.assertIn(429, statuses)
+
+
+class PublicProfileTests(APITestCase):
+    def setUp(self):
+        from restaurants.models import Restaurant
+        from reviews.models import Review
+
+        self.viewer = User.objects.create_user("bakan", "bakan@example.com", "x")
+        self.ayse = User.objects.create_user(
+            "ayse", "ayse@example.com", "x", first_name="Ayşe", last_name="Y"
+        )
+        UserProfile.objects.create(user=self.ayse, phone="05551112233")
+        self.restaurant = Restaurant.objects.create(name="Tantuni", address="adres")
+        self.hidden = Restaurant.objects.create(
+            name="Kapalı", address="adres", is_active=False
+        )
+
+        def review(restaurant, score):
+            return Review.objects.create(
+                user=self.ayse, restaurant=restaurant, comment="yorum",
+                score_overall=score, score_taste=score, score_value=score,
+                score_service=score, score_cleanliness=score,
+            )
+
+        review(self.restaurant, 5)
+        review(self.restaurant, 3)
+        review(self.hidden, 1)  # pasif restoran: profilde görünmez
+
+        self.client.force_authenticate(self.viewer)
+        self.url = "/api/users/profiles/ayse/"
+
+    def test_requires_login(self):
+        self.client.force_authenticate(None)
+        self.assertEqual(self.client.get(self.url).status_code, 401)
+        self.assertEqual(self.client.get(self.url + "reviews/").status_code, 401)
+
+    def test_profile_shows_only_public_fields(self):
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200, response.content)
+        body = response.json()
+        self.assertEqual(body["username"], "ayse")
+        self.assertEqual(body["first_name"], "Ayşe")
+        self.assertEqual(body["total_reviews"], 2)
+        self.assertEqual(body["average_score_given"], 4.0)
+        self.assertFalse(body["is_me"])
+        for private in ("email", "phone", "favorites", "id"):
+            self.assertNotIn(private, body)
+        self.assertNotIn("05551112233", str(body))
+        self.assertNotIn("ayse@example.com", str(body))
+
+    def test_is_me_on_own_profile(self):
+        self.client.force_authenticate(self.ayse)
+        self.assertTrue(self.client.get(self.url).json()["is_me"])
+
+    def test_profile_reviews(self):
+        body = self.client.get(self.url + "reviews/").json()
+
+        self.assertEqual(body["count"], 2)
+        self.assertEqual(
+            {r["restaurant"]["name"] for r in body["results"]}, {"Tantuni"}
+        )
+        self.assertFalse(any(r["is_mine"] for r in body["results"]))
+
+    def test_user_without_reviews(self):
+        self.assertEqual(
+            self.client.get("/api/users/profiles/bakan/").json()["average_score_given"],
+            None,
+        )
+
+    def test_unknown_or_inactive_user_is_404(self):
+        self.ayse.is_active = False
+        self.ayse.save()
+
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.assertEqual(self.client.get(self.url + "reviews/").status_code, 404)
+        self.assertEqual(
+            self.client.get("/api/users/profiles/yok/").status_code, 404
+        )
+
+    def test_username_with_special_characters(self):
+        User.objects.create_user("a.b+c@d-e_f", "x@example.com", "x")
+        self.assertEqual(
+            self.client.get("/api/users/profiles/a.b+c@d-e_f/").status_code, 200
+        )

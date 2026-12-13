@@ -6,7 +6,9 @@ from .views import (
     EmailLoginView,
     UserProfileView,
     ChangePasswordView,
-    LogoutView
+    LogoutView,
+    PublicProfileView,
+    PublicProfileReviewsView,
 )
 
 urlpatterns = [
@@ -29,4 +31,16 @@ urlpatterns = [
     ),
 
     path('logout/', LogoutView.as_view(), name='logout'),
+
+    # Kullanıcı adları "login", "profile" gibi olabileceği için ayrı önek.
+    path(
+        'profiles/<str:username>/',
+        PublicProfileView.as_view(),
+        name='public-profile'
+    ),
+    path(
+        'profiles/<str:username>/reviews/',
+        PublicProfileReviewsView.as_view(),
+        name='public-profile-reviews'
+    ),
 ]

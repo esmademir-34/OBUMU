@@ -18,10 +18,18 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from django.db.models import Avg, Count, F
+from django.shortcuts import get_object_or_404
+
+from reviews.models import SCORE_FIELDS, Review
+from reviews.serializers import ReviewSerializer
+from reviews.views import ReviewPagination, reviews_queryset
+
 from .serializers import (
     RegisterSerializer,
     UserProfileSerializer,
-    ChangePasswordSerializer
+    ChangePasswordSerializer,
+    get_profile,
 )
 
 logger = logging.getLogger(__name__)
@@ -234,3 +242,65 @@ class LogoutView(APIView):
         return Response({
             "message": "Güvenli çıkış yapıldı."
         }, status=status.HTTP_200_OK)
+
+
+class PublicProfileView(APIView):
+    """GET /api/users/profiles/<username>/ — başka bir kullanıcının profili.
+
+    Profiller üyelere açıktır (giriş ister). Yalnızca herkese açık bilgiler
+    döner: e-posta, telefon ve favori listesi asla gösterilmez.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, username):
+        user = get_object_or_404(User, username=username, is_active=True)
+        profile = get_profile(user)
+
+        photo = None
+        if profile is not None and profile.profile_photo:
+            photo = request.build_absolute_uri(profile.profile_photo.url)
+
+        score_sum = sum(
+            (F(name) for name, _ in SCORE_FIELDS[1:]), F(SCORE_FIELDS[0][0])
+        )
+        stats = Review.objects.filter(
+            user=user, restaurant__is_active=True
+        ).aggregate(
+            total=Count("id"),
+            average=Avg(score_sum * 1.0 / len(SCORE_FIELDS)),
+        )
+
+        return Response({
+            "username": user.username,
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "profile_photo": photo,
+            "date_joined": user.date_joined,
+            "total_reviews": stats["total"],
+            # Kullanıcının verdiği puanların ortalaması (yorum yoksa null).
+            "average_score_given": (
+                round(float(stats["average"]), 2)
+                if stats["average"] is not None else None
+            ),
+            "is_me": user.pk == request.user.pk,
+        })
+
+
+class PublicProfileReviewsView(generics.ListAPIView):
+    """GET /api/users/profiles/<username>/reviews/ — kullanıcının yorumları ve
+    puanlamaları, en yeni önce (sayfalı)."""
+
+    permission_classes = [IsAuthenticated]
+    serializer_class = ReviewSerializer
+    pagination_class = ReviewPagination
+
+    def get_queryset(self):
+        user = get_object_or_404(
+            User, username=self.kwargs["username"], is_active=True
+        )
+        return public_reviews_of(user)
+
+
+def public_reviews_of(user):
+    return reviews_queryset().filter(user=user)

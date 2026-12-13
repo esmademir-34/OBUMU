@@ -1,3 +1,4 @@
+from django.db.models import Count
 from rest_framework import generics
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
@@ -5,6 +6,20 @@ from .filters import RestaurantFilters
 from .models import Restaurant
 from .pagination import RestaurantPagination
 from .serializers import RestaurantSerializer
+
+
+def restaurants_with_counts():
+    """Aktif restoranlar + kaç kişinin favorilediği (favorites_count)."""
+    return Restaurant.objects.filter(is_active=True).annotate(
+        favorites_count=Count("favorites", distinct=True)
+    )
+
+
+def favorite_ids_for(user):
+    """Giriş yapan kullanıcının favori restoran id'leri (is_favorite için)."""
+    if not user.is_authenticated:
+        return set()
+    return set(user.favorites.values_list("restaurant_id", flat=True))
 
 
 class ActiveRestaurantMixin:
@@ -19,7 +34,12 @@ class ActiveRestaurantMixin:
     serializer_class = RestaurantSerializer
 
     def get_queryset(self):
-        return Restaurant.objects.filter(is_active=True)
+        return restaurants_with_counts()
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["favorite_ids"] = favorite_ids_for(self.request.user)
+        return context
 
 
 class RestaurantListView(ActiveRestaurantMixin, generics.ListAPIView):

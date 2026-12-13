@@ -51,6 +51,8 @@ açıkça belirtilmiştir. Kimlik doğrulama: `Authorization: Token <token>`.
 | GET/PATCH | `profile/` | `first_name, last_name, phone, profile_photo` (multipart). `profile_photo: null` fotoğrafı kaldırır. |
 | POST | `change-password/` | `old_password, new_password`; eski token iptal edilir. |
 | POST | `logout/` | Token'ı siler. |
+| GET | `profiles/<username>/` | Başka bir üyenin profili (giriş ister): `username, first_name, last_name, profile_photo, date_joined, total_reviews, average_score_given, is_me`. E-posta, telefon ve favoriler **asla** dönmez. Pasif/olmayan kullanıcı `404`. |
+| GET | `profiles/<username>/reviews/` | O üyenin yorumları ve puanları, en yeni önce (yorum formatı aşağıda; sayfalı). |
 
 Telefon: boşluk/tire/parantez atılır (`0555 111 22 33` → `05551112233`); en az 10 rakam,
 isteğe bağlı baştaki `+`, en fazla 15 karakter.
@@ -70,6 +72,16 @@ liste ve `nearby/` herkese açık; detay ve menü **giriş ister** (girişsiz `4
 | `GET /<id>/reviews/` | ✔ | Yorumlar, en yeni önce; sayfalı (10'ar, `page_size` en çok 50). |
 | `POST /<id>/reviews/` | ✔ | Yorum yaz (aşağıya bak). |
 | `GET /<id>/ratings/` | ✔ | Genel puan + 5 kategorinin ayrı ortalaması. |
+| `PUT /<id>/favorite/` | ✔ | Favorilere ekle (`201`; zaten favoriyse `200`). |
+| `DELETE /<id>/favorite/` | ✔ | Favorilerden çıkar (`200`; zaten değilse de `200`). |
+
+Her restoran kaydında ayrıca `favorites_count` (kaç kişi favoriledi; herkese açık sayı) ve
+`is_favorite` (giriş yapan kullanıcının favorisi mi; girişsizse `false`) bulunur.
+Favori ekle/çıkar yanıtı: `{restaurant, is_favorite, favorites_count}`.
+
+**Favori listem** — `GET /api/favorites/` (giriş ister): yalnızca giriş yapan kullanıcının
+favori restoranları, en son eklenen önce, restoran listesiyle aynı formatta ve sayfalı.
+Başka birinin favorilerini görmenin bir yolu yoktur (madde 2 ve 7).
 
 Liste parametreleri: `search` (ad, açıklama, adres; Türkçe karakterden/büyük-küçük harften
 bağımsız, çok kelimede hepsi aranır), `district`, `city`, `has_delivery=true|false`,

@@ -47,6 +47,16 @@ class RestaurantSerializer(serializers.ModelSerializer):
     def to_representation(self, instance):
         data = super().to_representation(instance)
 
+        # Kaç kişinin favorilediği herkese açık; kimin favorilediği asla dönmez.
+        if hasattr(instance, 'favorites_count'):
+            data['favorites_count'] = instance.favorites_count
+
+        # Giriş yapan kullanıcı için "favorimde mi?" (girişsiz: false).
+        if self.context.get('all_favorite'):
+            data['is_favorite'] = True
+        else:
+            data['is_favorite'] = instance.pk in self.context.get('favorite_ids', set())
+
         # Konum verilmişse filtre katmanı `distance_km` ekler (km cinsinden).
         if hasattr(instance, 'distance_km'):
             data['distance_km'] = instance.distance_km
