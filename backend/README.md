@@ -195,6 +195,38 @@ Hepsi gerçek kayıtlardan hesaplanır. `total_registered_users` aktif olsun olm
 Kayıt uçları herkese açık ve oran sınırlıdır (varsayılan 120/dk, `THROTTLE_TRACKING_RATE`).
 Kişisel bilgi tutulmaz; tıklamada yalnızca girişliyse kullanıcı bağlanır.
 
+### İşletme — `/api/business/` (madde 8, 9; hepsi giriş ister)
+
+**Akış:** işletme sahibi normal üye olarak kayıt olur → başvuru gönderir → yönetici
+işletmeyi telefonla arar, `/admin/` → *İşletme başvuruları*'nda "Telefonla doğrulandı"yı
+işaretler, gerekirse mevcut restoranı seçer (boşsa yeni restoran açılır) → listede
+"Seçili başvuruları onayla". Onaydan sonra başvuran hesap o restoranın işletme hesabıdır.
+
+| HTTP | Yol | Açıklama |
+|---|---|---|
+| GET | `applications/` | Kendi başvurularım (`status`: `pending` / `approved` / `rejected`). |
+| POST | `applications/` | Başvuru: `restaurant_name, contact_first_name, contact_last_name, phone, email, address`, isteğe bağlı `description`. Bekleyen başvuru varken yenisi açılamaz. |
+| GET | `restaurants/` | Yönettiğim restoranlar. **Boş liste = işletme hesabı değil** (paneli gösterme). |
+| GET / PATCH | `restaurants/<id>/` | Restoran bilgisi. Değiştirilebilir: `name, description, phone, package_phone, address, latitude, longitude, has_delivery, delivery_hours, cover_image` (fotoğraf için `multipart/form-data`, en çok 5 MB). Puan, yorum sayısı, aktiflik değiştirilemez. |
+| PUT | `restaurants/<id>/hours/` | Haftalık saatlerin **tamamı**: `{"hours": [{"weekday": 0, "opens": "09:00", "closes": "22:00"}]}`. Gönderilmeyen gün kapalı; günde en çok 3 aralık. |
+| GET / POST | `restaurants/<id>/menu/` | Menü (satışta olmayanlar dahil) / ürün ekle: `product` (çeşit id), `price`, isteğe bağlı `name, description, grams, image, is_available`. |
+| PATCH / DELETE | `menu-items/<id>/` | Fiyat değiştir, düzenle / sil. |
+
+Kendi restoranı olmayan kayda erişim `403`. Değişiklikler **hemen yayınlanır**; her biri
+yöneticilere bildirim olarak düşer (`/admin/` → *İşletme değişiklikleri (bildirimler)*):
+işletme, işlemi yapan hesap, ne değişti, eski ve yeni değer, tarih-saat. Hiçbir şey
+değişmediyse bildirim açılmaz. Yönetici bildirimi seçip **"geri al"** diyebilir; kayıt
+sonradan yeniden değiştiyse geri alma reddedilir (önce daha yeni değişiklik geri alınır).
+Kampanya başvurusu 4. aşamada.
+
+### Yönetici işlem kaydı (madde 14)
+
+Yönetici panelindeki her ekleme / değiştirme / silme, başvuru onayı / reddi ve geri alma
+*Yönetici işlem kayıtları*'na yazılır: yönetici, tarih, işlem türü, etkilenen kayıt,
+eski / yeni değerler (parolalar yazılmaz). Bu kayıtlar panelde **salt okunurdur**:
+değiştirilemez, silinemez. Üç ekip üyesine yönetici hesabı:
+`python manage.py createsuperuser` (her biri kendi hesabını açar).
+
 ## Çalışma saatlerini içe aktarma
 
 ```bash

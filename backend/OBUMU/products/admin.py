@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from audit.admin import AuditedModelAdmin
+
 from .models import Category, MenuItem, Product
 
 
@@ -9,21 +11,21 @@ class ProductInline(admin.TabularInline):
 
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(AuditedModelAdmin):
     list_display = ("name",)
     search_fields = ("name",)
     inlines = [ProductInline]
 
 
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
+class ProductAdmin(AuditedModelAdmin):
     list_display = ("name", "category")
     list_filter = ("category",)
     search_fields = ("name",)
 
 
 @admin.register(MenuItem)
-class MenuItemAdmin(admin.ModelAdmin):
+class MenuItemAdmin(AuditedModelAdmin):
     list_display = (
         "restaurant", "display_name", "product", "price", "grams", "is_available",
     )

@@ -69,6 +69,8 @@ INSTALLED_APPS = [
     'reviews',
     'favorites',
     'stats',
+    'audit',
+    'business',
 ]
 
 
@@ -255,3 +257,8 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'webmaster@localhost')
 
 # DEFAULT PRIMARY KEY
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# İşletme panelinden yüklenen restoran kapağı / ürün fotoğrafı üst sınırı.
+BUSINESS_PHOTO_MAX_BYTES = int(
+    os.environ.get('BUSINESS_PHOTO_MAX_BYTES', 5 * 1024 * 1024)
+)

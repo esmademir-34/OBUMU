@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from audit.admin import AuditedModelAdmin
+
 from .models import OpeningHour, Restaurant
 
 
@@ -13,7 +15,7 @@ class OpeningHourInline(admin.TabularInline):
 
 
 @admin.register(Restaurant)
-class RestaurantAdmin(admin.ModelAdmin):
+class RestaurantAdmin(AuditedModelAdmin):
     list_display = (
         'name',
         'district',

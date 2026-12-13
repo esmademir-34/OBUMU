@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from audit.admin import AuditedModelAdmin
+
 from .models import Review, ReviewPhoto
 
 
@@ -9,7 +11,7 @@ class ReviewPhotoInline(admin.TabularInline):
 
 
 @admin.register(Review)
-class ReviewAdmin(admin.ModelAdmin):
+class ReviewAdmin(AuditedModelAdmin):
     list_display = (
         "restaurant", "user", "average_score", "score_overall", "created_at",
     )
