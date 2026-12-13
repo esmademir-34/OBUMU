@@ -55,6 +55,10 @@ class RestaurantSerializer(serializers.ModelSerializer):
         if hasattr(instance, 'click_count'):
             data['click_count'] = instance.click_count
 
+        if hasattr(instance, 'starting_price'):
+            price = instance.starting_price
+            data['starting_price'] = float(price) if price is not None else None
+
         if hasattr(instance, 'is_sponsored'):
             data['is_sponsored'] = instance.is_sponsored
 

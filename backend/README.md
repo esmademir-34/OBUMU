@@ -123,6 +123,12 @@ average_price` JSON'da **sayı**dır. Konum verildiğinde her kayıtta `distance
 (başına `-` ile ters), `popular`, konum varsa `distance` (konum verilince varsayılan).
 **Hiç `ordering` yoksa:** karışık sıra — her gün değişir, gün içinde sabittir (sayfalama bozulmaz).
 
+**Restoran kartı için alanlar (herkese açık liste):** `id, name, district, average_rating,
+total_reviews, starting_price, cover_image, is_open, has_delivery` (+ `is_sponsored`).
+`starting_price`: satıştaki en ucuz menü ürününün fiyatı ("…₺'den başlayan"); menü yoksa
+`null` (kartta fiyat gösterme). `cover_image` fotoğraf yoksa `null`. Detay (`/<id>/`, girişli)
+aynı alanlara ek olarak `latitude, longitude` (harita), telefon, adres ve saatleri verir.
+
 **Her restoran kaydında ayrıca:** `favorites_count`, `is_favorite`, `click_count`,
 `is_open` (`true` / `false` / saat girilmemişse `null`) ve `hours`:
 `[{weekday: 0-6 (0 = Pazartesi), weekday_name, opens: "09:00", closes: "22:00"}]`.

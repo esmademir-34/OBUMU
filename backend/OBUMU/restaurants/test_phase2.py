@@ -265,3 +265,37 @@ class ImportOpeningHoursCommandTests(TestCase):
         before = OpeningHour.objects.count()
         call_command("import_opening_hours", "--apply", stdout=StringIO())
         self.assertEqual(OpeningHour.objects.count(), before)
+
+
+class CardFieldsTests(APITestCase):
+    """Hazal'ın restoran kartında kullandığı alanlar herkese açık listede var."""
+
+    url = "/api/restaurants/"
+    CARD_FIELDS = {"id", "name", "district", "average_rating", "total_reviews",
+                   "starting_price", "cover_image", "is_open", "has_delivery"}
+
+    def test_card_fields_public_and_starting_price_is_cheapest_available(self):
+        category = Category.objects.create(name="Döner")
+        product = Product.objects.create(category=category, name="Tavuk Döner")
+        r = make_restaurant("Menülü", latitude=Decimal("36.6"), longitude=Decimal("34.3"))
+        make_restaurant("Menüsüz")
+        MenuItem.objects.create(restaurant=r, product=product, price=Decimal("120.50"))
+        MenuItem.objects.create(restaurant=r, product=product, price=Decimal("95"))
+        MenuItem.objects.create(restaurant=r, product=product, price=Decimal("10"),
+                                is_available=False)  # satışta değil, sayılmaz
+
+        results = self.client.get(self.url, {"ordering": "name"}).json()["results"]
+
+        for record in results:
+            self.assertTrue(self.CARD_FIELDS <= set(record), set(record))
+        by_name = {x["name"]: x for x in results}
+        self.assertEqual(by_name["Menülü"]["starting_price"], 95.0)
+        self.assertIsNone(by_name["Menüsüz"]["starting_price"])
+
+    def test_detail_has_location_for_map(self):
+        r = make_restaurant("R", latitude=Decimal("36.6012345"),
+                            longitude=Decimal("34.3098765"))
+        self.client.force_authenticate(User.objects.create_user("u", "u@e.com", "x"))
+        body = self.client.get(f"{self.url}{r.pk}/").json()
+        self.assertEqual((body["latitude"], body["longitude"]), (36.6012345, 34.3098765))
+        self.assertIn("starting_price", body)

@@ -1,4 +1,6 @@
-from django.db.models import Count, Exists, IntegerField, OuterRef, Subquery
+from django.db.models import (
+    Count, DecimalField, Exists, IntegerField, Min, OuterRef, Subquery,
+)
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from rest_framework import generics
@@ -22,6 +24,20 @@ def count_of(model, field="restaurant"):
     return Coalesce(Subquery(rows, output_field=IntegerField()), 0)
 
 
+def starting_price():
+    """Kart için "...TL'den başlayan": satıştaki en ucuz menü ürünü (yoksa None)."""
+    from products.models import MenuItem
+
+    rows = (
+        MenuItem.objects.filter(restaurant=OuterRef("pk"), is_available=True)
+        .order_by()
+        .values("restaurant")
+        .annotate(low=Min("price"))
+        .values("low")
+    )
+    return Subquery(rows, output_field=DecimalField(max_digits=10, decimal_places=2))
+
+
 def restaurants_with_counts():
     """Aktif restoranlar + favorites_count, click_count; saatler önceden yüklü."""
     from favorites.models import Favorite
@@ -33,6 +49,7 @@ def restaurants_with_counts():
         .annotate(
             favorites_count=count_of(Favorite),
             click_count=count_of(RestaurantClick),
+            starting_price=starting_price(),
             # "Sponsorlu" etiketi için; sıralamaya ve puana etkisi yoktur (madde 11).
             is_sponsored=Exists(Sponsorship.objects.filter(
                 restaurant=OuterRef("pk"), is_active=True)),
