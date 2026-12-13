@@ -36,6 +36,23 @@ Bkz. `OBUMU/.env.example`. Önemliler: `DJANGO_SECRET_KEY` (üretimde zorunlu),
 
 > Eski ZIP'teki `SECRET_KEY` dosyadan dışarı çıkmış kabul edilmelidir; yenisini üret.
 
+### E-posta (doğrulama e-postaları)
+
+`.env`'de `EMAIL_HOST_USER` ve `EMAIL_HOST_PASSWORD` doluysa e-postalar gerçekten gönderilir
+(varsayılan Gmail: `smtp.gmail.com:587`, TLS). İkisi boşsa e-postalar terminale yazdırılır.
+
+Gmail için: ekibin ortak Gmail hesabında **2 Adımlı Doğrulama**'yı aç → Google hesabı →
+Güvenlik → **Uygulama şifreleri** → 16 harflik şifreyi `EMAIL_HOST_PASSWORD`'e yaz (normal
+Gmail şifresi çalışmaz). Gmail günde ~500 e-posta gönderir; büyürseniz Brevo/Mailgun gibi
+bir sağlayıcıya geçilir (yalnızca `.env` değişir). Deneme:
+
+```bash
+python manage.py send_test_email kendi-adresin@ornek.com
+```
+
+`EMAIL_VERIFICATION_BASE_URL`: e-postadaki bağlantının başı. Site yayına alınınca gerçek
+adres yazılmalı (yoksa bağlantı `127.0.0.1` gösterir ve başka bilgisayarda açılmaz).
+
 ## API
 
 Varsayılan izin **IsAuthenticated**'dır; herkese açık uçlar `permission_classes` ile
@@ -47,6 +64,7 @@ açıkça belirtilmiştir. Kimlik doğrulama: `Authorization: Token <token>`.
 |---|---|---|
 | POST | `register/` | `username, email, password, phone` zorunlu; `first_name, last_name` isteğe bağlı. Hesap pasif açılır, doğrulama e-postası gider. Yanıt: `201` + `username, email, first_name, last_name` (parola/telefon dönmez). E-posta gönderilemezse `503` ve kayıt geri alınır. |
 | GET | `verify/<uidb64>/<token>/` | E-posta doğrulama. |
+| POST | `resend-verification/` | `email` → doğrulanmamış hesaba yeni bağlantı gönderir. E-posta kayıtlı olsun olmasın yanıt aynıdır (`200`); saatte 5 istek. Gönderilemezse `503`. |
 | POST | `login/` | `email, password` → `{message, token, user}`. Yanlış bilgi `401`, doğrulanmamış hesap `403`. |
 | GET/PATCH | `profile/` | `first_name, last_name, phone, profile_photo` (multipart). `profile_photo: null` fotoğrafı kaldırır. |
 | POST | `change-password/` | `old_password, new_password`; eski token iptal edilir. |
@@ -299,6 +317,6 @@ hiçbir şey yazmadan hata verir. `created_at` içe aktarılmaz (kaynakta saat d
    bu restoranlarda `is_open: null`. Yönetici panelinden girilebilir.
 2. **Yasaklı kelime listesi boş:** ekip yönetici panelinden kelimeleri girmeli.
 3. **`radius` birimi:** kodda km varsayıldı (belgede birim yok). Frontend ile teyit edilmeli.
-4. **Doğrulama e-postası:** gerçek SMTP sağlayıcısı belli değil; süresi dolan/kaybolan
-   bağlantı için "yeniden gönder" uç noktası yok (belgede tanımlı değil).
+4. **E-posta hesabı:** ekibin ortak Gmail hesabı ve uygulama şifresi `.env`'e girilmeli
+   (yukarıdaki "E-posta" bölümü). Girilene kadar e-postalar yalnızca terminale yazılır.
 5. **Telefon biçimi:** yalnızca temel bir kural uygulanıyor (yukarıda); ülkeye özel doğrulama yok.

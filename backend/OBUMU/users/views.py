@@ -8,6 +8,7 @@ from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.urls import reverse
 from django.utils.encoding import force_bytes, force_str
+from django.utils.html import escape
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
 from rest_framework import generics, status
@@ -58,6 +59,34 @@ def build_verification_link(user):
     return f"{base_url}{path}"
 
 
+def send_verification_email(user):
+    """Doğrulama e-postasını gönderir (düz metin + HTML). Hata olursa OSError fırlatır."""
+    link = build_verification_link(user)
+    name = escape(user.first_name or user.username)
+    send_mail(
+        subject="OBUMU hesabını doğrula",
+        message=(
+            f"Merhaba {user.first_name or user.username},\n\n"
+            f"OBUMU hesabını doğrulamak için bu bağlantıya tıkla:\n{link}\n\n"
+            "Bu hesabı sen açmadıysan bu e-postayı yok sayabilirsin.\n"
+        ),
+        html_message=(
+            f"<p>Merhaba {name},</p>"
+            "<p>OBUMU hesabını doğrulamak için aşağıdaki düğmeye tıkla:</p>"
+            f'<p><a href="{escape(link)}" style="display:inline-block;padding:10px 18px;'
+            'background:#c2410c;color:#fff;border-radius:6px;text-decoration:none">'
+            "Hesabımı doğrula</a></p>"
+            f'<p style="color:#666;font-size:13px">Düğme çalışmazsa bu adresi tarayıcına '
+            f"yapıştır:<br>{escape(link)}</p>"
+            '<p style="color:#666;font-size:13px">Bu hesabı sen açmadıysan bu e-postayı '
+            "yok sayabilirsin.</p>"
+        ),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[user.email],
+        fail_silently=False,
+    )
+
+
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
@@ -72,17 +101,7 @@ class RegisterView(generics.CreateAPIView):
             with transaction.atomic():
                 user = serializer.save()
 
-                send_mail(
-                    subject="OBUMU E-posta Doğrulama",
-                    message=(
-                        f"Merhaba {user.first_name},\n\n"
-                        f"OBUMU hesabını doğrulamak için bağlantıya tıkla:\n"
-                        f"{build_verification_link(user)}"
-                    ),
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[user.email],
-                    fail_silently=False,
-                )
+                send_verification_email(user)
         except IntegrityError:
             # Eşzamanlı kayıtta benzersizlik kısıtı ön doğrulamayı atlatabilir.
             raise ValidationError({
@@ -133,6 +152,40 @@ class VerifyEmailView(APIView):
             {"error": "Doğrulama bağlantısı geçersiz veya süresi dolmuş."},
             status=status.HTTP_400_BAD_REQUEST
         )
+
+
+class ResendVerificationView(APIView):
+    """POST /api/users/resend-verification/  {"email": "..."}
+
+    Doğrulama e-postası kaybolduysa ya da bağlantının süresi dolduysa yenisini
+    gönderir. Yanıt her durumda aynıdır: e-postanın kayıtlı olup olmadığı
+    dışarıya sızdırılmaz.
+    """
+
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'resend_verification'
+
+    MESSAGE = ("Bu e-postayla doğrulanmamış bir hesap varsa yeni doğrulama "
+               "bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.")
+
+    def post(self, request):
+        email = request.data.get("email")
+        if not isinstance(email, str) or not email.strip():
+            return Response({"error": "E-posta zorunludur."},
+                            status=status.HTTP_400_BAD_REQUEST)
+
+        for user in User.objects.filter(email__iexact=email.strip(), is_active=False):
+            try:
+                send_verification_email(user)
+            except OSError:
+                logger.exception("Doğrulama e-postası yeniden gönderilemedi.")
+                raise VerificationEmailUnavailable({
+                    "error": "Doğrulama e-postası şu an gönderilemedi. "
+                             "Lütfen biraz sonra tekrar dene."
+                })
+
+        return Response({"message": self.MESSAGE})
 
 
 class EmailLoginView(APIView):

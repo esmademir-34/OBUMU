@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     RegisterView,
     VerifyEmailView,
+    ResendVerificationView,
     EmailLoginView,
     UserProfileView,
     ChangePasswordView,
@@ -15,6 +16,12 @@ urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
 
     path('login/', EmailLoginView.as_view(), name='login'),
+
+    path(
+        'resend-verification/',
+        ResendVerificationView.as_view(),
+        name='resend-verification'
+    ),
 
     path(
         'verify/<str:uidb64>/<str:token>/',

@@ -207,6 +207,7 @@ REST_FRAMEWORK = {
         # ScopedRateThrottle ile login/register uçlarında kaba kuvveti sınırlar.
         'login': os.environ.get('THROTTLE_LOGIN_RATE', '10/min'),
         'register': os.environ.get('THROTTLE_REGISTER_RATE', '10/hour'),
+        'resend_verification': os.environ.get('THROTTLE_RESEND_RATE', '5/hour'),
         # Ziyaret/tıklama kaydı (herkese açık uçlar) için kötüye kullanım sınırı.
         'tracking': os.environ.get('THROTTLE_TRACKING_RATE', '120/min'),
     },
@@ -243,18 +244,26 @@ CORS_ALLOWED_ORIGINS = env_list(
 
 
 # EMAIL
-# Varsayılan: e-postalar terminale yazdırılır (gerçek e-posta gitmez).
-# Gerçek SMTP sağlayıcısı henüz belirlenmedi; belirlenince yalnızca ortam
-# değişkenleriyle ayarlanır, sırlar kaynak koda yazılmaz.
-EMAIL_BACKEND = os.environ.get(
-    'EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend'
+# Sırlar yalnızca .env'de durur, kaynak koda yazılmaz.
+# EMAIL_HOST_USER ve EMAIL_HOST_PASSWORD doluysa gerçek SMTP kullanılır (Gmail
+# için: smtp.gmail.com, 587, TLS ve Google "uygulama şifresi"). İkisi de boşsa
+# e-postalar terminale yazdırılır (yerel geliştirme). EMAIL_BACKEND verilirse o geçerlidir.
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '').strip()
+# Google uygulama şifresi boşluklu gösterilir ("abcd efgh ..."); boşluklar atılır.
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '').replace(' ', '')
+EMAIL_USE_SSL = env_bool('EMAIL_USE_SSL', False)
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', not EMAIL_USE_SSL)
+EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', 15))  # SMTP takılırsa istek beklemesin
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND') or (
+    'django.core.mail.backends.smtp.EmailBackend'
+    if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD
+    else 'django.core.mail.backends.console.EmailBackend'
 )
-EMAIL_HOST = os.environ.get('EMAIL_HOST', 'localhost')
-EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 25))
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
-EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', False)
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'webmaster@localhost')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL') or (
+    f'OBUMU <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'OBUMU <webmaster@localhost>'
+)
 
 
 # DEFAULT PRIMARY KEY
