@@ -1,0 +1,9 @@
+# Test edilen sürümler (bu çalışmada Python 3.12 ile doğrulandı).
+Django==6.1.4
+djangorestframework>=3.17,<4
+django-cors-headers>=4.9,<5
+Pillow>=11
+# PostgreSQL (Neon) sürücüsü; DATABASE_URL kullanılınca gerekir.
+psycopg[binary]>=3.2
+# Opsiyonel: .env dosyasını otomatik okumak için.
+python-dotenv>=1.0

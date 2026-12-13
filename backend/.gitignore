@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+OBUMU/db.sqlite3
+OBUMU/media/

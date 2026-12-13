@@ -1,0 +1,54 @@
+from rest_framework import serializers
+
+from .models import Restaurant
+
+
+def _number(max_digits, decimal_places):
+    # Decimal'i JSON'da string yerine sayı olarak ver (Leaflet/JS için kolay).
+    return serializers.DecimalField(
+        max_digits=max_digits,
+        decimal_places=decimal_places,
+        coerce_to_string=False,
+        read_only=True,
+    )
+
+
+class RestaurantSerializer(serializers.ModelSerializer):
+    latitude = _number(10, 7)
+    longitude = _number(10, 7)
+    average_rating = _number(3, 2)
+    average_price = _number(10, 2)
+
+    class Meta:
+        model = Restaurant
+        fields = [
+            'id',
+            'name',
+            'description',
+            'phone',
+            'package_phone',
+            'address',
+            'city',
+            'district',
+            'latitude',
+            'longitude',
+            'cover_image',
+            'has_delivery',
+            'average_rating',
+            'total_reviews',
+            'average_price',
+            'opening_hours',
+            'delivery_hours',
+            'created_at',
+            'updated_at',
+        ]
+        read_only_fields = fields
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        # Konum verilmişse filtre katmanı `distance_km` ekler (km cinsinden).
+        if hasattr(instance, 'distance_km'):
+            data['distance_km'] = instance.distance_km
+
+        return data
