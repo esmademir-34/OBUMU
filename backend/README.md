@@ -320,7 +320,12 @@ Bilinmesi gerekenler:
 - API adresi tek bir yerde tutulmalı (Vite ise `.env` → `VITE_API_URL=https://obumu-backend.onrender.com`).
 - Giriş sonrası dönen `token`, isteklerde `Authorization: Token <token>` başlığıyla gönderilir.
 - Frontend'in yayındaki adresi `CORS_ALLOWED_ORIGINS`'e eklenmezse tarayıcı istekleri engeller.
-- Frontend statik bir siteyse Netlify, Vercel veya Render Static Site'a ücretsiz konabilir.
+- **Frontend de Render'da (Static Site) yayınlanacak** (ekip kararı). Kod depoya `frontend/`
+  olarak yüklenince `render.yaml`'daki kapalı "FRONTEND" bölümü açılır; Render ayrıca
+  `VITE_API_URL` (backend adresi) sorar. Vite değişkeni derleme anında koda gömüldüğü için
+  değiştirilirse frontend yeniden kurulmalı (Render → Manual Deploy).
+- Backend'de `CORS_ALLOWED_ORIGINS` = `http://localhost:5173,https://obumu-frontend.onrender.com`
+  (Render adı doluysa sonuna ek alır; gerçek adresi Render panelinden kontrol et).
 
 ## Çalışma saatlerini içe aktarma
 
