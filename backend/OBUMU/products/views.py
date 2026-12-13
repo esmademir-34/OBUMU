@@ -3,7 +3,8 @@
 Hepsi yalnızca giriş yapmış kullanıcılara açıktır (varsayılan IsAuthenticated).
 Pasif restoranların ve satışta olmayan ürünlerin kayıtları görünmez.
 """
-from django.db.models import F, Prefetch
+from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Subquery
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
@@ -50,9 +51,25 @@ def parse_positive_int(params, name):
 
 
 def visible_menu_items():
-    return MenuItem.objects.filter(
-        is_available=True, restaurant__is_active=True
-    ).select_related("product__category", "restaurant")
+    from stats.models import RestaurantClick
+
+    clicks = (
+        RestaurantClick.objects.filter(restaurant=OuterRef("restaurant_id"))
+        .order_by()
+        .values("restaurant")
+        .annotate(n=Count("pk"))
+        .values("n")
+    )
+    return (
+        MenuItem.objects.filter(is_available=True, restaurant__is_active=True)
+        .select_related("product__category", "restaurant")
+        # Karşılaştırmada restoran kartı tıklanma sayısı gösterilir (madde 4).
+        .annotate(
+            restaurant_click_count=Coalesce(
+                Subquery(clicks, output_field=IntegerField()), 0
+            )
+        )
+    )
 
 
 def apply_min_grams(queryset, params):

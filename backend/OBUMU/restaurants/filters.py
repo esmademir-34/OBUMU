@@ -3,11 +3,15 @@
 Geçersiz parametreler sessizce yok sayılmaz; 400 yanıtı üretilir, böylece
 frontend hataları erken fark eder.
 """
+import hashlib
 import math
 import unicodedata
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Optional
 
+from django.db.models import F
+from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 EARTH_RADIUS_KM = 6371.0088
@@ -22,8 +26,23 @@ ORDERING_FIELDS = {
     'average_rating': 'average_rating',
     'total_reviews': 'total_reviews',
     'created_at': 'created_at',
+    # Menüden otomatik hesaplanır; menüsü olmayanlar her iki yönde de sona.
+    'average_price': 'average_price',
 }
 DISTANCE_ORDERING = 'distance'
+# Popüler: en çok yorumlanan, sonra en çok favorilenen, sonra en çok tıklanan.
+POPULAR_ORDERING = 'popular'
+POPULAR_KEYS = ('total_reviews', 'favorites_count', 'click_count')
+
+
+def daily_mixed_order(restaurants, day):
+    """Filtre/sıralama seçilmediğinde: her gün farklı, gün içinde sabit karışık
+    sıra (madde 3). Sabit olması sayfalamada tekrar/atlama olmamasını sağlar."""
+    def key(restaurant):
+        digest = hashlib.sha256(f"{day.isoformat()}:{restaurant.pk}".encode())
+        return digest.hexdigest()
+
+    return sorted(restaurants, key=key)
 
 _TURKISH_FOLD = str.maketrans({
     'İ': 'i', 'I': 'i', 'ı': 'i',
@@ -129,24 +148,15 @@ class RestaurantFilters:
     lon: Optional[float] = None
     radius_km: Optional[float] = None
     ordering: str = ''
+    is_open: Optional[bool] = None
+    now: Optional[datetime] = None
 
     @property
     def has_location(self):
         return self.lat is not None and self.lon is not None
 
     @classmethod
-    def from_query_params(cls, params, require_location=False):
-        if params.get('is_open') not in (None, ''):
-            # Çalışma saatleri şimdilik serbest metin; "şu an açık mı?"
-            # güvenilir hesaplanamaz. Yok sayıp yanlış sonuç vermek yerine
-            # açıkça reddedilir.
-            raise ValidationError({
-                'is_open': (
-                    "Bu filtre henüz desteklenmiyor: çalışma saatleri "
-                    "yapılandırılmış biçimde tutulmuyor."
-                )
-            })
-
+    def from_query_params(cls, params, require_location=False, now=None):
         lat = _parse_float(params, 'lat', -90, 90)
         lon = _parse_float(params, 'lon', -180, 180)
         radius_km = _parse_float(params, 'radius', minimum=0)
@@ -184,9 +194,14 @@ class RestaurantFilters:
                     raise ValidationError({
                         'ordering': "distance yalnızca artan sıralanabilir."
                     })
+            elif field == POPULAR_ORDERING:
+                if ordering.startswith('-'):
+                    raise ValidationError({
+                        'ordering': "popular yalnızca en popülerden başlar (- olmadan)."
+                    })
             elif field not in ORDERING_FIELDS:
                 allowed = ', '.join(
-                    sorted(ORDERING_FIELDS) + [DISTANCE_ORDERING]
+                    sorted(ORDERING_FIELDS) + [DISTANCE_ORDERING, POPULAR_ORDERING]
                 )
                 raise ValidationError({
                     'ordering': f"Geçersiz sıralama. İzin verilenler: {allowed} "
@@ -203,6 +218,8 @@ class RestaurantFilters:
             lon=lon,
             radius_km=radius_km,
             ordering=ordering,
+            is_open=_parse_bool(params, 'is_open'),
+            now=now or timezone.localtime(),
         )
 
     # ------------------------------------------------------------------
@@ -223,10 +240,23 @@ class RestaurantFilters:
         if self.search:
             queryset = self._apply_search(queryset)
 
+        if self.is_open is not None:
+            queryset = self._apply_is_open(queryset)
+
         if self.has_location:
             return self._apply_location(queryset)
 
         return self._order_queryset(queryset)
+
+    def _apply_is_open(self, queryset):
+        """Çalışma saati girilmemiş restoranlar (durum bilinmiyor) ne "açık"
+        ne "kapalı" sonucunda çıkar; tahmin yürütülmez."""
+        ids = [
+            restaurant.pk
+            for restaurant in queryset.prefetch_related('hours')
+            if restaurant.is_open_at(self.now) is self.is_open
+        ]
+        return queryset.filter(pk__in=ids)
 
     def _apply_search(self, queryset):
         tokens = fold_text(self.search).split()
@@ -248,12 +278,16 @@ class RestaurantFilters:
 
     def _order_queryset(self, queryset):
         if not self.ordering:
-            return queryset.order_by('-created_at', '-id')
+            return daily_mixed_order(queryset, self.now.date())
+
+        if self.ordering == POPULAR_ORDERING:
+            return queryset.order_by(*(f"-{key}" for key in POPULAR_KEYS), 'id')
 
         descending = self.ordering.startswith('-')
-        column = ORDERING_FIELDS[self.ordering.lstrip('-')]
+        column = F(ORDERING_FIELDS[self.ordering.lstrip('-')])
+        column = column.desc(nulls_last=True) if descending else column.asc(nulls_last=True)
 
-        return queryset.order_by(f"{'-' if descending else ''}{column}", 'id')
+        return queryset.order_by(column, 'id')
 
     def _apply_location(self, queryset):
         queryset = queryset.filter(
@@ -299,10 +333,18 @@ class RestaurantFilters:
 
         if field == DISTANCE_ORDERING:
             key = lambda r: (r.distance_km, r.pk)
+        elif field == POPULAR_ORDERING:
+            key = lambda r: (
+                tuple(-(getattr(r, k, 0) or 0) for k in POPULAR_KEYS), r.pk
+            )
         elif field == 'name':
             key = lambda r: (fold_text(r.name), r.pk)
         else:
             attribute = ORDERING_FIELDS[field]
-            key = lambda r: (getattr(r, attribute), r.pk)
+            # Değeri olmayanlar (ör. menüsüz restoranın fiyatı) her yönde sona.
+            known = [r for r in restaurants if getattr(r, attribute) is not None]
+            unknown = [r for r in restaurants if getattr(r, attribute) is None]
+            known.sort(key=lambda r: (getattr(r, attribute), r.pk), reverse=descending)
+            return known + sorted(unknown, key=lambda r: r.pk)
 
         return sorted(restaurants, key=key, reverse=descending)

@@ -3,6 +3,7 @@ from django.urls import path
 from favorites.views import RestaurantFavoriteView
 from products.views import RestaurantMenuView
 from reviews.views import RestaurantRatingSummaryView, RestaurantReviewListCreateView
+from stats.views import RestaurantClickView
 
 from .views import (
     RestaurantDetailView,
@@ -18,4 +19,5 @@ urlpatterns = [
     path('<int:pk>/reviews/', RestaurantReviewListCreateView.as_view(), name='restaurant-reviews'),
     path('<int:pk>/ratings/', RestaurantRatingSummaryView.as_view(), name='restaurant-ratings'),
     path('<int:pk>/favorite/', RestaurantFavoriteView.as_view(), name='restaurant-favorite'),
+    path('<int:pk>/click/', RestaurantClickView.as_view(), name='restaurant-click'),
 ]

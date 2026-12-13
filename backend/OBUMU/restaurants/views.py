@@ -1,4 +1,6 @@
-from django.db.models import Count
+from django.db.models import Count, IntegerField, OuterRef, Subquery
+from django.db.models.functions import Coalesce
+from django.utils import timezone
 from rest_framework import generics
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
@@ -8,10 +10,30 @@ from .pagination import RestaurantPagination
 from .serializers import RestaurantSerializer
 
 
+def count_of(model, field="restaurant"):
+    """Restorana bağlı kayıt sayısı (alt sorgu; JOIN çarpması olmaz)."""
+    rows = (
+        model.objects.filter(**{field: OuterRef("pk")})
+        .order_by()
+        .values(field)
+        .annotate(n=Count("pk"))
+        .values("n")
+    )
+    return Coalesce(Subquery(rows, output_field=IntegerField()), 0)
+
+
 def restaurants_with_counts():
-    """Aktif restoranlar + kaç kişinin favorilediği (favorites_count)."""
-    return Restaurant.objects.filter(is_active=True).annotate(
-        favorites_count=Count("favorites", distinct=True)
+    """Aktif restoranlar + favorites_count, click_count; saatler önceden yüklü."""
+    from favorites.models import Favorite
+    from stats.models import RestaurantClick
+
+    return (
+        Restaurant.objects.filter(is_active=True)
+        .annotate(
+            favorites_count=count_of(Favorite),
+            click_count=count_of(RestaurantClick),
+        )
+        .prefetch_related("hours")
     )
 
 
@@ -39,6 +61,7 @@ class ActiveRestaurantMixin:
     def get_serializer_context(self):
         context = super().get_serializer_context()
         context["favorite_ids"] = favorite_ids_for(self.request.user)
+        context["now"] = timezone.localtime()
         return context
 
 

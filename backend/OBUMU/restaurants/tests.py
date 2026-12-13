@@ -229,9 +229,9 @@ class RestaurantListTests(APITestCase):
         self.assertEqual(self.client.get(self.url, {"min_rating": "6"}).status_code, 400)
         self.assertEqual(self.client.get(self.url, {"min_rating": "-1"}).status_code, 400)
 
-    def test_is_open_is_explicitly_unsupported(self):
+    def test_is_open_must_be_boolean(self):
         make_restaurant("A")
-        response = self.client.get(self.url, {"is_open": "true"})
+        response = self.client.get(self.url, {"is_open": "belki"})
         self.assertEqual(response.status_code, 400)
         self.assertIn("is_open", response.json())
 

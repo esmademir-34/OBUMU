@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import serializers
 
 from .models import Restaurant
@@ -50,6 +51,24 @@ class RestaurantSerializer(serializers.ModelSerializer):
         # Kaç kişinin favorilediği herkese açık; kimin favorilediği asla dönmez.
         if hasattr(instance, 'favorites_count'):
             data['favorites_count'] = instance.favorites_count
+
+        if hasattr(instance, 'click_count'):
+            data['click_count'] = instance.click_count
+
+        # Yapılandırılmış çalışma saatleri ve şu anki durum (saat yoksa null).
+        hours = list(instance.hours.all())
+        data['hours'] = [
+            {
+                'weekday': h.weekday,
+                'weekday_name': h.get_weekday_display(),
+                'opens': h.opens.strftime('%H:%M'),
+                'closes': h.closes.strftime('%H:%M'),
+            }
+            for h in hours
+        ]
+        data['is_open'] = instance.is_open_at(
+            self.context.get('now') or timezone.localtime()
+        )
 
         # Giriş yapan kullanıcı için "favorimde mi?" (girişsiz: false).
         if self.context.get('all_favorite'):

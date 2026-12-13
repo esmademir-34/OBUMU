@@ -133,3 +133,54 @@ class Restaurant(models.Model):
     def __str__(self):
         return self.name
 
+    def is_open_at(self, when):
+        """Yapılandırılmış saatlere göre açık mı? Saat girilmemişse None.
+
+        Liste görünümlerinde `hours` prefetch edilir; tek tek sorgu atılmaz.
+        """
+        from .hours import is_open_at
+
+        return is_open_at(
+            ((h.weekday, h.opens, h.closes) for h in self.hours.all()), when
+        )
+
+
+class OpeningHour(models.Model):
+    """Bir günün çalışma aralığı. Aynı güne birden çok aralık girilebilir
+    (öğle arası gibi). Kapanış açılıştan önceyse gece yarısını geçer;
+    açılış = kapanış ise 24 saat açıktır. Kaydı olmayan gün kapalıdır."""
+
+    WEEKDAY_CHOICES = [
+        (0, "Pazartesi"), (1, "Salı"), (2, "Çarşamba"), (3, "Perşembe"),
+        (4, "Cuma"), (5, "Cumartesi"), (6, "Pazar"),
+    ]
+
+    restaurant = models.ForeignKey(
+        Restaurant,
+        on_delete=models.CASCADE,
+        related_name="hours",
+        verbose_name="Restoran",
+    )
+    weekday = models.PositiveSmallIntegerField(
+        choices=WEEKDAY_CHOICES, verbose_name="Gün"
+    )
+    opens = models.TimeField(verbose_name="Açılış")
+    closes = models.TimeField(verbose_name="Kapanış")
+
+    class Meta:
+        verbose_name = "Çalışma saati"
+        verbose_name_plural = "Çalışma saatleri"
+        ordering = ["weekday", "opens"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(weekday__gte=0, weekday__lte=6),
+                name="openinghour_weekday_0_6",
+            ),
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.restaurant} {self.get_weekday_display()} "
+            f"{self.opens:%H:%M}-{self.closes:%H:%M}"
+        )
+

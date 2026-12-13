@@ -83,15 +83,40 @@ Favori ekle/çıkar yanıtı: `{restaurant, is_favorite, favorites_count}`.
 favori restoranları, en son eklenen önce, restoran listesiyle aynı formatta ve sayfalı.
 Başka birinin favorilerini görmenin bir yolu yoktur (madde 2 ve 7).
 
-Liste parametreleri: `search` (ad, açıklama, adres; Türkçe karakterden/büyük-küçük harften
-bağımsız, çok kelimede hepsi aranır), `district`, `city`, `has_delivery=true|false`,
-`min_rating=0..5`, `ordering` (`name, average_rating, total_reviews, created_at`,
-başına `-` ile ters; konum varsa `distance`), `lat`+`lon`(+`radius`), `page`, `page_size` (en çok 100).
-Geçersiz parametre `400` döner (sessizce yok sayılmaz). `latitude, longitude, average_rating`
-JSON'da **sayı**dır. Konum verildiğinde her kayıtta `distance_km` bulunur.
+Liste parametreleri (hepsi birlikte kullanılabilir): `search` (ad, açıklama, adres;
+Türkçe karakterden/büyük-küçük harften bağımsız, çok kelimede hepsi aranır), `district`, `city`,
+`has_delivery=true|false`, `min_rating=0..5`, `is_open=true|false`, `lat`+`lon`(+`radius`),
+`ordering`, `page`, `page_size` (en çok 100).
+Geçersiz parametre `400` döner (sessizce yok sayılmaz). `latitude, longitude, average_rating,
+average_price` JSON'da **sayı**dır. Konum verildiğinde her kayıtta `distance_km` bulunur.
 
-**Henüz yok (bilerek):** `is_open` filtresi (`400` döner; çalışma saatleri serbest metin,
-yapılandırılmış model gelince eklenecek) ve `featured/` (kriter netleşmedi, aşağıya bak).
+**Filtre → parametre eşlemesi (madde 3):**
+
+| Ekrandaki filtre | Parametre |
+|---|---|
+| Yakınımdaki | `lat`, `lon` (+ `radius` km) — konum izni yoksa gönderme; diğerleri çalışır |
+| Popüler | `ordering=popular` — en çok yorum, eşitse en çok favori, eşitse en çok tıklama |
+| En yüksek puanlı | `ordering=-average_rating` (+ istersen `min_rating`) |
+| En uygun fiyatlı | `ordering=average_price` — menü ortalaması, menüsü olmayanlar sona |
+| Paket servis | `has_delivery=true` |
+| Şu anda açık | `is_open=true` |
+
+`ordering` değerleri: `name, average_rating, total_reviews, created_at, average_price`
+(başına `-` ile ters), `popular`, konum varsa `distance` (konum verilince varsayılan).
+**Hiç `ordering` yoksa:** karışık sıra — her gün değişir, gün içinde sabittir (sayfalama bozulmaz).
+
+**Her restoran kaydında ayrıca:** `favorites_count`, `is_favorite`, `click_count`,
+`is_open` (`true` / `false` / saat girilmemişse `null`) ve `hours`:
+`[{weekday: 0-6 (0 = Pazartesi), weekday_name, opens: "09:00", closes: "22:00"}]`.
+`average_price` menüdeki satıştaki ürünlerin ortalamasıdır (otomatik; menü yoksa `null`).
+
+**Çalışma saati kuralları:** kapanış açılıştan önceyse gece yarısını geçer (`17:00–04:00`
+ertesi sabah 04:00'e kadar açık); açılış = kapanış ise 24 saat; kaydı olmayan gün kapalı.
+Hiç saat girilmemiş restoranın durumu bilinmez (`is_open: null`) ve `is_open` filtresinin
+ne `true` ne `false` sonucunda çıkar. Saat Türkiye saatine göre hesaplanır. Saatler yönetici
+panelinde restoran sayfasından düzenlenir (işletme paneli 3. aşamada).
+
+**Henüz yok (bilerek):** `featured/` (sponsor sistemi 4. aşamada).
 
 ### Yorum ve puan — `/api/restaurants/<id>/reviews/`, `/api/reviews/<id>/` (hepsi giriş ister)
 
@@ -146,7 +171,7 @@ Yapı: **yemek türü** (`Döner`) → **ürün çeşidi** (`Tavuk Döner`, `Et 
 | `GET /<id>/compare/?min_grams=&ordering=` | Çeşidin restoranlardaki fiyatları: `{product, count, results}`. |
 
 Karşılaştırma satırı: `id, name, product, description, price, grams, grams_display, image,
-restaurant{id, name, average_rating, total_reviews, has_delivery}`.
+restaurant{id, name, average_rating, total_reviews, has_delivery, click_count}`.
 `ordering`: `price` (varsayılan, en ucuz önce), `grams`, `rating`; başına `-` ile ters.
 Gramaj sıralamasında gramajı belirtilmeyenler sona gider.
 
@@ -155,7 +180,32 @@ Gramaj kuralları: gramaj yoksa `grams: null`, `grams_display: "Gramaj belirtilm
 gramajsızlar çıkarılır. `price` JSON'da sayıdır. Pasif restoran ve satışta olmayan ürün görünmez.
 
 Ürün/menü girişi şimdilik yönetici panelinden (`/admin/`) yapılır; işletme paneli 3. aşamada.
-Restoran kartı tıklanma sayısı istatistik modülüyle (2. aşama) karşılaştırmaya eklenecek.
+
+### İstatistik — `/api/stats/` (madde 12)
+
+| HTTP | Yol | Giriş | Açıklama |
+|---|---|---|---|
+| POST | `/api/stats/visit/` | — | Site ziyaretini kaydet. Gövde: `{visitor_id}` (isteğe bağlı; tarayıcıda `localStorage`'da saklanan rastgele kimlik, 8–64 karakter: harf, rakam, `-`, `_`). Aynı kimlik aynı gün bir kez sayılır. Yanıt `{counted}`. Sayfa açılışında **bir kez** çağır. |
+| POST | `/api/restaurants/<id>/click/` | — | Restoran kartı tıklamasını kaydet. Yanıt `{restaurant, click_count}`. |
+| GET | `/api/stats/` | ✔ | `{total_site_visits, total_restaurant_clicks, total_registered_users, sponsored_restaurants}` |
+| GET | `/api/stats/restaurants/` | ✔ | Restoran bazında tıklanma: `[{id, name, click_count}]`, çoktan aza. |
+
+Hepsi gerçek kayıtlardan hesaplanır. `total_registered_users` aktif olsun olmasın bütün hesaplar.
+`sponsored_restaurants` sponsor sistemi (4. aşama) gelene kadar `null` — sayı uydurulmaz.
+Kayıt uçları herkese açık ve oran sınırlıdır (varsayılan 120/dk, `THROTTLE_TRACKING_RATE`).
+Kişisel bilgi tutulmaz; tıklamada yalnızca girişliyse kullanıcı bağlanır.
+
+## Çalışma saatlerini içe aktarma
+
+```bash
+python manage.py import_opening_hours            # DRY-RUN: ne yazılacağını ve elle girilecekleri gösterir
+python manage.py import_opening_hours --apply    # ayrıştırılabilenleri yazar
+python manage.py import_opening_hours -v 2       # her restoranın gün gün saatlerini de listeler
+```
+
+Restoranların serbest metin `opening_hours` alanını gün gün kayda çevirir. Zaten saati
+olan restorana dokunmaz. Anlamı kesin olmayanlar (mevsimlik "Yaz/Kış", "teyit bekliyor")
+yazılmaz, elle girilmek üzere listelenir — Neon'da şu an 5 restoran böyle (aşağıya bak).
 
 ## 35 restoranı içe aktarma
 
@@ -172,10 +222,12 @@ hiçbir şey yazmadan hata verir. `created_at` içe aktarılmaz (kaynakta saat d
 
 ## Açık konular (karar/doğrulama bekleyen)
 
-1. **Neon:** hangi proje güncel (`my-neon-project` / `twilight-surf-72375051`) ve gerçek
-   kolonlar doğrulanmadı. Bu yüzden DB'ye bağlanılmadı, SQL taslağı çalıştırılmadı.
-2. **`featured/` kriteri:** editör seçimi mi, puana göre mi, sponsorlu mu? Sponsorlu içerik
-   "Sponsorlu" etiketi taşımalı ve organik sıralamayı gizlice değiştirmemeli; bu yüzden uydurulmadı.
+1. **Elle girilmesi gereken çalışma saatleri (5 restoran):** #1 Kırmızı Tantuni ("teyit
+   bekliyor"), #9 Sokak Cafe, #27 Atom Dünyası, #30 Köşem Restoran, #33 Poyraz Lokantası
+   (mevsimlik Yaz/Kış). Hangi ayların "yaz" sayılacağı belli değil; saatler girilene kadar
+   bu restoranlarda `is_open: null`. Yönetici panelinden girilebilir.
+2. **`featured/` (Öne Çıkanlar):** madde 11'e göre sponsorlu işletmeler; "Sponsorlu"
+   etiketi taşımalı ve organik sıralamayı/puanı etkilememeli. 4. aşamada.
 3. **`radius` birimi:** kodda km varsayıldı (belgede birim yok). Frontend ile teyit edilmeli.
 4. **Doğrulama e-postası:** gerçek SMTP sağlayıcısı belli değil; süresi dolan/kaybolan
    bağlantı için "yeniden gönder" uç noktası yok (belgede tanımlı değil).

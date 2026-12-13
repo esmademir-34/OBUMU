@@ -79,3 +79,8 @@ class ComparisonItemSerializer(MenuItemSerializer):
     class Meta(MenuItemSerializer.Meta):
         fields = MenuItemSerializer.Meta.fields + ["restaurant"]
         read_only_fields = fields
+
+    def to_representation(self, item):
+        data = super().to_representation(item)
+        data["restaurant"]["click_count"] = getattr(item, "restaurant_click_count", 0)
+        return data

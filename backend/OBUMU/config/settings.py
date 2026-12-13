@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     'products',
     'reviews',
     'favorites',
+    'stats',
 ]
 
 
@@ -202,6 +203,8 @@ REST_FRAMEWORK = {
         # ScopedRateThrottle ile login/register uçlarında kaba kuvveti sınırlar.
         'login': os.environ.get('THROTTLE_LOGIN_RATE', '10/min'),
         'register': os.environ.get('THROTTLE_REGISTER_RATE', '10/hour'),
+        # Ziyaret/tıklama kaydı (herkese açık uçlar) için kötüye kullanım sınırı.
+        'tracking': os.environ.get('THROTTLE_TRACKING_RATE', '120/min'),
     },
 }
 
