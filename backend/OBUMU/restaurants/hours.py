@@ -59,6 +59,11 @@ def parse_opening_hours(text):
     if "teyit" in lowered or "yaz:" in lowered or "kış:" in lowered:
         return None
 
+    # "Her gün 09:00 - 00:00" / "Her gün: 09:00 - 00:00" → baştaki ifade atılır.
+    every_day = re.match(r"^her ?g[üu]n:?\s*(.*)$", lowered)
+    if every_day:
+        value = lowered = every_day.group(1)
+
     if lowered in ("7/24 açık", "7/24 acik", "7/24", "24 saat açık", "24 saat acik"):
         return [(day, time(0, 0), time(0, 0)) for day in ALL_DAYS]
 

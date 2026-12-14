@@ -51,6 +51,12 @@ TUESDAY = (2026, 12, 15)
 
 
 class ParseOpeningHoursTests(TestCase):
+    def test_every_day_prefix(self):
+        for text in ("Her gün 09:00 - 00:00", "Her gün: 09:00 - 00:00", "her gun 09:00-00:00"):
+            rows = parse_opening_hours(text)
+            self.assertEqual(len(rows), 7, text)
+            self.assertEqual(rows[0][1:], (time(9, 0), time(0, 0)), text)
+
     def test_simple_range_every_day(self):
         rows = parse_opening_hours("08:30 - 23:30")
         self.assertEqual(len(rows), 7)
