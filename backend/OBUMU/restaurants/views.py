@@ -118,3 +118,10 @@ class RestaurantDetailView(ActiveRestaurantMixin, generics.RetrieveAPIView):
     """GET /api/restaurants/<id>/ (yalnızca giriş yapmış kullanıcılar)"""
 
     permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return super().get_queryset().prefetch_related("photos")
+
+    def get_serializer_context(self):
+        # Galeri yalnızca detayda verilir (listede kartlar hafif kalsın).
+        return {**super().get_serializer_context(), "with_gallery": True}

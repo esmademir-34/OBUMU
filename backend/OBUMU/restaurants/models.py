@@ -184,3 +184,31 @@ class OpeningHour(models.Model):
             f"{self.opens:%H:%M}-{self.closes:%H:%M}"
         )
 
+
+
+MAX_GALLERY_PHOTOS = 20
+
+
+class RestaurantPhoto(models.Model):
+    """Restoran galerisi (iç mekân, dış görünüş, yemekler...). Kapak fotoğrafı ayrıdır."""
+
+    restaurant = models.ForeignKey(
+        Restaurant,
+        on_delete=models.CASCADE,
+        related_name="photos",
+        verbose_name="Restoran",
+    )
+    image = models.ImageField(upload_to="restaurant_gallery/", verbose_name="Fotoğraf")
+    caption = models.CharField(max_length=120, blank=True, verbose_name="Açıklama")
+    order = models.PositiveSmallIntegerField(
+        default=0, verbose_name="Sıra", help_text="Küçük sayı önce gösterilir."
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Galeri fotoğrafı"
+        verbose_name_plural = "Galeri fotoğrafları"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.restaurant} – fotoğraf #{self.pk}"

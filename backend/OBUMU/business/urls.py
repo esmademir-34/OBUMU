@@ -4,6 +4,8 @@ from promotions.views import MyCampaignView, MyCampaignsView, MySponsorApplicati
 
 from .views import (
     ApplicationListCreateView,
+    MyGalleryPhotoView,
+    MyGalleryView,
     MyMenuItemView,
     MyMenuView,
     MyRestaurantDetailView,
@@ -20,6 +22,8 @@ urlpatterns = [
          name='business-hours'),
     path('restaurants/<int:pk>/menu/', MyMenuView.as_view(), name='business-menu'),
     path('menu-items/<int:pk>/', MyMenuItemView.as_view(), name='business-menu-item'),
+    path('restaurants/<int:pk>/photos/', MyGalleryView.as_view(), name='business-gallery'),
+    path('photos/<int:pk>/', MyGalleryPhotoView.as_view(), name='business-gallery-photo'),
     path('restaurants/<int:pk>/campaigns/', MyCampaignsView.as_view(),
          name='business-campaigns'),
     path('campaigns/<int:pk>/', MyCampaignView.as_view(), name='business-campaign'),

@@ -13,7 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from products.models import MenuItem
-from restaurants.models import OpeningHour, Restaurant
+from restaurants.models import MAX_GALLERY_PHOTOS, OpeningHour, Restaurant, RestaurantPhoto
 
 from . import changes
 from .models import BusinessApplication, ChangeRecord, RestaurantManager
@@ -21,6 +21,8 @@ from .serializers import (
     BusinessApplicationSerializer,
     BusinessMenuItemSerializer,
     BusinessRestaurantSerializer,
+    GalleryPhotoSerializer,
+    GalleryPhotoUpdateSerializer,
     HoursSerializer,
 )
 
@@ -210,5 +212,79 @@ class MyMenuItemView(APIView):
             restaurant, request.user, ChangeRecord.TARGET_MENU_ITEM, "delete",
             {name: {"old": value, "new": None} for name, value in before.items()},
             target_id=item_id,
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# --- Panel: galeri ---------------------------------------------------------
+class MyGalleryView(APIView):
+    """GET  /api/business/restaurants/<id>/photos/ — galeri
+    POST /api/business/restaurants/<id>/photos/ — fotoğraf ekle (multipart: image, caption, order)"""
+
+    parser_classes = [MultiPartParser, FormParser]
+
+    def get(self, request, pk):
+        restaurant = managed_restaurant(request.user, pk)
+        return Response(GalleryPhotoSerializer(
+            restaurant.photos.all(), many=True, context={"request": request}
+        ).data)
+
+    @transaction.atomic
+    def post(self, request, pk):
+        restaurant = managed_restaurant(request.user, pk, lock=True)
+        if restaurant.photos.count() >= MAX_GALLERY_PHOTOS:
+            raise ValidationError(
+                {"detail": f"Galeride en fazla {MAX_GALLERY_PHOTOS} fotoğraf olabilir."}
+            )
+        serializer = GalleryPhotoSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        photo = serializer.save(restaurant=restaurant)
+
+        changes.record(
+            restaurant, request.user, ChangeRecord.TARGET_PHOTO, "create",
+            changes.diff({}, changes.snapshot(photo, changes.PHOTO_FIELDS)),
+            target_id=photo.pk,
+        )
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+class MyGalleryPhotoView(APIView):
+    """PATCH/DELETE /api/business/photos/<id>/ — açıklama/sıra değiştir, sil."""
+
+    def _photo(self, request, pk):
+        photo = get_object_or_404(RestaurantPhoto.objects.select_for_update(), pk=pk)
+        managed_restaurant(request.user, photo.restaurant_id)
+        return photo
+
+    @transaction.atomic
+    def patch(self, request, pk):
+        photo = self._photo(request, pk)
+        before = changes.snapshot(photo, changes.PHOTO_FIELDS)
+        serializer = GalleryPhotoUpdateSerializer(
+            photo, data=request.data, partial=True, context={"request": request}
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+
+        photo.refresh_from_db()
+        changes.record(
+            photo.restaurant, request.user, ChangeRecord.TARGET_PHOTO, "update",
+            changes.diff(before, changes.snapshot(photo, changes.PHOTO_FIELDS)),
+            target_id=photo.pk,
+        )
+        return Response(serializer.data)
+
+    @transaction.atomic
+    def delete(self, request, pk):
+        photo = self._photo(request, pk)
+        before = changes.snapshot(photo, changes.PHOTO_FIELDS)
+        restaurant, photo_id = photo.restaurant, photo.pk
+        # Dosya silinmez: yönetici silmeyi geri alabilsin.
+        photo.delete()
+
+        changes.record(
+            restaurant, request.user, ChangeRecord.TARGET_PHOTO, "delete",
+            {name: {"old": value, "new": None} for name, value in before.items()},
+            target_id=photo_id,
         )
         return Response(status=status.HTTP_204_NO_CONTENT)

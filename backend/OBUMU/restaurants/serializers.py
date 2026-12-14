@@ -83,6 +83,17 @@ class RestaurantSerializer(serializers.ModelSerializer):
         else:
             data['is_favorite'] = instance.pk in self.context.get('favorite_ids', set())
 
+        if self.context.get('with_gallery'):
+            request = self.context.get('request')
+
+            def absolute(url):
+                return request.build_absolute_uri(url) if request else url
+
+            data['photos'] = [
+                {'id': p.id, 'image': absolute(p.image.url), 'caption': p.caption}
+                for p in instance.photos.all()
+            ]
+
         # Konum verilmişse filtre katmanı `distance_km` ekler (km cinsinden).
         if hasattr(instance, 'distance_km'):
             data['distance_km'] = instance.distance_km

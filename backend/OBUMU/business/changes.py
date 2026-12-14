@@ -12,7 +12,7 @@ from django.utils import timezone
 
 from audit.utils import diff, log_admin_action, snapshot
 from products.models import MenuItem
-from restaurants.models import OpeningHour, Restaurant
+from restaurants.models import OpeningHour, Restaurant, RestaurantPhoto
 
 from .models import ChangeRecord
 
@@ -24,6 +24,13 @@ RESTAURANT_FIELDS = (
 MENU_ITEM_FIELDS = (
     "product_id", "name", "description", "price", "grams", "image", "is_available",
 )
+PHOTO_FIELDS = ("image", "caption", "order")
+
+# Tek tek kayıtlardan oluşan değişiklik türleri: (model, kullanıcıya gösterilen ad).
+ROW_TARGETS = {
+    ChangeRecord.TARGET_MENU_ITEM: (MenuItem, "menü ürünü"),
+    ChangeRecord.TARGET_PHOTO: (RestaurantPhoto, "galeri fotoğrafı"),
+}
 
 
 class RevertError(Exception):
@@ -107,23 +114,25 @@ def revert(change_record, admin):
             for day, opens, closes in changes["hours"]["old"]
         )
 
-    elif target == ChangeRecord.TARGET_MENU_ITEM:
-        item = MenuItem.objects.filter(pk=change_record.target_id).first()
+    elif target in ROW_TARGETS:
+        model, label = ROW_TARGETS[target]
+        item = model.objects.filter(pk=change_record.target_id).first()
 
         if action == "create":
             if item is not None:
                 item.delete()
         elif action == "delete":
             if item is not None:
-                raise RevertError("Bu numarayla bir menü ürünü zaten var.")
-            item = MenuItem(
+                raise RevertError(f"Bu numarayla bir {label} zaten var.")
+            item = model(
                 pk=change_record.target_id, restaurant=change_record.restaurant
             )
             _set_fields(item, {k: v["old"] for k, v in changes.items()})
             item.save()
         else:
             if item is None:
-                raise RevertError("Menü ürünü sonradan silinmiş; önce silmeyi geri alın.")
+                raise RevertError(
+                    f"{label.capitalize()} sonradan silinmiş; önce silmeyi geri alın.")
             _check_current(snapshot(item, changes), change_record)
             _set_fields(item, {k: v["old"] for k, v in changes.items()})
             item.save()
@@ -143,6 +152,6 @@ def revert(change_record, admin):
 
 
 __all__ = [
-    "RESTAURANT_FIELDS", "MENU_ITEM_FIELDS", "RevertError",
+    "RESTAURANT_FIELDS", "MENU_ITEM_FIELDS", "PHOTO_FIELDS", "RevertError",
     "diff", "hours_snapshot", "record", "revert", "snapshot",
 ]

@@ -117,10 +117,12 @@ class ChangeRecord(models.Model):
     TARGET_RESTAURANT = "restaurant"
     TARGET_MENU_ITEM = "menu_item"
     TARGET_HOURS = "opening_hours"
+    TARGET_PHOTO = "photo"
     TARGET_CHOICES = [
         (TARGET_RESTAURANT, "Restoran bilgisi"),
         (TARGET_MENU_ITEM, "Menü ürünü"),
         (TARGET_HOURS, "Çalışma saatleri"),
+        (TARGET_PHOTO, "Galeri fotoğrafı"),
     ]
     ACTION_CHOICES = [
         ("create", "Ekleme"),

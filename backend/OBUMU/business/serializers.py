@@ -4,7 +4,7 @@ from django.conf import settings
 from rest_framework import serializers
 
 from products.models import MenuItem, Product
-from restaurants.models import Restaurant
+from restaurants.models import Restaurant, RestaurantPhoto
 from users.utils import normalize_phone
 
 from .models import BusinessApplication
@@ -173,3 +173,25 @@ __all__ = [
     "BusinessApplicationSerializer", "BusinessMenuItemSerializer",
     "BusinessRestaurantSerializer", "HoursSerializer",
 ]
+
+
+class GalleryPhotoSerializer(serializers.ModelSerializer):
+    image = serializers.ImageField(validators=[validate_image_size])
+    order = serializers.IntegerField(min_value=0, max_value=1000, required=False)
+
+    class Meta:
+        model = RestaurantPhoto
+        fields = ["id", "image", "caption", "order", "created_at"]
+        read_only_fields = ["id", "created_at"]
+
+    def validate_caption(self, value):
+        return value.strip()
+
+
+class GalleryPhotoUpdateSerializer(GalleryPhotoSerializer):
+    """Düzenlemede yalnızca açıklama ve sıra değişir (fotoğraf değişmez: sil + ekle)."""
+
+    image = serializers.ImageField(read_only=True)
+
+    class Meta(GalleryPhotoSerializer.Meta):
+        read_only_fields = ["id", "image", "created_at"]

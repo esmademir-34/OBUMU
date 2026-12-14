@@ -391,6 +391,8 @@ class AdminAuditTests(TestCase):
             "hours-TOTAL_FORMS": "1", "hours-INITIAL_FORMS": "0",
             "hours-MIN_NUM_FORMS": "0", "hours-MAX_NUM_FORMS": "1000",
             "hours-0-weekday": "2", "hours-0-opens": "09:00", "hours-0-closes": "18:00",
+            "photos-TOTAL_FORMS": "0", "photos-INITIAL_FORMS": "0",
+            "photos-MIN_NUM_FORMS": "0", "photos-MAX_NUM_FORMS": "20",
         })
         data.pop("cover_image", None)
         data.pop("has_delivery", None)

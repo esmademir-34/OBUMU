@@ -127,7 +127,8 @@ average_price` JSON'da **sayı**dır. Konum verildiğinde her kayıtta `distance
 total_reviews, starting_price, cover_image, is_open, has_delivery` (+ `is_sponsored`).
 `starting_price`: satıştaki en ucuz menü ürününün fiyatı ("…₺'den başlayan"); menü yoksa
 `null` (kartta fiyat gösterme). `cover_image` fotoğraf yoksa `null`. Detay (`/<id>/`, girişli)
-aynı alanlara ek olarak `latitude, longitude` (harita), telefon, adres ve saatleri verir.
+aynı alanlara ek olarak `latitude, longitude` (harita), telefon, adres, saatleri ve
+**galeriyi** verir: `photos: [{id, image, caption}]` (sıralı; galeri yoksa `[]`).
 
 **Her restoran kaydında ayrıca:** `favorites_count`, `is_favorite`, `click_count`,
 `is_open` (`true` / `false` / saat girilmemişse `null`) ve `hours`:
@@ -239,8 +240,11 @@ işaretler, gerekirse mevcut restoranı seçer (boşsa yeni restoran açılır) 
 | PUT | `restaurants/<id>/hours/` | Haftalık saatlerin **tamamı**: `{"hours": [{"weekday": 0, "opens": "09:00", "closes": "22:00"}]}`. Gönderilmeyen gün kapalı; günde en çok 3 aralık. |
 | GET / POST | `restaurants/<id>/menu/` | Menü (satışta olmayanlar dahil) / ürün ekle: `product` (çeşit id), `price`, isteğe bağlı `name, description, grams, image, is_available`. |
 | PATCH / DELETE | `menu-items/<id>/` | Fiyat değiştir, düzenle / sil. |
+| GET / POST | `restaurants/<id>/photos/` | Galeri / fotoğraf ekle (`multipart/form-data`: `image` zorunlu, en çok 5 MB; isteğe bağlı `caption` (≤120), `order` (küçük önce)). En çok 20 fotoğraf. |
+| PATCH / DELETE | `photos/<id>/` | Açıklama/sıra değiştir / sil. Fotoğrafın kendisi değiştirilemez: silip yenisini ekle. |
 
-Kendi restoranı olmayan kayda erişim `403`. Değişiklikler **hemen yayınlanır**; her biri
+Yöneticiler galeriye `/admin/` → *Restoranlar* → restoran sayfasındaki **Galeri** bölümünden de
+fotoğraf ekler (işletme hesabı olmayan restoranlar için). Kendi restoranı olmayan kayda erişim `403`. Değişiklikler **hemen yayınlanır**; her biri
 yöneticilere bildirim olarak düşer (`/admin/` → *İşletme değişiklikleri (bildirimler)*):
 işletme, işlemi yapan hesap, ne değişti, eski ve yeni değer, tarih-saat. Hiçbir şey
 değişmediyse bildirim açılmaz. Yönetici bildirimi seçip **"geri al"** diyebilir; kayıt
