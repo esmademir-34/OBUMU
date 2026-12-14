@@ -1,0 +1,7 @@
+{"id":19,"name":"Klas Tantuni","note":"Kaynak: menü fotoğrafı; Et Tantuni 280 (Açelya), elle yazılmış satır Yoğurtlu Et Tantuni 400 (13.12.2026). Gramaj yok -> grams NULL.",
+"items":[
+["Yoğurtlu Et Tantuni","Tantuni",400,null,""],["Et Tantuni","Tantuni",280,null,""],
+["Tavuk Döner","Döner",170,null,"Tavuk Döner Dürüm"],["Pilav Üstü Tavuk Döner","Döner",300,null,"Tavuk Döner Pilav Üstü"],
+["Ayran","İçecek",40,null,""],["Şalgam","İçecek",50,null,""],
+["Kola","İçecek",60,null,"Şişe Kola"],["Kola","İçecek",70,null,"Kutu Kola"],
+["1 L Kola","İçecek",120,null,"1 Litre Kola"],["Su","İçecek",10,null,"0.5 Su"]]}

@@ -1,0 +1,8 @@
+{"id":31,"name":"Harbi Tantuni Döner Çorba","note":"Kaynak: Açelya'nın ilettiği mesajlar (13.12.2026). Döner dürüm/servisin tavuk mu et mi olduğu belirtilmedi. Gramaj yok -> grams NULL.",
+"items":[
+["Et Tantuni","Tantuni",270,null,""],["Tavuk Tantuni","Tantuni",150,null,""],
+["Döner Dürüm","Döner",150,null,""],["Döner Servis","Döner",270,null,""],
+["Mercimek Çorbası","Çorba",120,null,""],["Paça Çorbası","Çorba",300,null,"Kelle Paça Çorbası"],
+["Yoğurtlu Tavuk Tantuni","Tantuni",180,null,""],["Yoğurtlu Et Tantuni","Tantuni",300,null,""],
+["Su","İçecek",20,null,""],["Kola","İçecek",70,null,"Kutu Kola (Pepsi 330 ml)"],["Şalgam","İçecek",30,null,"Bardak Şalgam"],
+["Ayran Küçük","İçecek",30,null,"Küçük Ayran"],["1 L Kola","İçecek",120,null,"1 Litre Kola"]]}

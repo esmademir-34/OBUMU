@@ -1,0 +1,10 @@
+{"id":12,"name":"İnci Midye Kokoreç Erdemli","note":"Kaynak: masa menüsü fotoğrafı (13.12.2026). Midye Kg -> grams 1000; diğerlerinde gramaj yok -> grams NULL.",
+"items":[
+["Kokoreç","Kokoreç",320,null,""],["Atom Kokoreç","Kokoreç",430,null,""],["Halka Kokoreç","Kokoreç",430,null,""],
+["İnci Special Kokoreç","Kokoreç",430,null,"İnci Special"],["Güveç Kokoreç","Kokoreç",430,null,""],["Çeyrek Kokoreç","Kokoreç",190,null,""],
+["Köfte","Köfte",320,null,""],["Köfte Servis","Yemek",430,null,""],["Sucuk","Izgara",320,null,""],["Sucuk Servis","Izgara",430,null,""],
+["Midye","Midye",700,1000,"Midye Kg"],["Midye","Midye",12,null,"Midye Tane Küçük"],["Midye","Midye",15,null,"Midye Tane Orta"],["Midye","Midye",20,null,"Midye Tane Büyük"],
+["Kızarmış Mumbar","Kokoreç",460,null,""],["Haşlanmış Mumbar","Kokoreç",440,null,""],
+["Haşlanmış Mumbar","Kokoreç",240,null,"Yarım Haşlanmış Mumbar"],["Kızarmış Mumbar","Kokoreç",260,null,"Yarım Kızarmış Mumbar"],["Şırdan","Kokoreç",260,null,""],
+["Kola","İçecek",60,null,""],["Fanta","İçecek",60,null,""],["Ayran","İçecek",60,null,""],["Şalgam","İçecek",60,null,""],["Sprite","İçecek",60,null,""],
+["Meyveli Soda","İçecek",40,null,""],["Soda","İçecek",30,null,"Sade Soda"],["Su","İçecek",20,null,""]]}

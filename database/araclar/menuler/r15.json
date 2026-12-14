@@ -1,0 +1,17 @@
+{"id":15,"name":"Mansuroğlu Döner Erdemli Şube","note":"Kaynak: menü fotoğrafı + Açelya'nın ilettiği fiyatlar (14.12.2026). Gramajlar menüde yazılı (tavuk döner miktarı).",
+"items":[
+["Antakya Döner","Döner",200,80,"Mansuroğlu Antakya Döner Dürüm"],
+["Zurna Döner","Döner",230,100,"Mansuroğlu Zurna Antakya Döner Dürüm"],
+["Vejetaryen Dürüm","Döner",160,null,"Vejeteryan Dürüm"],
+["Zurna Vejetaryen Dürüm","Döner",170,null,"Zurna Vejeteryan Dürüm"],
+["Antakya Döner","Döner",270,120,"Double: Mansuroğlu Antakya Döner Dürüm"],
+["Zurna Döner","Döner",280,140,"Double: Mansuroğlu Zurna Antakya Döner Dürüm"],
+["Antakya Döner","Döner",320,140,"Mansuroğlu Double Antakya Döner Dürüm"],
+["Zurna Döner","Döner",350,180,"Mansuroğlu Double Zurna Tavuk Döner Dürüm"],
+["Tavuk Döner Porsiyon","Döner",300,110,"Mansuroğlu Antakya (1 Porsiyon)"],
+["Tavuk Döner Porsiyon","Döner",350,160,"Mansuroğlu Antakya (1,5 Porsiyon)"],
+["Pilav Üstü Tavuk Döner","Döner",300,120,"Pilav Üstü Tavuk Döner (1 Porsiyon)"],
+["Pilav Üstü Tavuk Döner","Döner",350,170,"Pilav Üstü Tavuk Döner (1,5 Porsiyon)"],
+["Kola","İçecek",80,null,"Coca Cola (330 ml)"],["Kola","İçecek",80,null,"Şişe Cola (330 ml)"],["Coca-Cola Zero","İçecek",80,null,"Coca Cola Zero (330 ml)"],
+["Fanta","İçecek",80,null,"Fanta (330 ml)"],["Sprite","İçecek",80,null,"Sprite (330 ml)"],["Fuse Tea","İçecek",80,null,"Fuse Tea (330 ml)"],
+["Soda","İçecek",50,null,"Soda (200 ml)"],["Ayran","İçecek",55,null,"Ayran (300 ml)"],["Şalgam","İçecek",60,null,"Şalgam (250 ml)"],["Su","İçecek",20,null,"Su (500 ml)"]]}

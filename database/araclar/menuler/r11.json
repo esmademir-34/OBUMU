@@ -1,0 +1,11 @@
+{"id":11,"name":"Chef Kebap & Kaburga & Büryan","note":"Kaynak: menü fotoğrafı (13.12.2026). Fiyatı çizgili ürünler (Kuzu Sarma, Yağlı Kara, Et Pirzola) ve yansıma yüzünden okunamayan içecekler girilmedi. Gramaj yok -> grams NULL.",
+"items":[
+["Mercimek Çorbası","Çorba",150,null,"Mercimek"],
+["Adana Kebap Dürüm","Izgara",280,null,"Adana Dürüm"],["Dili Dışarda Adana Dürüm","Izgara",400,null,""],
+["Kuşbaşı Dürüm","Izgara",280,null,""],["Kaburga Dürüm","Izgara",280,null,""],["Ciğer Dürüm","Izgara",280,null,""],["Tavuk Dürüm","Izgara",210,null,""],
+["Et Tantuni","Tantuni",300,null,""],["Tavuk Tantuni","Tantuni",200,null,""],["Yoğurtlu Et Tantuni","Tantuni",350,null,""],["Yoğurtlu Tavuk Tantuni","Tantuni",250,null,""],
+["Adana Kebap Servis","Izgara",500,null,"Adana Kebap"],["Kemiksiz Kaburga","Izgara",500,null,""],["Çöp Şiş","Izgara",500,null,""],
+["Ciğer Servis","Izgara",500,null,"Kuzu Ciğer"],["Kemiksiz Tavuk Kanat","Izgara",500,null,"Kanat Kemiksiz Tavuk"],["Kaz Başı","Izgara",580,null,""],
+["Beyti Sarma","Izgara",600,null,""],["Lokum","Izgara",600,null,""],["Karışık Izgara","Izgara",600,null,""],["Büryan","Izgara",580,null,""],
+["Et Güveç","Yemek",600,null,""],["Tavuk Güveç","Yemek",500,null,""],["Sac Kavurma","Yemek",600,null,""],
+["Kola","İçecek",80,null,"Coca Cola"],["Fanta","İçecek",80,null,""],["Ayran","İçecek",50,null,""],["Soda","İçecek",50,null,""]]}

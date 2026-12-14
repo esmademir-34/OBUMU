@@ -1,0 +1,11 @@
+{"id":14,"name":"Meşhur Konyalı Çorbacı Ali Usta","note":"Kaynak: 2 menü fotoğrafı (13.12.2026). Sulu yemek bölümündeki dönerlerin tavuk/et olduğu bilinmiyor -> menüdeki adlarıyla. Gramaj yok -> grams NULL.",
+"items":[
+["Paça Çorbası","Çorba",300,null,""],["Mercimek Çorbası","Çorba",150,null,""],["Tavuk Çorbası","Çorba",180,null,""],["İşkembe Çorbası","Çorba",350,null,""],
+["Kavurma Servis","Yemek",500,null,"Kavurma Servis (Pilav + Salata)"],
+["Et Haşlama Servis","Yemek",500,null,"Et Haşlama Servis (Pilav + Salata)"],
+["Sulu Yemek + Pilav + Salata","Menü",300,null,"Sulu Yemek Çeşitleri (Pilav + Salata)"],
+["Pilav Üstü Döner","Döner",500,null,""],["Sade Döner","Döner",500,null,""],["İskender Döner","Döner",500,null,""],
+["Et Döner Porsiyon","Döner",500,null,"Et Döner Servis"],["Et Döner Dürüm","Döner",250,null,""],["Et İskender","Döner",500,null,"İskender"],
+["Sade Pilav","Yemek",50,null,"Tek Pilav"],["Tek Salata","Salata",50,null,""],["Yoğurt","Meze",50,null,"Tek Yoğurt"],["Cacık","Meze",50,null,"Tek Cacık"],
+["Kola","İçecek",70,null,"Kutu Kola"],["Fanta","İçecek",70,null,"Kutu Fanta"],["Şalgam","İçecek",50,null,"Şalgam Çeşitleri"],
+["Ayran","İçecek",50,null,"Kapalı Ayran"],["Ayran","İçecek",50,null,"Açık Ayran"],["Su","İçecek",10,null,""]]}

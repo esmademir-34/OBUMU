@@ -1,0 +1,5 @@
+{"id":28,"name":"Umut Lahmacun Fırını","note":"Kaynak: işletmeden gelen mesajlar (13.12.2026). Lahmacunlar adetli paket fiyatı olduğu için ayrı ürün. Gramaj yok -> grams NULL.",
+"items":[
+["Lahmacun (6 Adet)","Lahmacun",200,null,"Lahmacun 6 adet"],["Urfa Lahmacun (3 Adet)","Lahmacun",200,null,"Urfa Lahmacun 3 adet"],["Antep Usulü Lahmacun (3 Adet)","Lahmacun",200,null,"Antep Usulü Lahmacun 3 adet"],
+["Kaşarlı Pide","Pide",200,null,""],["Kıymalı Pide","Pide",200,null,""],["Kıymalı Kaşarlı Pide","Pide",230,null,""],["Kaşarlı Sucuklu Pide","Pide",230,null,""],
+["Kıymalı Yumurtalı Pide","Pide",230,null,""],["Sucuklu Yumurtalı Pide","Pide",200,null,"Sucuklu Yumurta"],["Sade Sucuklu Pide","Pide",200,null,""],["Karışık Pide","Pide",250,null,""]]}

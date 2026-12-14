@@ -1,0 +1,9 @@
+{"id":24,"name":"Uğrak Tantuni & Döner","note":"Kaynak: menü fotoğrafı (13.12.2026). Pilav üstüler döner (Açelya). 1 Litre Kola fiyatsız olduğu için eklenmedi. Gramaj yok -> grams NULL.",
+"items":[
+["Et Tantuni","Tantuni",250,null,""],["Tavuk Tantuni","Tantuni",150,null,""],["Tavuk Döner","Döner",150,null,""],
+["Pilav Üstü Tavuk Döner","Döner",280,null,"Pilav Üstü Tavuk"],["Pilav Üstü Et Döner","Döner",400,null,"Pilav Üstü Et"],
+["Yoğurtlu Tavuk Tantuni","Tantuni",250,null,""],["Yoğurtlu Et Tantuni","Tantuni",300,null,""],
+["Tavuk Çorbası","Çorba",180,null,""],["Mercimek Çorbası","Çorba",150,null,""],["Paça Çorbası","Çorba",280,null,""],
+["Kuru Fasulye Pilav","Yemek",280,null,""],
+["Ayran","İçecek",30,null,"Kapalı Ayran"],["Ayran","İçecek",50,null,"Açık Ayran"],["Şalgam","İçecek",50,null,""],
+["Kola","İçecek",70,null,"Kutu Kola"],["Kola","İçecek",60,null,"Şişe Kola"],["Su","İçecek",20,null,""],["Çay","İçecek",20,null,""]]}

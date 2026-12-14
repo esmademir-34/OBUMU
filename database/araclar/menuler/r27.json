@@ -1,0 +1,9 @@
+{"id":27,"name":"Atom Dünyası","note":"Kaynak: menü fotoğrafı + Açelya'nın ilettiği fiyatlar (14.12.2026). Milkshake ve dondurma menüden çıkarılmış, girilmedi. Gramaj yok -> grams NULL.",
+"items":[
+["Atom (İçecek)","İçecek",120,null,"Atom"],["Avokado","İçecek",150,null,""],["Muzlu Süt","İçecek",120,null,""],
+["Portakal Suyu","İçecek",120,null,""],["Nar Suyu","İçecek",120,null,""],["Havuç Suyu","İçecek",100,null,""],["Elma Suyu","İçecek",100,null,""],
+["Limonata","İçecek",100,null,""],["Buzlaç","İçecek",100,null,""],["Çay","İçecek",25,null,""],["Türk Kahvesi","Kahve",100,null,""],["Nescafe","İçecek",80,null,""],
+["Sıkma","Yemek",70,null,""],["Börek","Yemek",100,null,""],
+["Patatesli Gözleme","Yemek",200,null,""],["Ispanaklı Gözleme","Yemek",200,null,""],["Kaşarlı Gözleme","Yemek",200,null,""],
+["Sucuklu Gözleme","Yemek",200,null,""],["Kaşarlı Sucuklu Gözleme","Yemek",200,null,""],
+["Kaşarlı Tost","Yemek",200,null,""],["Sucuklu Tost","Yemek",200,null,""]]}

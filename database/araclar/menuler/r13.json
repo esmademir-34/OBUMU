@@ -1,0 +1,6 @@
+{"id":13,"name":"Ciğerci Berkan","note":"Kaynak: işletmeden telefonla alınan fiyatlar, Açelya (13.12.2026). Gramaj yok -> grams NULL.",
+"items":[
+["Adana Kebap Servis","Izgara",600,null,"Adana Servis"],["Ciğer Servis","Izgara",600,null,""],
+["Kuşbaşı Porsiyon","Izgara",600,null,"Kuşbaşı Servis"],["Tavuk Şiş Servis","Izgara",600,null,"Tavuk Şiş"],
+["Adana Kebap Dürüm","Izgara",300,null,"Adana Dürüm"],["Ciğer Dürüm","Izgara",300,null,""],["Tavuk Dürüm","Izgara",300,null,""],
+["Ayran","İçecek",60,null,""],["Kola","İçecek",80,null,"Kutu Kola"],["Gazlı İçecekler","İçecek",80,null,""]]}

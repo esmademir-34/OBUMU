@@ -1,0 +1,7 @@
+{"id":10,"name":"Ciğerci Bahattin","note":"Kaynak: QR menü https://menu.dotorganizereklam.com/cigercibahattin (14.12.2026). Mumbar menüde Çorbalar bölümünde, menüdeki adıyla girildi. Gramaj yok -> grams NULL.",
+"items":[
+["Ciğer Servis","Izgara",700,null,"Ciğer"],["Adana Kebap Servis","Izgara",750,null,"Adana Kebabı"],["Kuşbaşı Porsiyon","Izgara",750,null,"Kuşbaşı"],
+["Tavuk Şiş Servis","Izgara",600,null,"Tavuk Şiş"],["Kanat Servis","Izgara",600,null,"Tavuk Kanat"],
+["Ciğer Dürüm","Izgara",350,null,""],["Adana Kebap Dürüm","Izgara",350,null,"Adana Dürüm"],["Kuşbaşı Dürüm","Izgara",350,null,""],["Tavuk Şiş Dürüm","Izgara",300,null,""],
+["Gazlı İçecekler","İçecek",100,null,"Gazlı İçecekler (Cola, Fanta, Sprite)"],["Ayran","İçecek",80,null,""],["Şalgam","İçecek",80,null,""],["Su","İçecek",30,null,""],
+["Paça Çorbası","Çorba",300,null,"Kelle Paça"],["Mercimek Çorbası","Çorba",200,null,""],["Mumbar","Çorba",500,null,""]]}

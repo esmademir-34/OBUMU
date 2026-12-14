@@ -1,0 +1,18 @@
+{"id":20,"name":"Miranda Restaurant","note":"Kaynak: menü fotoğrafı (13.12.2026). 'Lavaş, Somun' tek fiyatlı ürünler iki ayrı kayıt olarak girildi. Gramaj yok -> grams NULL (ayran ml bilgisi adda).",
+"items":[
+["Erdemli Usulü Dürüm","Döner",170,null,"Erdemli Usulü Döner"],["Antakya Döner","Döner",170,null,""],
+["Bazuka Döner","Döner",200,null,"Bazuka"],["Zurna Döner","Döner",220,null,"Zurna"],
+["Pilav Üstü Döner","Döner",240,null,"Pilav Üstü"],["Tavuk İskender","Döner",260,null,""],
+["Tavuk Tantuni (Lavaş)","Tantuni",170,null,"Lavaş Tavuk Tantuni"],["Tavuk Tantuni (Somun)","Tantuni",170,null,"Somun Tavuk Tantuni"],
+["Yoğurtlu Tavuk Tantuni","Tantuni",200,null,""],["Tavuk Tantuni Servis","Tantuni",240,null,"Servis Tavuk Tantuni"],
+["Et Tantuni (Lavaş)","Tantuni",250,null,"Lavaş Et Tantuni"],["Et Tantuni (Somun)","Tantuni",250,null,"Somun Et Tantuni"],
+["Yoğurtlu Et Tantuni","Tantuni",280,null,""],["Et Tantuni Servis","Tantuni",300,null,"Servis Et Tantuni"],
+["Mercimek Çorbası","Çorba",150,null,""],["Patates Kızartma","Yemek",100,null,"1 Porsiyon Patates Kızartması"],
+["Patso","Yemek",130,null,"Patso Sade"],["Karışık Patso","Yemek",150,null,"Patso Karışık"],
+["Antakya Döner + Ayran","Menü",170,null,"Öğrenci Menü: Antakya Döner + Ayran"],
+["Tavuk Tantuni + Ayran","Menü",170,null,"Tavuk Tantuni Menü: Tavuk Tantuni + Ayran"],
+["Et Tantuni + Ayran","Menü",280,null,"Et Tantuni Menü: Et Tantuni + Ayran"],
+["Su","İçecek",20,null,""],["Ayran Küçük","İçecek",40,null,"K. Ayran 170 ml"],["Ayran Büyük","İçecek",60,null,"B. Ayran 270 ml"],
+["Şalgam","İçecek",60,null,""],["Kola","İçecek",80,null,"Şişe Kola"],["Kola","İçecek",80,null,"Kutu Kola"],
+["Ankara Gazozu","İçecek",80,null,"Ankara Gazoz"],["Fanta","İçecek",80,null,"Kutu Fanta - Yedigün"],
+["Fuse Tea","İçecek",80,null,""],["Sade Soda","İçecek",30,null,""],["Meyveli Soda","İçecek",50,null,""],["1 L Pepsi","İçecek",130,null,"1 Lt Pepsi"]]}

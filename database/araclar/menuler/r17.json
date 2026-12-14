@@ -1,0 +1,15 @@
+{"id":17,"name":"Erdemli Dönerium","note":"Kaynak: menü fotoğrafı; Ayran 20/30 = küçük/büyük, Kola 70/80 = şişe/kutu (Açelya) (13.12.2026). Gramaj yok -> grams NULL.",
+"items":[
+["Tavuk Döner","Döner",180,null,"Tavuk Döner Dürüm"],
+["Rokalı Sarımsaklı Döner Dürüm","Döner",180,null,""],
+["Pilav Üstü Döner","Döner",280,null,""],
+["Tavuk Tantuni","Tantuni",180,null,"Tavuk Tantuni Dürüm"],
+["Yoğurtlu Tavuk Tantuni","Tantuni",220,null,""],
+["Et Tantuni","Tantuni",280,null,"Et Tantuni Dürüm"],
+["Yoğurtlu Et Tantuni","Tantuni",320,null,""],
+["Ayran Küçük","İçecek",20,null,""],
+["Ayran Büyük","İçecek",30,null,""],
+["Şalgam","İçecek",30,null,""],
+["Kola","İçecek",70,null,"Şişe Kola"],
+["Kola","İçecek",80,null,"Kutu Kola"],
+["Su","İçecek",20,null,""]]}

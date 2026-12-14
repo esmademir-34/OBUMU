@@ -1,0 +1,11 @@
+{"id":2,"name":"Ciğerci Ramazan","note":"Kaynak: Açelya'nın yazılı menüsü (13.12.2026). Gramaj yok -> grams NULL.",
+"items":[
+["Et Servis","Izgara",600,null,""],["Ciğer Servis","Izgara",600,null,""],["Kebap Servis","Izgara",600,null,""],
+["Tavuk Servis","Izgara",570,null,""],["Kanat Servis","Izgara",570,null,""],["Yürek Servis","Izgara",600,null,""],
+["Et Dürüm","Izgara",300,null,""],["Kebap Dürüm","Izgara",300,null,""],["Ciğer Dürüm","Izgara",300,null,""],
+["Tavuk Dürüm","Izgara",270,null,""],["Yürek Dürüm","Izgara",300,null,""],
+["Et Tantuni","Tantuni",290,null,""],["Et Tantuni (Somun)","Tantuni",310,null,""],["Yoğurtlu Et Tantuni","Tantuni",320,null,""],
+["Tavuk Tantuni","Tantuni",200,null,""],["Tavuk Tantuni (Somun)","Tantuni",220,null,""],["Yoğurtlu Tavuk Tantuni","Tantuni",230,null,""],
+["Paça Çorbası","Çorba",300,null,""],["Mercimek Çorbası","Çorba",150,null,""],
+["Kola","İçecek",80,null,""],["Ayran","İçecek",50,null,""],["Şalgam","İçecek",50,null,""],["Fanta","İçecek",80,null,""],
+["Soda","İçecek",30,null,""],["Su","İçecek",20,null,""]]}

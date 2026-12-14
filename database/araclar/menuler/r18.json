@@ -1,0 +1,6 @@
+{"id":18,"name":"Beyoğlu Kavurmacısı Erdemli","note":"Kaynak: menü fotoğrafı (13.12.2026). Mercimek Çorbası ve Şişe Fanta fiyatsız (—) olduğu için eklenmedi. Gramaj yok -> grams NULL.",
+"items":[
+["Et Kavurma","Yemek",500,null,"Porsiyon Et Kavurma"],["Tavuk Kavurma","Yemek",300,null,"Porsiyon Tavuk Kavurma"],
+["Et Kavurma Dürüm","Yemek",350,null,""],["Tavuk Kavurma Dürüm","Yemek",200,null,""],
+["Kola","İçecek",80,null,"Kutu Kola"],["Fanta","İçecek",80,null,"Kutu Fanta"],["Kola","İçecek",50,null,"Şişe Kola"],
+["Ayran","İçecek",50,null,""],["Şalgam","İçecek",50,null,"Şalgam (Acılı & Acısız)"],["Su","İçecek",20,null,""]]}
