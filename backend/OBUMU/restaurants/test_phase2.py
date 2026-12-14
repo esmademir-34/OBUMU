@@ -299,3 +299,26 @@ class CardFieldsTests(APITestCase):
         body = self.client.get(f"{self.url}{r.pk}/").json()
         self.assertEqual((body["latitude"], body["longitude"]), (36.6012345, 34.3098765))
         self.assertIn("starting_price", body)
+
+
+class RecalculateStatsCommandTests(TestCase):
+    def test_fixes_values_written_directly_with_sql(self):
+        category = Category.objects.create(name="Pide")
+        product = Product.objects.create(category=category, name="Kıymalı Pide")
+        restaurant = make_restaurant("R")
+        MenuItem.objects.bulk_create([  # bulk_create sinyal çalıştırmaz (SQL ile giriş gibi)
+            MenuItem(restaurant=restaurant, product=product, price=Decimal("100")),
+            MenuItem(restaurant=restaurant, product=product, price=Decimal("150")),
+        ])
+        restaurant.refresh_from_db()
+        self.assertIsNone(restaurant.average_price)
+
+        call_command("recalculate_restaurant_stats", stdout=StringIO())  # dry-run
+        restaurant.refresh_from_db()
+        self.assertIsNone(restaurant.average_price)
+
+        out = StringIO()
+        call_command("recalculate_restaurant_stats", "--apply", stdout=out)
+        restaurant.refresh_from_db()
+        self.assertEqual(restaurant.average_price, Decimal("125.00"))
+        self.assertIn("1 tanesinde değişiklik", out.getvalue())

@@ -331,6 +331,16 @@ Bilinmesi gerekenler:
 - Backend'de `CORS_ALLOWED_ORIGINS` = `http://localhost:5173,https://obumu-frontend.onrender.com`
   (Render adı doluysa sonuna ek alır; gerçek adresi Render panelinden kontrol et).
 
+## SQL/pgAdmin ile veri girildikten sonra
+
+Menü veya yorum doğrudan SQL ile girilirse Django'nun otomatik hesaplaması çalışmaz
+(`average_price`, `average_rating`, `total_reviews` boş/eski kalır). Girişten sonra:
+
+```bash
+python manage.py recalculate_restaurant_stats            # DRY-RUN: neyin değişeceğini gösterir
+python manage.py recalculate_restaurant_stats --apply    # yazar (tekrar çalıştırmak zararsız)
+```
+
 ## Çalışma saatlerini içe aktarma
 
 ```bash
