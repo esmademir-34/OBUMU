@@ -32,3 +32,11 @@ class CloudinaryStorageTests(SimpleTestCase):
         self.assertFalse(storage.exists(name))
 
 
+
+
+class ApiRootTests(SimpleTestCase):
+    def test_root_explains_api(self):
+        body = self.client.get("/").json()
+        self.assertEqual(body["name"], "OBUMU API")
+        self.assertEqual(body["endpoints"]["restoranlar"],
+                         "http://testserver/api/restaurants/")
