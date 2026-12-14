@@ -24,6 +24,7 @@ Dosyalarda şifre ya da bağlantı adresi yok.
 | `neon/restoranlar/` | Kalan 23 restoranın menüsü, doğrudan Django tablolarına (`products_category`, `products_product`, `products_menuitem`) | Neon |
 | `neon/duzeltmeler/` | Kola birleştirme, aynı ürünlerin birleştirilmesi, Kırmızı Tantuni saat düzeltmeleri | Neon |
 | `neon/Restoran_Aciklamalari_Neon_CALISTIRILMADI.sql` | 34 restoran için menüden yazılmış açıklama taslakları. **Çalıştırılmadı**: açıklamaları işletmeler kendileri girecek | — |
+| `yedekler/` | Neon menü tablolarının yedeği (aşağıya bak) | — |
 | `araclar/` | SQL dosyalarını üreten Python betikleri ve restoran menülerinin JSON hâli (`menuler/r<id>.json`) | — |
 
 ## Neon'da çalıştırılma sırası
@@ -71,4 +72,12 @@ python3 aciklama.py                                               # açıklama t
 - Chef Kebap'ın fotoğrafta okunamayan içecekleri (Coca Cola, Fanta, Ayran ve Soda dışındakiler) girilmedi.
 - Şu çiftler aynı ürün mü, bilinmediği için birleştirilmedi: Kebap / Adana Kebap, Tavuk Servis–Dürüm / Tavuk Şiş,
   Sütlaç / Fırın Sütlaç, Servis Döner / Döner Servis. (Kaz Başı ile Kazbaşı farklı ürünler.)
-- Yedekler Açelya'nın bilgisayarında: `urunler_13_12_2026.backup` (yerel) ve `neon_menuler_14_12_2026.backup` (Neon, 3 menü tablosu).
+- Yerel yedek (`urunler_13_12_2026.backup`) ve `menu_export.csv` depoya eklenmedi.
+
+## Yedek
+
+`yedekler/neon_menuler_14_12_2026.backup`: Neon'daki `products_category`, `products_product` ve
+`products_menuitem` tablolarının `pg_dump` yedeği (14.12.2026, özel biçim, pg_dump 19 ile alındı).
+**Ürün birleştirmesinden (`02_Urun_Birlestirme_Neon.sql`) önce alındı**; menü kaydı sayısı aynı (964).
+İçinde şifre yok. Gerekirse açmak için: `pg_restore --list neon_menuler_14_12_2026.backup`.
+Canlı veritabanına geri yüklemeden önce mutlaka Esma'ya danışın.
