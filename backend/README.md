@@ -216,7 +216,7 @@ gramajsızlar çıkarılır. `price` JSON'da sayıdır. Pasif restoran ve satı�
 |---|---|---|---|
 | POST | `/api/stats/visit/` | — | Site ziyaretini kaydet. Gövde: `{visitor_id}` (isteğe bağlı; tarayıcıda `localStorage`'da saklanan rastgele kimlik, 8–64 karakter: harf, rakam, `-`, `_`). Aynı kimlik aynı gün bir kez sayılır. Yanıt `{counted}`. Sayfa açılışında **bir kez** çağır. |
 | POST | `/api/restaurants/<id>/click/` | — | Restoran kartı tıklamasını kaydet. Yanıt `{restaurant, click_count}`. |
-| GET | `/api/stats/` | ✔ | `{total_site_visits, total_restaurant_clicks, total_registered_users, sponsored_restaurants}` |
+| GET | `/api/stats/` | — | `{total_site_visits, total_restaurant_clicks, total_registered_users, sponsored_restaurants}`. **Herkese açık** (ekip kararı: ana sayfada misafirler de görür). |
 | GET | `/api/stats/restaurants/` | ✔ | Restoran bazında tıklanma: `[{id, name, click_count}]`, çoktan aza. |
 
 Hepsi gerçek kayıtlardan hesaplanır. `total_registered_users` aktif olsun olmasın bütün hesaplar.

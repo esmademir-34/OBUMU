@@ -69,8 +69,13 @@ class StatsTests(APITestCase):
         self.assertEqual(codes, [201, 201, 429])
 
     # --- görüntüleme -----------------------------------------------------
-    def test_views_require_login(self):
-        self.assertEqual(self.client.get("/api/stats/").status_code, 401)
+    def test_summary_is_public_but_per_restaurant_needs_login(self):
+        summary = self.client.get("/api/stats/")
+        self.assertEqual(summary.status_code, 200)
+        self.assertEqual(set(summary.json()), {
+            "total_site_visits", "total_restaurant_clicks",
+            "total_registered_users", "sponsored_restaurants",
+        })
         self.assertEqual(self.client.get("/api/stats/restaurants/").status_code, 401)
 
     def test_summary_uses_real_records(self):

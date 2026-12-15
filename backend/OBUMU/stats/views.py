@@ -2,7 +2,9 @@
 
 Kayıt uçları (ziyaret, tıklama) herkese açıktır: ana sayfa kartlarına
 girişsiz kullanıcılar da tıklar. Oran sınırı kötüye kullanımı engeller.
-Görüntüleme uçları yalnızca giriş yapmış kullanıcılara açıktır.
+Dört toplam sayı (GET /api/stats/) ekip kararıyla herkese açıktır: ana sayfada
+misafirler de görür, kişisel bilgi içermez. Restoran bazında tıklama listesi
+yalnızca giriş yapmış kullanıcılara açıktır.
 """
 import re
 
@@ -83,7 +85,9 @@ class RestaurantClickView(TrackingView):
 
 
 class StatsSummaryView(APIView):
-    """GET /api/stats/ — dört ana istatistik (giriş ister)."""
+    """GET /api/stats/ — dört ana istatistik (herkese açık, ana sayfa için)."""
+
+    permission_classes = [AllowAny]
 
     def get(self, request):
         return Response({
