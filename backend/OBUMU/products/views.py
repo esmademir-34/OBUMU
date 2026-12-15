@@ -3,7 +3,7 @@
 Hepsi yalnızca giriş yapmış kullanıcılara açıktır (varsayılan IsAuthenticated).
 Pasif restoranların ve satışta olmayan ürünlerin kayıtları görünmez.
 """
-from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Subquery
+from django.db.models import Count, Exists, F, IntegerField, OuterRef, Prefetch, Subquery
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
@@ -72,6 +72,19 @@ def visible_menu_items():
     )
 
 
+def wants_in_menu(params):
+    """?in_menu=1: yalnızca en az bir aktif restoranda satışta olan çeşitler."""
+    return (params.get("in_menu") or "").strip().lower() in ("1", "true", "evet")
+
+
+def products_in_menu(queryset):
+    return queryset.filter(Exists(
+        MenuItem.objects.filter(
+            product=OuterRef("pk"), is_available=True, restaurant__is_active=True
+        )
+    ))
+
+
 def apply_min_grams(queryset, params):
     """min_grams verilirse altındakiler ve gramajı belirtilmeyenler çıkarılır.
 
@@ -86,20 +99,28 @@ def apply_min_grams(queryset, params):
 
 
 class CategoryListView(generics.ListAPIView):
-    """GET /api/products/categories/ — yemek türleri ve çeşitleri."""
+    """GET /api/products/categories/?in_menu=1 — yemek türleri ve çeşitleri.
+
+    in_menu=1: yalnızca menüde satışta olan çeşitler; çeşidi kalmayan tür gizlenir.
+    """
 
     serializer_class = CategorySerializer
     pagination_class = None
 
     def get_queryset(self):
-        categories = Category.objects.prefetch_related(
-            Prefetch("products", queryset=Product.objects.order_by("name"))
-        )
+        products = Product.objects.order_by("name")
+        in_menu = wants_in_menu(self.request.query_params)
+        if in_menu:
+            products = products_in_menu(products)
+
+        categories = Category.objects.prefetch_related(Prefetch("products", queryset=products))
+        if in_menu:
+            categories = [c for c in categories if c.products.all()]
         return sorted(categories, key=lambda c: turkish_key(c.name))
 
 
 class ProductListView(generics.ListAPIView):
-    """GET /api/products/?search=&category=<id> — karşılaştırılabilir çeşitler."""
+    """GET /api/products/?search=&category=<id>&in_menu=1 — karşılaştırılabilir çeşitler."""
 
     serializer_class = ProductSerializer
     pagination_class = None
@@ -107,6 +128,9 @@ class ProductListView(generics.ListAPIView):
     def get_queryset(self):
         queryset = Product.objects.select_related("category")
         params = self.request.query_params
+
+        if wants_in_menu(params):
+            queryset = products_in_menu(queryset)
 
         category = parse_positive_int(params, "category")
         if category is not None:

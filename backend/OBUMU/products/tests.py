@@ -224,3 +224,34 @@ class RestaurantMenuTests(ProductApiTestCase):
         self.assertEqual(
             self.client.get("/api/restaurants/9999/menu/").status_code, 404
         )
+
+
+class InMenuFilterTests(APITestCase):
+    def setUp(self):
+        self.client.force_authenticate(User.objects.create_user("u", "u@example.com", "x"))
+        food = Category.objects.create(name="Döner")
+        snack = Category.objects.create(name="Atıştırmalık")
+        self.sold = Product.objects.create(category=food, name="Tavuk Döner")
+        self.unavailable = Product.objects.create(category=food, name="Et Döner")
+        self.passive_only = Product.objects.create(category=food, name="İskender")
+        self.never = Product.objects.create(category=snack, name="Cheetos")
+        active = Restaurant.objects.create(name="Açık", address="a")
+        passive = Restaurant.objects.create(name="Pasif", address="a", is_active=False)
+        MenuItem.objects.create(restaurant=active, product=self.sold, price=Decimal("100"))
+        MenuItem.objects.create(restaurant=active, product=self.unavailable,
+                                price=Decimal("120"), is_available=False)
+        MenuItem.objects.create(restaurant=passive, product=self.passive_only, price=Decimal("90"))
+
+    def test_categories(self):
+        everything = self.client.get("/api/products/categories/").json()
+        self.assertEqual(sum(len(c["products"]) for c in everything), 4)
+
+        only = self.client.get("/api/products/categories/?in_menu=1").json()
+        self.assertEqual([c["name"] for c in only], ["Döner"])  # çeşitsiz tür gizlenir
+        self.assertEqual([p["name"] for p in only[0]["products"]], ["Tavuk Döner"])
+
+    def test_product_search(self):
+        names = [p["name"] for p in
+                 self.client.get("/api/products/?search=doner&in_menu=true").json()]
+        self.assertEqual(names, ["Tavuk Döner"])
+        self.assertEqual(len(self.client.get("/api/products/?in_menu=0").json()), 4)

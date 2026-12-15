@@ -195,8 +195,8 @@ Yapı: **yemek türü** (`Döner`) → **ürün çeşidi** (`Tavuk Döner`, `Et 
 
 | Yol | Açıklama |
 |---|---|
-| `GET /categories/` | Yemek türleri ve çeşitleri: `[{id, name, products: [{id, name}]}]`. |
-| `GET /?search=&category=<id>` | Çeşit listesi (`[{id, name, category}]`); arama Türkçe karakterden bağımsız. |
+| `GET /categories/?in_menu=1` | Yemek türleri ve çeşitleri: `[{id, name, products: [{id, name}]}]`. `in_menu=1` ile yalnızca en az bir aktif restoranda satışta olan çeşitler gelir; çeşidi kalmayan tür gizlenir (karşılaştırma sayfası için önerilir). |
+| `GET /?search=&category=<id>&in_menu=1` | Çeşit listesi (`[{id, name, category}]`); arama Türkçe karakterden bağımsız. `in_menu=1` aynı süzgeci uygular. |
 | `GET /<id>/compare/?min_grams=&ordering=` | Çeşidin restoranlardaki fiyatları: `{product, count, results}`. |
 
 Karşılaştırma satırı: `id, name, product, description, price, grams, grams_display, image,
