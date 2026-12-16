@@ -32,19 +32,17 @@ services:
         sync: false
 
 # --- FRONTEND (Hazal, React + Vite) ------------------------------------------
-# Frontend kodu depoya "frontend/" klasörü olarak yüklenince aşağıdaki satırların
-# başındaki "# " kaldırılır. Klasör yokken açılırsa kurulum hata verir.
-#
-#  - type: web
-#    name: obumu-frontend
-#    runtime: static
-#    rootDir: frontend
-#    buildCommand: npm ci && npm run build
-#    staticPublishPath: dist
-#    envVars:
-#      - key: VITE_API_URL            # backend adresi, ör. https://obumu-backend.onrender.com
-#        sync: false
-#    routes:
-#      - type: rewrite                # React sayfa adresleri (/restoran/5) yenilenince 404 olmasın
-#        source: /*
-#        destination: /index.html
+# frontend/ klasöründen derlenen statik site. VITE_API_URL gizli değildir.
+  - type: web
+    name: obumu-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://obumu-backend.onrender.com
+    routes:
+      - type: rewrite                # React sayfa adresleri (/restoran/5) yenilenince 404 olmasın
+        source: /*
+        destination: /index.html
