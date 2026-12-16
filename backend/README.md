@@ -197,10 +197,12 @@ Yapı: **yemek türü** (`Döner`) → **ürün çeşidi** (`Tavuk Döner`, `Et 
 |---|---|
 | `GET /categories/?in_menu=1` | Yemek türleri ve çeşitleri: `[{id, name, products: [{id, name}]}]`. `in_menu=1` ile yalnızca en az bir aktif restoranda satışta olan çeşitler gelir; çeşidi kalmayan tür gizlenir (karşılaştırma sayfası için önerilir). |
 | `GET /?search=&category=<id>&in_menu=1` | Çeşit listesi (`[{id, name, category}]`); arama Türkçe karakterden bağımsız. `in_menu=1` aynı süzgeci uygular. |
-| `GET /<id>/compare/?min_grams=&ordering=` | Çeşidin restoranlardaki fiyatları: `{product, count, results}`. |
+| `GET /<id>/compare/?min_grams=&ordering=` | Çeşidin restoranlardaki fiyatları: `{product, count, results, in_menus}`. `in_menus`: bu çeşidi **içeren menüler** ("Menü olarak da var"), aynı satır biçiminde, en ucuz önce; gramaj süzgeci bunlara uygulanmaz. |
 
 Karşılaştırma satırı: `id, name, product, description, price, grams, grams_display, image,
 restaurant{id, name, average_rating, total_reviews, has_delivery, click_count}`.
+Satırdaki `product` = `{id, name, category, includes: [{id, name}]}`; `includes` yalnızca
+menü çeşitlerinde doludur (restoran menüsü `GET /api/restaurants/<id>/menu/` de aynı).
 `ordering`: `price` (varsayılan, en ucuz önce), `grams`, `rating`; başına `-` ile ters.
 Gramaj sıralamasında gramajı belirtilmeyenler sona gider.
 
@@ -209,6 +211,11 @@ Gramaj kuralları: gramaj yoksa `grams: null`, `grams_display: "Gramaj belirtilm
 gramajsızlar çıkarılır. `price` JSON'da sayıdır. Pasif restoran ve satışta olmayan ürün görünmez.
 
 Ürün/menü girişi şimdilik yönetici panelinden (`/admin/`) yapılır; işletme paneli 3. aşamada.
+
+**Menü içerikleri:** `/admin/` → *Ürün çeşitleri* → menü çeşidini aç (ör. "Tavuk Tantuni + Ayran")
+→ **İçerdiği çeşitler**'e Tavuk Tantuni ve Ayran'ı ekle. Adlardan öneri almak için
+`python manage.py suggest_menu_contents` (yalnızca gösterir) / `--apply` (yalnızca ekler,
+silmez). Öneriler adla eşleştirilir; panelden kontrol edilmeli.
 
 ### İstatistik — `/api/stats/` (madde 12)
 

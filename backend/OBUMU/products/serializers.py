@@ -37,11 +37,24 @@ class CategorySerializer(serializers.ModelSerializer):
         return [{"id": p.id, "name": p.name} for p in products]
 
 
+class MenuItemProductSerializer(ProductSerializer):
+    """Menü ürününün çeşidi; menü çeşidiyse içerdiği çeşitlerle."""
+
+    includes = serializers.SerializerMethodField()
+
+    class Meta(ProductSerializer.Meta):
+        fields = ProductSerializer.Meta.fields + ["includes"]
+
+    def get_includes(self, product):
+        items = sorted(product.includes.all(), key=lambda p: turkish_key(p.name))
+        return [{"id": p.id, "name": p.name} for p in items]
+
+
 class MenuItemSerializer(serializers.ModelSerializer):
     """Restoranın menüsündeki bir ürün."""
 
     name = serializers.CharField(source="display_name", read_only=True)
-    product = ProductSerializer(read_only=True)
+    product = MenuItemProductSerializer(read_only=True)
     price = _number(10, 2)
     grams_display = serializers.SerializerMethodField()
 

@@ -63,6 +63,7 @@ def visible_menu_items():
     return (
         MenuItem.objects.filter(is_available=True, restaurant__is_active=True)
         .select_related("product__category", "restaurant")
+        .prefetch_related("product__includes")
         # Karşılaştırmada restoran kartı tıklanma sayısı gösterilir (madde 4).
         .annotate(
             restaurant_click_count=Coalesce(
@@ -159,6 +160,8 @@ class ProductCompareView(APIView):
 
     Seçilen ürün çeşidinin farklı restoranlardaki fiyatları. Varsayılan
     sıralama en ucuzdan pahalıya. ordering: price, grams, rating (başına - ile ters).
+    in_menus: bu çeşidi içeren menü çeşitlerinin satırları ("Menü olarak da
+    var"), en ucuz önce; gramaj süzgeci bunlara uygulanmaz.
     """
 
     def get(self, request, pk):
@@ -179,12 +182,19 @@ class ProductCompareView(APIView):
 
         items = items.order_by(*COMPARE_ORDERING[ordering])
 
+        in_menus = (
+            visible_menu_items()
+            .filter(product__includes=product)
+            .exclude(product=product)
+            .order_by("price", "id")
+        )
+        context = {"request": request}
+
         return Response({
             "product": ProductSerializer(product).data,
             "count": items.count(),
-            "results": ComparisonItemSerializer(
-                items, many=True, context={"request": request}
-            ).data,
+            "results": ComparisonItemSerializer(items, many=True, context=context).data,
+            "in_menus": ComparisonItemSerializer(in_menus, many=True, context=context).data,
         })
 
 

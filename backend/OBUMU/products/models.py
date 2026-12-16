@@ -40,6 +40,16 @@ class Product(models.Model):
         verbose_name="Yemek türü",
     )
     name = models.CharField(max_length=150, unique=True, verbose_name="Çeşit adı")
+    # Menü çeşitleri için: menünün içinde gelen çeşitler ("Tavuk Tantuni + Ayran"
+    # → Tavuk Tantuni, Ayran). Karşılaştırmada "Menü olarak da var" bundan gelir.
+    includes = models.ManyToManyField(
+        "self",
+        symmetrical=False,
+        blank=True,
+        related_name="included_in",
+        verbose_name="İçerdiği çeşitler",
+        help_text="Yalnızca menü çeşitleri için: menüde gelen çeşitleri seçin.",
+    )
 
     class Meta:
         verbose_name = "Ürün çeşidi"
