@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/stats/', include('stats.urls')),
     path('api/business/', include('business.urls')),
     path('api/campaigns/', include('promotions.urls')),
+    path('api/feedback/', include('feedback.urls')),
 ]
 
 if settings.DEBUG:

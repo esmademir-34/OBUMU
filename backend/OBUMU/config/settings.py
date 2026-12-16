@@ -84,6 +84,7 @@ INSTALLED_APPS = [
     'business',
     'moderation',
     'promotions',
+    'feedback',
 ]
 
 
@@ -242,6 +243,8 @@ REST_FRAMEWORK = {
         'resend_verification': os.environ.get('THROTTLE_RESEND_RATE', '5/hour'),
         # Ziyaret/tıklama kaydı (herkese açık uçlar) için kötüye kullanım sınırı.
         'tracking': os.environ.get('THROTTLE_TRACKING_RATE', '120/min'),
+        # "Sorun bildir" formu (herkese açık) için sınır.
+        'feedback': os.environ.get('THROTTLE_FEEDBACK_RATE', '5/hour'),
     },
 }
 

@@ -269,6 +269,23 @@ restaurant{id, name}}]`, bitişi en yakın önce. Yalnızca **yönetici onaylı*
 ve bitişi gelmemiş kampanyalar döner; süresi dolan **kendiliğinden** düşer. Yönetici
 `/admin/` → *Kampanyalar*'dan onaylar, reddeder ya da süresinden önce kaldırır.
 
+### Sorun bildir — `POST /api/feedback/` (giriş gerekmez)
+
+Sitedeki "Sorun bildir" formu. Token gelirse bildirim o kullanıcıya bağlanır.
+
+| Alan | Zorunlu | Açıklama |
+|---|---|---|
+| `category` | ✔ | `bug` \| `suggestion` \| `complaint` \| `other` |
+| `message` | ✔ | En az 10, en çok 2000 karakter (baştaki/sondaki boşluk sayılmaz). |
+| `email` | — | Geçerli e-posta ya da boş. |
+| `page_url` | — | Formun gönderildiği sayfa (en çok 500 karakter). |
+
+Başarılıysa **201** ve `{id, category, message, email, page_url, created_at}`.
+Hatada **400** ve alan alan Türkçe mesaj, örn. `{"message": ["Mesaj en az 10 karakter olmalı."]}`.
+Çok sık gönderilirse **429** (varsayılan saatte 5, `THROTTLE_FEEDBACK_RATE`).
+Yönetici `/admin/` → *Sorun bildirimleri*'nden listeler; durum **Yeni / İnceleniyor / Çözüldü**,
+kategori ve tarihe göre süzülür, not eklenebilir. Durum değişiklikleri işlem kaydına düşer.
+
 ### Yorum şikâyeti ve moderasyon (madde 6)
 
 | HTTP | Yol | Açıklama |
