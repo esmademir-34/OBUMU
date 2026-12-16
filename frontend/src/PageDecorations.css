@@ -1,0 +1,123 @@
+/* DİĞER SAYFALARIN ARKA PLAN SÜSLERİ (ana sayfadakilerle aynı resimler) */
+.page-decorations {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden; /* kısa sayfalarda aşağı taşan süsler kesilir, sayfa uzamaz */
+  pointer-events: none;
+}
+
+/* Sayfa içeriği süslerin üstünde kalsın */
+.page-decorations ~ main {
+  position: relative;
+  z-index: 1;
+}
+
+.page-decorations img {
+  position: absolute;
+  height: auto;
+}
+
+/* Sol taraf */
+.pd-sol-ust-cizgi {
+  top: 140px;
+  left: 20px;
+  width: 300px;
+  filter: brightness(0.88);
+}
+
+.pd-hamburger {
+  top: 330px;
+  left: 70px;
+  width: 150px;
+  transform: rotate(-12deg);
+}
+
+.pd-sol-kenar {
+  top: 560px;
+  left: 0;
+  width: 270px;
+  filter: brightness(0.88);
+}
+
+.pd-makarna {
+  top: 760px;
+  left: 55px;
+  width: 185px;
+  filter: saturate(80%);
+}
+
+.pd-patates {
+  top: 1150px;
+  left: 60px;
+  width: 140px;
+  filter: saturate(70%);
+}
+
+.pd-sol-alt-cizgi {
+  bottom: 150px;
+  left: -60px;
+  width: 380px;
+  filter: brightness(0.88);
+  transform: rotate(-20deg);
+}
+
+/* Sağ taraf */
+.pd-sag-taraf-cizgi {
+  top: 160px;
+  right: 0;
+  width: 270px;
+  filter: brightness(0.88);
+}
+
+.pd-pizza {
+  top: 230px;
+  right: 90px;
+  width: 160px;
+}
+
+.pd-kola {
+  top: 620px;
+  right: 115px;
+  width: 120px;
+}
+
+.pd-sag-alt-yaprak {
+  top: 870px;
+  right: 60px;
+  width: 170px;
+  filter: brightness(0.88);
+  transform: rotate(180deg);
+}
+
+.pd-tavuk-doner {
+  top: 1120px;
+  right: 50px;
+  width: 140px;
+  filter: saturate(80%);
+}
+
+.pd-sag-alt-kose {
+  bottom: 150px;
+  right: 20px;
+  width: 220px;
+  filter: brightness(0.98);
+  transform: rotate(10deg);
+}
+
+/* Telefonda yer olmadığı için gizli */
+@media (max-width: 700px) and (hover: none) {
+  .page-decorations {
+    display: none;
+  }
+}
+
+/* Kısa sayfalarda alt bilgi ekranın en altına otursun, süsler onun altına taşmasın */
+.app:has(> .page-decorations) {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-decorations ~ main {
+  flex: 1;
+}

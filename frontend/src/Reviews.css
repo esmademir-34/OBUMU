@@ -1,0 +1,435 @@
+/* YORUMLAR VE PUANLAR */
+.reviews-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.reviews-head h2 {
+  margin-bottom: 0;
+}
+
+.review-write-button,
+.review-send {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.review-send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Puan özeti */
+.ratings-summary {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background-color: #D5DDEA;
+}
+
+.ratings-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  color: #2E3A59;
+}
+
+.ratings-big strong {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.ratings-big span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ratings-big small {
+  margin-top: 6px;
+  color: #5A6680;
+  font-size: 12px;
+}
+
+.ratings-bars {
+  flex: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ratings-bars li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
+  color: #2E3A59;
+  font-size: 13px;
+}
+
+.ratings-bars li span {
+  width: 130px;
+}
+
+.ratings-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 6px;
+  background-color: rgba(46, 58, 89, 0.15);
+  overflow: hidden;
+}
+
+.ratings-bar div {
+  height: 100%;
+  border-radius: 6px;
+  background-color: #2E3A59;
+}
+
+.ratings-bars li b {
+  width: 28px;
+  text-align: right;
+}
+
+/* Yorum formu */
+.review-form {
+  padding: 20px;
+  margin-bottom: 22px;
+  border: 1px solid #E4DACB;
+  border-radius: 14px;
+  background-color: var(--beyaz);
+}
+
+.review-form h3 {
+  color: var(--bordo);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.review-form-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  margin-bottom: 14px;
+}
+
+.review-form-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.star-picker {
+  display: flex;
+}
+
+.star {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: #D9CFC0;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.star-on {
+  color: var(--altin);
+}
+
+.review-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--koyu-yesil);
+  resize: vertical;
+  outline: none;
+}
+
+.review-count,
+.review-hint {
+  display: block;
+  margin-top: 4px;
+  color: #7A7368;
+  font-size: 12px;
+}
+
+.review-count {
+  text-align: right;
+}
+
+.review-photos-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.review-thumb {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.review-thumb img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.review-thumb button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.review-photo-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border: 2px dashed #D9CFC0;
+  border-radius: 10px;
+  color: #7A7368;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.review-photo-add input {
+  display: none;
+}
+
+.review-error {
+  margin-top: 10px;
+  color: var(--bordo);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.review-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.review-cancel {
+  padding: 10px 20px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  background: none;
+  color: #7A7368;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Yorum listesi */
+.review-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.review-item {
+  padding: 16px 0;
+  border-bottom: 1px dashed #E4DACB;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #2E3A59;
+  color: var(--beyaz);
+  font-weight: bold;
+}
+
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-who {
+  flex: 1;
+}
+
+.review-who strong {
+  display: block;
+  color: var(--koyu-yesil);
+}
+
+.review-who small {
+  color: #7A7368;
+  font-size: 12px;
+}
+
+.review-score {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: #F3E9D2;
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.review-comment {
+  margin-top: 10px;
+  color: var(--koyu-yesil);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.review-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.review-photos img {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: #7A7368;
+  font-size: 13px;
+}
+
+.review-actions button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--bordo);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.review-more {
+  display: block;
+  margin: 14px auto 0;
+  padding: 10px 22px;
+  border: 1px solid #2E3A59;
+  border-radius: 10px;
+  background: none;
+  color: #2E3A59;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .ratings-summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .ratings-bars li span {
+    width: 110px;
+  }
+
+  .review-form-scores {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* YORUM ŞİKÂYETİ */
+.review-actions .review-report-link {
+  color: #9A8F80;
+  font-weight: normal;
+}
+
+.review-report {
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #F3E3E6;
+  color: var(--bordo);
+  font-size: 14px;
+}
+
+.review-report-reasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin: 10px 0;
+}
+
+.review-report-reasons label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--koyu-yesil);
+  cursor: pointer;
+}
+
+.review-report-reasons input {
+  accent-color: var(--bordo);
+}
+
+.review-report textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid #E4C9CF;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--koyu-yesil);
+  outline: none;
+  resize: vertical;
+}

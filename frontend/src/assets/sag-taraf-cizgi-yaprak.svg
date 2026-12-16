@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="700" viewBox="0 0 420 700" fill="none">
+  <g stroke="#C8B99D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <!-- upper flowing line -->
+    <path d="M 418 6 C 365 48, 334 91, 285 111 C 235 132, 179 135, 137 164 C 111 181, 91 207, 72 233"/>
+    <!-- lower flowing line -->
+    <path d="M 8 568 C 66 536, 110 501, 158 476 C 211 449, 269 449, 314 421 C 356 395, 385 363, 416 330"/>
+    <!-- botanical branch -->
+    <path d="M 190 365 C 218 342, 243 320, 267 294 C 282 277, 297 258, 310 238"/>
+    <path d="M 219 340 C 195 329, 176 309, 166 287 C 190 287, 210 303, 219 340Z"/>
+    <path d="M 219 340 C 203 318, 187 303, 166 287" stroke-width="1.35"/>
+    <path d="M 249 310 C 245 284, 253 261, 271 244 C 283 267, 274 292, 249 310Z"/>
+    <path d="M 249 310 C 256 286, 263 264, 271 244" stroke-width="1.35"/>
+    <path d="M 278 275 C 291 252, 314 239, 338 239 C 329 263, 306 277, 278 275Z"/>
+    <path d="M 278 275 C 300 261, 319 249, 338 239" stroke-width="1.35"/>
+  </g>
+  <g fill="#C8B99D" opacity="0.82">
+    <circle cx="342" cy="171" r="7"/>
+    <circle cx="72" cy="413" r="4.5"/>
+    <circle cx="268" cy="610" r="5.5"/>
+  </g>
+</svg>

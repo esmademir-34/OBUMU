@@ -1,0 +1,339 @@
+/* FİYAT KARŞILAŞTIRMA: SAĞA KAYAN KARTLAR VE HARİTA */
+.showcase {
+  margin: 6px 0 26px;
+}
+
+/* Konum satırı */
+.showcase-location {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #5C5C5C;
+  font-size: 13px;
+}
+
+.showcase-location-button {
+  padding: 8px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 20px;
+  background-color: var(--beyaz);
+  color: var(--bordo);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.showcase-location-button:hover {
+  background-color: #F3E3E6;
+}
+
+/* Kart şeridi */
+.showcase-strip-wrap {
+  position: relative;
+}
+
+.showcase-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #D9C7B4 transparent;
+}
+
+.showcase-arrow {
+  position: absolute;
+  top: 42%;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(112, 29, 50, 0.3);
+}
+
+.showcase-arrow-left {
+  left: -19px;
+}
+
+.showcase-arrow-right {
+  right: -19px;
+}
+
+.showcase-arrow:hover {
+  background-color: #5A1628;
+}
+
+.showcase-card {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background-color: var(--kart);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.showcase-card:hover {
+  transform: translateY(-2px);
+}
+
+.showcase-card-selected {
+  border-color: var(--bordo);
+}
+
+.showcase-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.showcase-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--yesil);
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.showcase-best {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: var(--altin);
+  color: var(--bordo);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.showcase-name {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--bordo);
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.showcase-name:hover {
+  text-decoration: underline;
+}
+
+.showcase-item {
+  margin-top: 4px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.showcase-item-desc {
+  margin-top: 2px;
+  color: #6B6B6B;
+  font-size: 12px;
+}
+
+.showcase-photo {
+  width: calc(100% + 36px);
+  height: 130px;
+  margin: -18px -18px 14px;
+  border-radius: 14px 14px 0 0;
+  object-fit: cover;
+}
+
+.showcase-menu-tag {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: #F3E3E6;
+  color: var(--bordo);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.showcase-price {
+  margin: 12px 0 10px;
+  color: var(--bordo);
+  font-size: 30px;
+}
+
+.showcase-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.showcase-tag {
+  padding: 4px 9px;
+  border-radius: 10px;
+  background-color: #EEF0E8;
+  color: var(--koyu-yesil);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.showcase-tag-muted {
+  background-color: #F1ECE4;
+  color: #8A8A8A;
+  font-weight: normal;
+}
+
+.showcase-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+  color: #444;
+  font-size: 13px;
+}
+
+.showcase-info a {
+  color: #444;
+  text-decoration: none;
+}
+
+.showcase-info a:hover {
+  color: var(--bordo);
+  text-decoration: underline;
+}
+
+.showcase-directions {
+  margin-top: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.showcase-directions:hover {
+  background-color: #5A1628;
+}
+
+/* Harita */
+.showcase-map {
+  position: relative;
+  z-index: 0; /* haritanın katmanları sayfadaki menünün ve düğmelerin üstüne çıkmasın */
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.showcase-map-inner {
+  width: 100%;
+  height: 380px;
+}
+
+.showcase-note {
+  margin-top: 8px;
+  color: #6B6B6B;
+  font-size: 12px;
+}
+
+/* Haritadaki fiyat etiketleri */
+.map-price-wrap {
+  background: none;
+  border: none;
+}
+
+.map-price {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 2px solid var(--beyaz);
+  border-radius: 14px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.map-price-best {
+  background-color: var(--altin);
+  color: var(--bordo);
+}
+
+.map-price-selected {
+  outline: 3px solid var(--koyu-yesil);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.map-me {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--beyaz);
+  border-radius: 50%;
+  background-color: #2E6BE6;
+  box-shadow: 0 0 0 6px rgba(46, 107, 230, 0.25);
+}
+
+/* TELEFON */
+@media (max-width: 700px) and (hover: none) {
+  .showcase-card {
+    flex-basis: 78%;
+  }
+
+  .showcase-arrow {
+    display: none;
+  }
+
+  .showcase-map-inner {
+    height: 300px;
+  }
+}
+
+/* Kartların altındaki eski listenin başlığı */
+.compare-list-title {
+  margin: 8px 0 4px;
+  color: var(--bordo);
+  font-size: 18px;
+}
+
+/* Menü olarak da satanlar listesi */
+.compare-menus {
+  margin-top: 26px;
+}
+
+.compare-menus-hint {
+  margin-bottom: 6px;
+  color: #6B6B6B;
+  font-size: 13px;
+}
+
+.compare-menu-badge {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 12px;
+  font-weight: bold;
+}

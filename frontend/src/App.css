@@ -1,0 +1,1253 @@
+
+/* GENEL AYARLAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bordo: #701D32;
+  --krem:  #FBF4EA;
+  --kart: #FFF8ED;
+  --yesil: #A3AE91;
+  --altin: #C6A15B;
+  --koyu-yesil: #123D32;
+  --beyaz: #FFFFFF;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--krem);
+  color: var(--bordo);
+}
+
+.app {
+  width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ÜST MENÜ */
+.header {
+  width: 100%;
+  min-height: 100px;
+  background-color: var(--bordo);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5%;
+  gap: 25px;
+}
+
+.header-logo img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navigation a {
+  color: var(--beyaz);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.navigation a:hover {
+  color: var(--altin);
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.header-buttons button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+.login-button {
+  background-color: transparent;
+  color: var(--beyaz);
+  border: 1px solid var(--beyaz) !important;
+}
+
+.register-button {
+  background-color: var(--altin);
+  color: var(--bordo);
+}
+
+/* ANA KARŞILAMA ALANI */
+.hero {
+  min-height: 430px;
+  background-color: var(--krem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero-label {
+  color: var(--koyu-yesil);
+  background-color: #DDE2D4;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  color: var(--bordo);
+  font-size: 46px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: #66565A;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* ARAMA ALANI */
+.search-area {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  background-color: var(--beyaz);
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(112, 29, 50, 0.10);
+}
+
+.search-area input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 15px;
+  font-size: 15px;
+}
+
+.search-area button {
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  border: none;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ORTAK BÖLÜMLER */
+.featured-section,
+.restaurants-section,
+.comparison-section {
+  margin: 30px auto;
+  width: 58%;
+  max-width: 900px;
+  padding: 35px;
+  border-radius: 16px;
+}
+
+.featured-section {
+  background-color: var(--koyu-yesil);
+  color: var(--beyaz);
+}
+
+.restaurants-section {
+  background-color: #2E3A59;
+  color: #123D32;
+}
+
+.restaurants-section > h2,
+.restaurants-section > p {
+  color: #FFFFFF;
+}
+.restaurants-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.restaurant-decoration {
+  position: absolute;
+  width: 110px;
+  right: 20px;
+  top: 18px;
+  transform: rotate(12deg);
+  pointer-events: none;
+  opacity: 0.55;
+  filter: brightness(0) invert(1);
+}
+
+.comparison-section {
+  background-color: var(--bordo);
+  color: var(--beyaz);
+}
+
+.featured-section h2,
+.restaurants-section h2,
+.comparison-section h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.featured-section p,
+.restaurants-section p,
+.comparison-section p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ALT BİLGİ */
+.footer {
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 50px;
+  line-height: 1.8;
+}
+
+/* MOBİL UYUMLULUK */
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .header-logo img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .navigation {
+    gap: 12px;
+  }
+
+  .navigation a {
+    font-size: 12px;
+  }
+
+  .header-buttons button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 380px;
+    padding: 45px 18px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .search-area input {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .search-area button {
+    padding: 12px 18px;
+  }
+
+  .featured-section,
+  .restaurants-section,
+  .comparison-section {
+    width: 92%;
+    padding: 25px 20px;
+  }
+}
+
+/* RESTORAN KARTLARI */
+
+.restaurant-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 28px;
+}
+
+.restaurant-card {
+  background-color: var(--beyaz);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(112, 29, 50, 0.15);
+}
+
+.restaurant-image {
+  height: 150px;
+  background-color: var(--krem);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  margin-bottom: 18px;
+}
+
+.restaurant-card h3 {
+  color: var(--bordo);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.restaurant-card p {
+  margin-bottom: 8px;
+}
+
+.restaurant-card span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 14px;
+  margin-right: 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  box-sizing: border-box;
+  background-color: #DDE2D4;
+  color: var(--koyu-yesil);
+}
+
+/* RESTORAN KARTLARI MOBİL UYUMLULUK */
+
+@media (max-width: 600px) {
+  .restaurant-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .restaurant-image {
+    height: 130px;
+  }
+}
+/* DETAYLARI GÖR BUTONU */
+.detail-button {
+  background-color: #A3AE91;
+  color: #123D32;
+  border: none;
+  border-radius: 10px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.detail-button:hover {
+  background-color: #879879;
+}
+/* KÖŞE DEKORASYONLARI */
+.corner-decoration {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  background: var(--bordo);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.corner-top {
+  position: absolute;
+  top: 130px;
+  left: 0;
+  clip-path: path("M 0 0 H 270 C 246 76 193 111 135 135 C 76 158 35 193 0 235 Z");
+}
+
+.corner-bottom {
+  position: absolute;
+  top: 1569px;
+  right: 0;
+  clip-path: path("M 270 270 H 0 C 24 194 76 158 135 135 C 194 111 235 76 270 35 Z");
+}
+
+/* ADAÇAYI YAPRAKLARI */
+.corner-decoration .leaf {
+  position: absolute;
+  width: 55px;
+  height: 22px;
+  border: 2px solid var(--yesil);
+  border-radius: 0 100% 0 100%;
+  transform: rotate(-35deg);
+}
+.corner-top .leaf-branch {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: 20px;
+  left: 15px;
+}
+.corner-bottom .leaf-branch {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  right: 5px;
+  bottom: 5px;
+  transform: rotate(0deg);
+}
+
+.corner-top .leaf:nth-child(1) {
+  top: 65px;
+  left: 45px;
+}
+
+.corner-top .leaf:nth-child(2) {
+  top: 95px;
+  left: 85px;
+}
+
+.corner-top .leaf:nth-child(3) {
+  top: 125px;
+  left: 35px;
+}
+
+.corner-bottom .leaf:nth-child(1) {
+  bottom: 65px;
+  right: 45px;
+}
+
+.corner-bottom .leaf:nth-child(2) {
+  bottom: 95px;
+  right: 85px;
+}
+
+.corner-bottom .leaf:nth-child(3) {
+  bottom: 125px;
+  right: 35px;
+}
+.header,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+/* Hamburger dekorasyonu */
+.hamburger-decoration {
+  position: absolute;
+  width: 170px;
+  height: auto;
+  top: 350px;
+  left: 100px;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+/* Pizza dekorasyonu */
+.pizza-decoration {
+  position: absolute;
+  width: 180px;
+  height: auto;
+  top: 200px;
+  right: 135px;
+  z-index: 3;
+  pointer-events: none;
+}
+.tavuk-doner-decoration {
+  position: absolute;
+  width: 150px;
+  height: auto;
+  top: 1030px;
+  right: 55px;
+  z-index: 3;
+  pointer-events: none;
+  filter: saturate(80%);
+}
+/* Patates kızartması dekorasyonu */
+.patates-decoration {
+  position: absolute;
+  width: 145px;
+  height: auto;
+  top: 1100px;
+  left: 60px;
+  z-index: 3;
+  pointer-events: none;
+  filter: saturate(70%);
+}
+.kola-decoration {
+  position: absolute;
+  width: 140px;
+  height: auto;
+  top: 650px;
+  right: 145px;
+  z-index: 1;
+  pointer-events: none;
+}
+.makarna-decoration {
+  position: absolute;
+  width: 220px;
+  height: auto;
+  top: 650px;
+  left: 90px;
+  z-index: 1;
+  pointer-events: none;
+  filter: saturate(80%);
+}
+.sol-ust-cizgi-decoration {
+  position: absolute;
+  top: 155px;
+  left: 45px;
+  width: 400px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: brightness(0.88);
+}
+.sol-kenar-cizgi-noktalar {
+  position: absolute;
+  top: 520px;
+  left: 0;
+  width: 350px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  filter: brightness(0.88);
+}
+.sol-alt-cizgi-decoration {
+  position: absolute;
+  top: 1405px;
+  left: -60px;
+  width: 450px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  filter: brightness(0.88);
+  transform: rotate(-20deg);
+  opacity: 0.7;
+}
+.ince-uzun-cizgi-decoration {
+  position: absolute;
+  top: 960px;
+  left: -30px;
+  width: 360px;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  filter: brightness(0.88);
+  transform: rotate(-21deg);
+}
+.sag-taraf-cizgi-decoration {
+  position: absolute;
+  top: 200px;
+  right: 0;
+  width: 310px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: brightness(0.88);
+}
+.orta-cizgi-noktalar-decoration {
+  position: absolute;
+  top: 950px;
+  left: 90%;
+  width: 280px;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  filter: brightness(0.88);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.sag-alt-yaprak-decoration {
+  position: absolute;
+  top: 770px;
+  right: 70px;
+  width: 200px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: brightness(0.88);
+  transform: rotate(180deg);
+}
+.sol-alt-kose-decoration {
+  position: absolute;
+  top: 1395px;
+  right: 20px;
+  width: 250px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: brightness(0.98);
+  transform: rotate(10deg);
+}
+/* TASARIMI ORANTILI ÖLÇEKLENDİRME */
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 1440px;
+  min-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* TELEFON GÖRÜNÜMÜ (sadece dokunmatik küçük ekranlar) */
+@media (max-width: 700px) and (hover: none) {
+  .app {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .hamburger-decoration,
+  .pizza-decoration,
+  .tavuk-doner-decoration,
+  .patates-decoration,
+  .kola-decoration,
+  .makarna-decoration,
+  .sol-ust-cizgi-decoration,
+  .sol-kenar-cizgi-noktalar,
+  .sol-alt-cizgi-decoration,
+  .ince-uzun-cizgi-decoration,
+  .sag-taraf-cizgi-decoration,
+  .orta-cizgi-noktalar-decoration,
+  .sag-alt-yaprak-decoration,
+  .sol-alt-kose-decoration,
+  .corner-decoration,
+  .restaurant-decoration {
+    display: none;
+  }
+}
+/* TÜM RESTORANLARI GÖR BUTONU */
+.all-restaurants {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.all-restaurants-button {
+  display: inline-block;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.all-restaurants-button:hover {
+  background-color: var(--koyu-yesil);
+}
+
+/* KAPALI ROZETİ */
+.restaurant-card .status-closed {
+  background-color: #F3E3E6;
+  color: var(--bordo);
+}
+
+/* SAAT BİLGİSİ YOK ROZETİ */
+.restaurant-card .status-unknown {
+  background-color: #EFEBE4;
+  color: #7A7368;
+}
+
+/* İSTATİSTİKLER */
+.stats-section {
+  margin: 30px auto;
+  width: 58%;
+  max-width: 900px;
+  padding: 30px 35px;
+  border-radius: 16px;
+  background-color: var(--koyu-yesil);
+}
+
+.stats-section h2 {
+  color: var(--beyaz);
+  font-size: 25px;
+}
+
+.stats-strip {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.stat-item {
+  flex: 1;
+  background-color: #2A5A4C;
+  border-radius: 14px;
+  padding: 14px 22px;
+  text-align: center;
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 24px;
+  color: var(--beyaz);
+}
+
+.stat-item span {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+  color: #DDE2D4;
+}
+
+/* İSTATİSTİK ARKA PLAN GRAFİĞİ */
+.stats-section {
+  background-image: url("./assets/istatistik-grafik.svg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* RESTORAN FOTOĞRAFI */
+.restaurant-image {
+  overflow: hidden;
+}
+
+.restaurant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SPONSORLU ETİKETİ */
+.restaurant-card .sponsored-label {
+  display: inline-block;
+  height: auto;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background-color: var(--altin);
+  color: var(--beyaz);
+}
+
+/* GİRİŞ YAP / ÜYE OL SAYFASI */
+.auth-section {
+  width: 460px;
+  margin: 60px auto;
+  padding: 36px 40px;
+  background-color: var(--kart);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(112, 29, 50, 0.08);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 26px;
+  background-color: var(--krem);
+  border-radius: 12px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--koyu-yesil);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background-color: var(--bordo);
+  color: var(--beyaz);
+}
+
+.auth-section h2 {
+  color: var(--bordo);
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.auth-description {
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-row {
+  display: flex;
+  gap: 12px;
+}
+
+.auth-row label {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  background-color: var(--beyaz);
+  color: var(--koyu-yesil);
+  font-size: 15px;
+  font-weight: normal;
+  outline: none;
+}
+
+.auth-form input::placeholder {
+  color: #8FA197;
+}
+
+.auth-form input:focus {
+  border-color: var(--yesil);
+}
+
+.auth-submit {
+  margin-top: 6px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-submit:hover {
+  background-color: var(--koyu-yesil);
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-message {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.auth-message.hata {
+  background-color: #F3E3E6;
+  color: var(--bordo);
+}
+
+.auth-message.basari {
+  background-color: #DDE2D4;
+  color: var(--koyu-yesil);
+}
+
+/* ÜST MENÜDEKİ ÜYE OL / GİRİŞ YAP BAĞLANTISI */
+.header-buttons a {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ÜST MENÜ: GİRİŞ YAPAN KULLANICI */
+.header-buttons {
+  align-items: center;
+}
+
+.header-greeting {
+  color: var(--beyaz);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.header-buttons button {
+  font-size: 13px;
+}
+
+/* ANA SAYFADAKİ TIKLANABİLİR FİYAT KARŞILAŞTIRMASI KUTUSU */
+.comparison-section {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.comparison-section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(112, 29, 50, 0.25);
+}
+
+.comparison-arrow {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--altin);
+  transition: transform 0.2s;
+}
+
+.comparison-section:hover .comparison-arrow {
+  transform: translateX(6px);
+}
+
+/* ANA SAYFADAKİ TIKLANABİLİR KAMPANYALAR KUTUSU */
+.campaigns-section {
+  margin: 30px auto;
+  width: 58%;
+  max-width: 900px;
+  padding: 35px;
+  border-radius: 16px;
+  background-color: #A3AE91;
+  color: #123D32;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.campaigns-section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(112, 29, 50, 0.2);
+}
+
+.campaigns-section h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.campaigns-section p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.campaigns-arrow {
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.2s;
+}
+
+.campaigns-section:hover .campaigns-arrow {
+  transform: translateX(6px);
+}
+
+/* RESTORANLAR SAYFASI FİLTRELERİ */
+.restaurant-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.restaurant-filters input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--koyu-yesil);
+  outline: none;
+}
+
+.filter-chip {
+  padding: 10px 16px;
+  border: 1px solid var(--beyaz);
+  border-radius: 20px;
+  background-color: var(--beyaz);
+  color: #2E3A59;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Basılınca (seçiliyken) lacivert zemin rengine döner */
+.filter-chip-active {
+  background-color: transparent;
+  border-color: var(--beyaz);
+  color: var(--beyaz);
+}
+
+.restaurants-section > .restaurants-count {
+  margin-top: 14px;
+  color: #D5DBEA;
+  font-size: 14px;
+}
+
+/* TELEFONDA İSTATİSTİK VE KAMPANYA KUTULARI DA GENİŞ OLSUN */
+@media (max-width: 700px) and (hover: none) {
+  .stats-section,
+  .campaigns-section {
+    width: 92%;
+    padding: 26px 20px;
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-item {
+    padding: 12px 10px;
+  }
+}
+
+/* TELEFONDA SÜSLEMELER */
+@media (max-width: 700px) and (hover: none) {
+  .hamburger-decoration,
+  .pizza-decoration,
+  .tavuk-doner-decoration,
+  .patates-decoration,
+  .kola-decoration,
+  .makarna-decoration,
+  .sol-ust-cizgi-decoration,
+  .sol-kenar-cizgi-noktalar,
+  .sol-alt-cizgi-decoration,
+  .ince-uzun-cizgi-decoration,
+  .sag-taraf-cizgi-decoration,
+  .orta-cizgi-noktalar-decoration,
+  .sag-alt-yaprak-decoration,
+  .sol-alt-kose-decoration,
+  .corner-decoration {
+    display: block;
+    z-index: 0;
+  }
+
+  .hero,
+  .comparison-section,
+  .restaurants-section,
+  .stats-section,
+  .campaigns-section,
+  .footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    background: transparent;
+  }
+
+  .corner-top {
+    top: 164px;
+    transform: scale(0.34);
+    transform-origin: top left;
+  }
+
+  .corner-bottom {
+    top: auto;
+    bottom: 118px;
+    transform: scale(0.34);
+    transform-origin: bottom right;
+  }
+
+  .pizza-decoration {
+    width: 56px;
+    top: 192px;
+    right: 10px;
+    left: auto;
+  }
+
+  .hamburger-decoration {
+    width: 60px;
+    top: 526px;
+    left: 8px;
+    right: auto;
+  }
+
+  .kola-decoration {
+    width: 40px;
+    top: 414px;
+    right: 8px;
+    left: auto;
+  }
+
+  .makarna-decoration {
+    width: 56px;
+    top: 334px;
+    left: 56px;
+    right: auto;
+  }
+
+  .tavuk-doner-decoration {
+    width: 64px;
+    top: 2028px;
+    right: 8px;
+    left: auto;
+  }
+
+  .patates-decoration {
+    width: 46px;
+    top: 2184px;
+    left: 10px;
+    right: auto;
+  }
+
+  .sol-ust-cizgi-decoration {
+    width: 150px;
+    top: 240px;
+    left: -50px;
+    right: auto;
+  }
+
+  .sag-taraf-cizgi-decoration {
+    width: 110px;
+    top: 300px;
+    right: -40px;
+    left: auto;
+  }
+
+  .sol-kenar-cizgi-noktalar {
+    width: 110px;
+    top: 470px;
+    left: -55px;
+    right: auto;
+  }
+
+  .sag-alt-yaprak-decoration {
+    width: 64px;
+    top: 1180px;
+    right: -30px;
+    left: auto;
+  }
+
+  .ince-uzun-cizgi-decoration {
+    width: 120px;
+    top: 2010px;
+    left: -60px;
+    right: auto;
+  }
+
+  .orta-cizgi-noktalar-decoration {
+    width: 110px;
+    top: 2100px;
+    right: -55px;
+    left: auto;
+    transform: rotate(-3deg);
+  }
+
+  .sol-alt-cizgi-decoration {
+    width: 130px;
+    top: 2120px;
+    left: -60px;
+    right: auto;
+  }
+
+  .sol-alt-kose-decoration {
+    width: 64px;
+    top: 2130px;
+    right: 6px;
+    left: auto;
+  }
+}
+
+/* DOĞRULAMA E-POSTASINI TEKRAR GÖNDER */
+.auth-resend {
+  display: block;
+  margin: -6px 0 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--bordo);
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* FAVORİ DÜĞMESİ (restoran detay sayfası) */
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--beyaz);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.favorite-button.favorite-on {
+  background-color: var(--beyaz);
+  border-color: var(--beyaz);
+  color: var(--bordo);
+}
+
+.favorite-button span {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+}
+
+.favorite-button.favorite-on span {
+  background-color: #F3E3E6;
+}
+
+/* ÜST MENÜ: "Merhaba, ..." profil bağlantısı */
+.header-buttons a.header-greeting {
+  padding: 0;
+  color: var(--beyaz);
+}
+
+.header-buttons a.header-greeting:hover {
+  color: var(--altin);
+}

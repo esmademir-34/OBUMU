@@ -1,0 +1,139 @@
+/* KAMPANYALAR SAYFASI */
+.campaigns-page {
+  width: 58%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+.campaigns-panel {
+  padding: 32px;
+  border-radius: 18px;
+  background-color: #A3AE91;
+  color: #123D32;
+}
+
+.campaigns-panel h1 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+.campaigns-intro {
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+
+.campaigns-message {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.campaigns-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 50px 20px;
+  border: 2px dashed rgba(18, 61, 50, 0.4);
+  border-radius: 16px;
+  color: #123D32;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.campaigns-empty span {
+  font-size: 40px;
+}
+
+.campaigns-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.campaign-card {
+  display: flex;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  background-color: var(--kart);
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.campaign-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(112, 29, 50, 0.12);
+}
+
+.campaign-image {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #F3E3E6;
+  font-size: 34px;
+}
+
+.campaign-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campaign-body {
+  flex: 1;
+}
+
+.campaign-restaurant {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background-color: #DDE2D4;
+  color: var(--koyu-yesil);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.campaign-body h3 {
+  color: var(--bordo);
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.campaign-description {
+  color: #7A7368;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.campaign-date {
+  margin-top: 8px;
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.campaign-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--bordo);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .campaigns-page {
+    width: 92%;
+  }
+
+  .campaigns-grid {
+    grid-template-columns: 1fr;
+  }
+}

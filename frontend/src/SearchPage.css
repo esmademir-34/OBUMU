@@ -1,0 +1,175 @@
+/* ARAMA SONUÇLARI SAYFASI */
+.search-page {
+  width: 58%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+.search-page-box {
+  max-width: none;
+  margin: 6px 0 24px;
+}
+
+.search-title {
+  color: var(--bordo);
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+.search-message {
+  color: var(--koyu-yesil);
+  font-size: 15px;
+}
+
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 50px 20px;
+  border: 2px dashed #DDD5C8;
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  color: var(--koyu-yesil);
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.search-empty span {
+  font-size: 38px;
+}
+
+.search-group {
+  margin-bottom: 26px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.06);
+}
+
+.search-group h2 {
+  color: var(--koyu-yesil);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.search-hint {
+  margin: -8px 0 14px;
+  color: #7A7368;
+  font-size: 14px;
+}
+
+.search-restaurants {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search-restaurant {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--kart);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.search-restaurant:hover {
+  transform: translateY(-2px);
+}
+
+.search-restaurant-image {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #EFE6D8;
+  font-size: 24px;
+}
+
+.search-restaurant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-restaurant-info {
+  flex: 1;
+}
+
+.search-restaurant-info strong {
+  display: block;
+  color: var(--bordo);
+  font-size: 16px;
+}
+
+.search-restaurant-info small {
+  color: #7A7368;
+  font-size: 13px;
+}
+
+.search-restaurant > span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #DDE2D4;
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.search-restaurant > span.status-closed {
+  background-color: #F3E3E6;
+  color: var(--bordo);
+}
+
+.search-restaurant > span.status-unknown {
+  background-color: #EFEBE4;
+  color: #7A7368;
+}
+
+.search-dishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-dish {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-dish small {
+  display: block;
+  margin-top: 2px;
+  color: #F3E3E6;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.search-dish:hover {
+  background-color: #5A1628;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .search-page {
+    width: 92%;
+  }
+}

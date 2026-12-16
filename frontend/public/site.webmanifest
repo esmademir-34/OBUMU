@@ -1,0 +1,14 @@
+{
+  "name": "O-BU-MU - O Mu Bu Mu?",
+  "short_name": "O-BU-MU",
+  "description": "Erdemli'nin yemek rehberi: restoranları keşfet, fiyatları karşılaştır.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF4EA",
+  "theme_color": "#701D32",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

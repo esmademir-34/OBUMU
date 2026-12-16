@@ -1,0 +1,309 @@
+/* RESTORAN DETAY SAYFASI */
+.detail-page {
+  width: 58%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--koyu-yesil);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.detail-back:hover {
+  color: var(--bordo);
+}
+
+.detail-hero {
+  display: flex;
+  gap: 30px;
+  padding: 28px;
+  margin-bottom: 24px;
+  background-color: var(--koyu-yesil);
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.06);
+}
+
+.detail-cover {
+  flex: 0 0 300px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--krem);
+  font-size: 70px;
+}
+
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-info h1 {
+  color: var(--beyaz);
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.detail-rating {
+  color: #DDE2D4;
+  margin-bottom: 14px;
+}
+
+.detail-badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.detail-badges span,
+.detail-info .sponsored-label {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.detail-info .sponsored-label {
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  font-size: 12px;
+  background-color: var(--altin);
+  color: var(--beyaz);
+}
+
+.detail-badges .status-open {
+  background-color: #DDE2D4;
+  color: var(--koyu-yesil);
+}
+
+.detail-badges .status-closed {
+  background-color: #F3E3E6;
+  color: var(--bordo);
+}
+
+.detail-badges .status-unknown {
+  background-color: #EFEBE4;
+  color: #7A7368;
+}
+
+.detail-description {
+  color: #DDE2D4;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.detail-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #DDE2D4;
+  line-height: 1.9;
+}
+
+.detail-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-row .detail-box {
+  flex: 1;
+  margin-bottom: 0;
+  background-color: var(--yesil);
+}
+
+.detail-row .detail-box h2,
+.detail-row .detail-muted {
+  color: var(--koyu-yesil);
+}
+
+.detail-box {
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  background-color: var(--kart);
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.06);
+}
+
+.detail-box h2 {
+  color: var(--bordo);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.detail-muted {
+  color: #7A7368;
+}
+
+.detail-hours {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.detail-hours li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(18, 61, 50, 0.15);
+  color: var(--koyu-yesil);
+  font-weight: bold;
+}
+
+.detail-hours li:last-child {
+  border-bottom: none;
+}
+
+.detail-map {
+  width: 100%;
+  height: 230px;
+  border: none;
+  border-radius: 12px;
+}
+
+.detail-directions {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--koyu-yesil);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-group {
+  margin-bottom: 22px;
+}
+
+.detail-menu {
+  background-color: var(--beyaz);
+}
+
+.menu-group h3 {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 15px;
+}
+
+.menu-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #E4DACB;
+  color: var(--koyu-yesil);
+}
+
+.menu-item div {
+  flex: 1;
+}
+
+.menu-item small {
+  display: block;
+  margin-top: 3px;
+  color: #7A7368;
+}
+
+.menu-grams {
+  color: #7A7368;
+  font-size: 13px;
+}
+
+.menu-price {
+  min-width: 80px;
+  text-align: right;
+  color: var(--bordo);
+  font-weight: bold;
+}
+
+.detail-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.detail-gallery img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .detail-page {
+    width: 92%;
+  }
+
+  .detail-hero,
+  .detail-row {
+    flex-direction: column;
+  }
+
+  .detail-cover {
+    flex: none;
+    height: 180px;
+  }
+
+  .detail-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MAVİ TONLARI (Restoranlar bölümüyle uyumlu) */
+.detail-hero {
+  background-color: #2E3A59;
+}
+
+.detail-rating,
+.detail-description,
+.detail-contact {
+  color: #D5DBEA;
+}
+
+.detail-row .detail-box {
+  background-color: #D5DDEA;
+}
+
+.detail-row .detail-box h2,
+.detail-row .detail-muted,
+.detail-hours li,
+.detail-directions {
+  color: #2E3A59;
+}
+
+.detail-hours li {
+  border-bottom-color: rgba(46, 58, 89, 0.15);
+}
+/* Menüdeki ürün fotoğrafı (işletme panelinden eklenir) */
+.menu-thumb {
+  flex: 0 0 64px;
+}
+
+.menu-thumb img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+}

@@ -1,0 +1,258 @@
+/* FİYAT KARŞILAŞTIRMA SAYFASI */
+.compare-page {
+  width: 58%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+.compare-picker {
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+}
+
+.compare-picker h1 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+.compare-picker > p {
+  color: #F3E3E6;
+  margin-bottom: 18px;
+}
+
+.compare-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--koyu-yesil);
+  outline: none;
+}
+
+.compare-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--beyaz);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chip-active {
+  background-color: var(--altin);
+  border-color: var(--altin);
+  color: var(--bordo);
+}
+
+.compare-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.product-chip {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--kart);
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.product-chip-active {
+  background-color: var(--yesil);
+  color: var(--koyu-yesil);
+  box-shadow: 0 0 0 2px var(--beyaz);
+}
+
+.compare-results {
+  padding: 26px 28px;
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.06);
+}
+
+.compare-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.compare-results-head h2 {
+  color: var(--bordo);
+  font-size: 22px;
+}
+
+.compare-results-head h2 span {
+  color: #7A7368;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.compare-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+}
+
+.compare-tools select {
+  padding: 8px 10px;
+  border: 1px solid #DDD5C8;
+  border-radius: 8px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+}
+
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.compare-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 6px;
+  border-bottom: 1px dashed #E4DACB;
+}
+
+.compare-rank {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--yesil);
+  color: var(--koyu-yesil);
+  font-weight: bold;
+}
+
+.compare-main {
+  flex: 1;
+}
+
+.compare-restaurant {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--koyu-yesil);
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compare-restaurant:hover {
+  color: var(--bordo);
+  text-decoration: underline;
+}
+
+.compare-main small {
+  display: block;
+  margin-top: 3px;
+  color: #7A7368;
+}
+
+.compare-grams {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: #DDE2D4;
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.compare-price {
+  min-width: 110px;
+  text-align: right;
+}
+
+.compare-price strong {
+  display: block;
+  color: var(--bordo);
+  font-size: 20px;
+}
+
+.compare-best {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background-color: var(--altin);
+  color: var(--beyaz);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.compare-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.compare-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--koyu-yesil);
+  cursor: pointer;
+}
+
+.compare-grams-unknown {
+  background-color: #EFEBE4;
+  color: #7A7368;
+  font-weight: normal;
+}
+
+.compare-empty {
+  color: #7A7368;
+}
+
+.compare-loading {
+  color: #F3E3E6;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .compare-page {
+    width: 92%;
+  }
+
+  .compare-results-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .compare-row {
+    flex-wrap: wrap;
+  }
+}

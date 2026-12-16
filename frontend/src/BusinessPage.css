@@ -1,0 +1,882 @@
+/* İŞLETME SAYFASI (başvuru formu ve panel) */
+.business-page {
+  width: 58%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+.business-box {
+  padding: 32px;
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.08);
+}
+
+.business-box h1 {
+  margin-bottom: 6px;
+  color: var(--bordo);
+  font-size: 28px;
+}
+
+.business-intro {
+  margin-bottom: 18px;
+  color: #7A7368;
+  line-height: 1.6;
+}
+
+.business-muted {
+  color: #7A7368;
+  line-height: 1.6;
+}
+
+/* Form */
+.business-row {
+  display: flex;
+  gap: 14px;
+}
+
+.business-row > .business-field {
+  flex: 1;
+}
+
+.business-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.business-field input,
+.business-field textarea {
+  padding: 12px 14px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--koyu-yesil);
+  outline: none;
+}
+
+.business-field input:focus,
+.business-field textarea:focus {
+  border-color: var(--bordo);
+}
+
+.business-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.business-field-error {
+  color: var(--bordo);
+  font-size: 12px;
+}
+
+.business-error {
+  margin-top: 14px;
+  color: var(--bordo);
+  font-weight: bold;
+}
+
+.business-warning {
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #F3E3E6;
+  color: var(--bordo);
+  font-size: 14px;
+}
+
+.business-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.business-button:hover {
+  background-color: #5A1628;
+}
+
+.business-button:disabled {
+  opacity: 0.6;
+}
+
+.business-button-light {
+  margin-top: 0;
+  padding: 10px 18px;
+  background-color: var(--beyaz);
+  color: var(--bordo);
+  white-space: nowrap;
+}
+
+.business-button-light:hover {
+  background-color: #F3E3E6;
+}
+
+/* Bekleyen başvuru */
+.business-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.business-status span {
+  font-size: 44px;
+}
+
+/* Panel */
+.business-restaurant {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+}
+
+.business-restaurant h2 {
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.business-restaurant p {
+  color: #F3E3E6;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.business-soon {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background-color: var(--kart);
+  color: var(--koyu-yesil);
+  font-size: 14px;
+}
+
+/* Alt bilgideki "Restoranını ekle" bağlantısı */
+.footer-business {
+  margin-top: 6px;
+  color: #F3E3E6;
+  font-size: 13px;
+}
+
+.footer-business a {
+  color: var(--altin);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.footer-business a:hover {
+  text-decoration: underline;
+}
+
+/* Üst menüdeki "İşletme Paneli" bağlantısı */
+.navigation .nav-business {
+  padding: 6px 12px;
+  border: 1px solid var(--altin);
+  border-radius: 16px;
+  color: var(--altin);
+}
+
+/* TELEFON */
+@media (max-width: 700px) and (hover: none) {
+  .business-page {
+    width: 92%;
+  }
+
+  .business-box {
+    padding: 22px;
+  }
+
+  .business-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .business-restaurant {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* PANEL: SEKMELER */
+.business-select {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--koyu-yesil);
+}
+
+.business-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.business-tab {
+  padding: 10px 16px;
+  border: 1px solid #DDD5C8;
+  border-radius: 20px;
+  background-color: var(--beyaz);
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.business-tab:disabled {
+  color: #B5ADA1;
+  cursor: default;
+}
+
+.business-tab-active {
+  background-color: var(--bordo);
+  border-color: var(--bordo);
+  color: var(--beyaz);
+}
+
+.business-tab-panel {
+  margin-top: 16px;
+  padding: 6px 24px 24px;
+  border-radius: 14px;
+  background-color: var(--kart);
+}
+
+.business-hint {
+  color: #7A7368;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.business-success {
+  margin-top: 14px;
+  color: #2F6B3A;
+  font-weight: bold;
+}
+
+.business-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.business-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--bordo);
+}
+
+.business-link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--bordo);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.business-link-button:hover {
+  text-decoration: underline;
+}
+
+.business-button-outline {
+  margin-top: 0;
+  padding: 9px 16px;
+  border: 1px solid var(--bordo);
+  background-color: var(--beyaz);
+  color: var(--bordo);
+  font-size: 14px;
+}
+
+.business-button-outline:hover {
+  background-color: #F3E3E6;
+}
+
+/* Konum haritası */
+.business-map {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  border: 1px solid #DDD5C8;
+  border-radius: 12px;
+}
+
+.business-map-inner {
+  width: 100%;
+  height: 280px;
+  cursor: crosshair;
+}
+
+/* Kapak fotoğrafı */
+.business-cover {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.business-cover img,
+.business-cover > span {
+  width: 160px;
+  height: 110px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.business-cover > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--krem);
+  font-size: 40px;
+}
+
+.business-cover-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Çalışma saatleri */
+.business-hours-help {
+  margin-top: 16px;
+}
+
+.business-hours {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.business-day {
+  display: grid;
+  grid-template-columns: 110px 90px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #E4D9C8;
+}
+
+.business-day-closed .business-day-name {
+  color: #A39A8C;
+}
+
+.business-day-name {
+  color: var(--koyu-yesil);
+  font-size: 15px;
+}
+
+.business-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--koyu-yesil);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.business-switch input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--bordo);
+}
+
+.business-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.business-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.business-range input {
+  padding: 7px 10px;
+  border: 1px solid #DDD5C8;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--koyu-yesil);
+}
+
+.business-icon-button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background-color: #F3E3E6;
+  color: var(--bordo);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.business-day-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .business-tab-panel {
+    padding: 4px 14px 18px;
+  }
+
+  .business-day {
+    grid-template-columns: 1fr auto;
+  }
+
+  .business-ranges,
+  .business-day-actions {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+  }
+
+  .business-cover {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* GİRİŞ SAYFASI: "RESTORAN EKLE" SEKMESİ */
+.auth-steps {
+  margin: 4px 0 22px 20px;
+  color: var(--koyu-yesil);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.auth-business-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-submit.auth-submit-light {
+  border: 2px solid var(--bordo);
+  background-color: var(--beyaz);
+  color: var(--bordo);
+}
+
+.auth-submit.auth-submit-light:hover {
+  background-color: #F3E3E6;
+  color: var(--bordo);
+}
+
+.auth-tabs .auth-tab {
+  white-space: nowrap;
+}
+
+/* PANEL: MENÜ VE FİYATLAR */
+.business-menu {
+  padding-top: 18px;
+}
+
+.business-menu-loading,
+.business-menu-empty {
+  padding: 18px 0 6px;
+}
+
+.business-menu-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.business-menu-search {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--koyu-yesil);
+  outline: none;
+}
+
+.business-menu-search:focus {
+  border-color: var(--bordo);
+}
+
+.business-menu-add {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.business-menu-form {
+  margin-top: 16px;
+  padding: 6px 22px 22px;
+  border: 2px solid var(--bordo);
+  border-radius: 14px;
+  background-color: var(--beyaz);
+}
+
+.business-menu-form h3 {
+  margin-top: 14px;
+  color: var(--bordo);
+}
+
+.business-field select {
+  padding: 11px 12px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--koyu-yesil);
+  background-color: var(--beyaz);
+}
+
+.business-menu-form-buttons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.business-menu-group {
+  margin-top: 20px;
+}
+
+.business-menu-group h4 {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 5px 14px;
+  border-radius: 8px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 14px;
+}
+
+.business-menu-group ul {
+  list-style: none;
+}
+
+.business-menu-row {
+  display: grid;
+  grid-template-columns: 1fr 170px 90px 190px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #E4D9C8;
+}
+
+.business-menu-row-off .business-menu-name strong {
+  color: #A39A8C;
+  text-decoration: line-through;
+}
+
+.business-menu-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.business-menu-name strong {
+  color: var(--koyu-yesil);
+  font-size: 15px;
+}
+
+.business-menu-name small {
+  color: #7A7368;
+  font-size: 12px;
+}
+
+.business-menu-price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bordo);
+  font-weight: bold;
+}
+
+.business-menu-price input {
+  width: 80px;
+  padding: 7px 9px;
+  border: 1px solid #DDD5C8;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--bordo);
+  text-align: right;
+  outline: none;
+}
+
+.business-menu-price input:focus {
+  border-color: var(--bordo);
+}
+
+.business-mini-button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.business-menu-actions {
+  white-space: nowrap;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  color: #7A7368;
+  font-size: 12px;
+}
+
+.business-link-muted {
+  color: #7A7368;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .business-menu-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-menu-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .business-menu-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* PANEL: FOTOĞRAFLAR */
+.business-gallery {
+  padding-top: 18px;
+}
+
+.business-gallery-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.business-gallery-top .business-button {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.business-button-disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.business-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.business-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--beyaz);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.business-photo img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.business-photo-first {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background-color: var(--altin);
+  color: var(--bordo);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.business-photo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.business-photo-body input {
+  padding: 7px 9px;
+  border: 1px solid #DDD5C8;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--koyu-yesil);
+  outline: none;
+}
+
+.business-photo-body .business-mini-button {
+  align-self: flex-start;
+}
+
+.business-photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.business-photo-actions .business-link-button:first-of-type {
+  margin-left: auto;
+}
+
+.business-icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* PANEL: KAMPANYA VE SPONSORLUK */
+.business-promos {
+  padding-top: 18px;
+}
+
+.business-promos h3 {
+  color: var(--bordo);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.business-promos-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.business-campaigns {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.business-campaign {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px dashed #E4D9C8;
+}
+
+.business-campaign img {
+  width: 90px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.business-campaign-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+}
+
+.business-campaign-body small {
+  color: #7A7368;
+}
+
+.business-campaign-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.business-badge {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.business-badge-wait {
+  background-color: #F6EBD2;
+  color: #8A6A1F;
+}
+
+.business-badge-ok {
+  background-color: #E2EDDF;
+  color: #2F6B3A;
+}
+
+.business-badge-no {
+  background-color: #F3E3E6;
+  color: var(--bordo);
+}
+
+.business-badge-live {
+  background-color: var(--koyu-yesil);
+  color: var(--beyaz);
+}
+
+.business-admin-note {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: #F3E3E6;
+  color: var(--bordo);
+  font-size: 13px;
+}
+
+.business-sponsor {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px solid #E4D9C8;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .business-gallery-top,
+  .business-promos-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

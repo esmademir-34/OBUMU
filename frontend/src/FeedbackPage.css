@@ -1,0 +1,166 @@
+/* SORUN BİLDİR SAYFASI */
+.feedback-page {
+  width: 58%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+}
+
+.feedback-box {
+  padding: 32px;
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  box-shadow: 0 5px 18px rgba(112, 29, 50, 0.08);
+}
+
+.feedback-box h1 {
+  color: var(--bordo);
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.feedback-intro {
+  margin-bottom: 22px;
+  color: #7A7368;
+  line-height: 1.6;
+}
+
+.feedback-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.feedback-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.feedback-topic {
+  padding: 9px 16px;
+  border: 1px solid #DDD5C8;
+  border-radius: 20px;
+  background: none;
+  color: var(--koyu-yesil);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.feedback-topic-active {
+  background-color: var(--bordo);
+  border-color: var(--bordo);
+  color: var(--beyaz);
+}
+
+.feedback-box textarea,
+.feedback-box input {
+  padding: 12px 14px;
+  border: 1px solid #DDD5C8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--koyu-yesil);
+  outline: none;
+}
+
+.feedback-box textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.feedback-count {
+  display: block;
+  margin-top: 4px;
+  color: #7A7368;
+  font-size: 12px;
+  text-align: right;
+}
+
+.feedback-error {
+  margin-top: 14px;
+  color: var(--bordo);
+  font-weight: bold;
+}
+
+.feedback-send {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.feedback-send:disabled {
+  opacity: 0.6;
+}
+
+.feedback-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.feedback-thanks span {
+  font-size: 44px;
+}
+
+.feedback-thanks p {
+  color: #7A7368;
+}
+
+/* Sağ altta sabit "Sorun bildir" düğmesi */
+.feedback-float {
+  position: fixed;
+  /* Sitenin 1440 px'lik alanının sağ kenarına hizalı (geniş ekranda pencerenin en ucuna kaçmaz) */
+  right: max(24px, calc(50vw - 680px));
+  bottom: 28px;
+  z-index: 50;
+  padding: 15px 26px;
+  border-radius: 30px;
+  background-color: var(--bordo);
+  color: var(--beyaz);
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  /* Krem kenarlık: bordo footer'ın üstüne gelince de düğme belli olsun */
+  border: 2px solid var(--krem);
+  box-shadow: 0 6px 18px rgba(112, 29, 50, 0.3);
+}
+
+.feedback-float:hover {
+  background-color: #5A1628;
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .feedback-page {
+    width: 92%;
+  }
+
+  .feedback-box {
+    padding: 22px;
+  }
+
+  .feedback-float {
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
