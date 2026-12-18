@@ -468,6 +468,7 @@ class ProfileTests(UserModuleBase):
         self.client.credentials(HTTP_AUTHORIZATION="Token yanlis")
         self.assertEqual(self.client.get(self.url).status_code, 401)
 
+    @override_settings(LEGAL_TERMS_VERSION="")
     def test_get_profile(self):
         user = self.create_user()
         self.auth(user)
@@ -485,6 +486,8 @@ class ProfileTests(UserModuleBase):
                 "last_name": "Yılmaz",
                 "phone": "05551112233",
                 "profile_photo": None,
+                "terms": {"current_version": None, "accepted_version": None,
+                          "needs_acceptance": False},
             },
         )
 

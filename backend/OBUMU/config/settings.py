@@ -258,6 +258,11 @@ EMAIL_VERIFICATION_BASE_URL = (
     or 'http://127.0.0.1:8000'
 )
 
+# KVKK: yayındaki Aydınlatma Metni / Kullanım Koşulları sürümü (ör. "1").
+# Boşsa (metinler henüz yayınlanmadıysa) üyelikte onay istenmez. Metin
+# değişince yeni sürüm yazılır; kullanıcılardan yeniden onay istenir.
+LEGAL_TERMS_VERSION = os.environ.get('LEGAL_TERMS_VERSION', '').strip()
+
 # Profil fotoğrafı üst sınırı (bayt). Varsayılan 5 MB.
 PROFILE_PHOTO_MAX_BYTES = int(
     os.environ.get('PROFILE_PHOTO_MAX_BYTES', 5 * 1024 * 1024)

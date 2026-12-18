@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -21,3 +22,42 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return self.user.username
+
+
+class LegalConsent(models.Model):
+    """KVKK: kullanıcının Aydınlatma Metni ve Kullanım Koşulları'nın hangi
+    sürümünü ne zaman onayladığı."""
+
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name='legal_consents',
+        verbose_name='Kullanıcı',
+    )
+    version = models.CharField(max_length=20, verbose_name='Metin sürümü')
+    accepted_at = models.DateTimeField(auto_now_add=True, verbose_name='Onay tarihi')
+
+    class Meta:
+        verbose_name = 'Metin onayı'
+        verbose_name_plural = 'Metin onayları'
+        ordering = ['-accepted_at', '-id']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'version'], name='consent_once_per_version'
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.user.username} — sürüm {self.version}'
+
+
+def terms_status(user):
+    """Profilde gösterilen onay durumu."""
+    current = settings.LEGAL_TERMS_VERSION or None
+    accepted = (
+        user.legal_consents.values_list('version', flat=True).first()
+    )
+    return {
+        'current_version': current,
+        'accepted_version': accepted,
+        'needs_acceptance': bool(current) and not user.legal_consents.filter(
+            version=current).exists(),
+    }

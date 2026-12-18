@@ -1,5 +1,7 @@
 from django.urls import path
 
+from .account import AcceptTermsView, DeleteAccountView, MyDataView
+
 from .views import (
     RegisterView,
     VerifyEmailView,
@@ -38,6 +40,11 @@ urlpatterns = [
     ),
 
     path('logout/', LogoutView.as_view(), name='logout'),
+
+    # KVKK
+    path('accept-terms/', AcceptTermsView.as_view(), name='accept-terms'),
+    path('delete-account/', DeleteAccountView.as_view(), name='delete-account'),
+    path('my-data/', MyDataView.as_view(), name='my-data'),
 
     # Kullanıcı adları "login", "profile" gibi olabileceği için ayrı önek.
     path(

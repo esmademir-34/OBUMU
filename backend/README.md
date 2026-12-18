@@ -62,19 +62,35 @@ açıkça belirtilmiştir. Kimlik doğrulama: `Authorization: Token <token>`.
 
 | HTTP | Yol | Açıklama |
 |---|---|---|
-| POST | `register/` | `username, email, password, phone` zorunlu; `first_name, last_name` isteğe bağlı. Hesap pasif açılır, doğrulama e-postası gider. Yanıt: `201` + `username, email, first_name, last_name` (parola/telefon dönmez). E-posta gönderilemezse `503` ve kayıt geri alınır. |
+| POST | `register/` | `username, email, password, phone` zorunlu; `first_name, last_name` isteğe bağlı. `accept_terms: true` KVKK onay kutusu (metinler yayındaysa zorunlu, aşağıya bak). Hesap pasif açılır, doğrulama e-postası gider. Yanıt: `201` + `username, email, first_name, last_name` (parola/telefon dönmez). E-posta gönderilemezse `503` ve kayıt geri alınır. |
 | GET | `verify/<uidb64>/<token>/` | E-posta doğrulama. |
 | POST | `resend-verification/` | `email` → doğrulanmamış hesaba yeni bağlantı gönderir. E-posta kayıtlı olsun olmasın yanıt aynıdır (`200`); saatte 5 istek. Gönderilemezse `503`. |
 | POST | `login/` | `email, password` → `{message, token, user}`. Yanlış bilgi `401`, doğrulanmamış hesap `403`. |
-| GET/PATCH | `profile/` | `first_name, last_name, phone, profile_photo` (multipart). `profile_photo: null` fotoğrafı kaldırır. |
+| GET/PATCH | `profile/` | `first_name, last_name, phone, profile_photo` (multipart). `profile_photo: null` fotoğrafı kaldırır. Yanıtta ayrıca `terms: {current_version, accepted_version, needs_acceptance}`. |
 | POST | `change-password/` | `old_password, new_password`; eski token iptal edilir. |
 | POST | `logout/` | Token'ı siler. |
+| POST | `accept-terms/` | `{accept_terms: true}` → güncel metin sürümünü onaylar; yanıt `{terms}`. Metin yayında değilse `400`. |
+| POST | `delete-account/` | `{password}` → hesabı ve kişisel verileri **kalıcı** siler (aşağıya bak). Yanlış şifre `400 {"password": [...]}`, yönetici hesabı `403`. |
+| GET | `my-data/` | "Verilerimi indir": kullanıcı hakkında tutulan her şey tek JSON dosyası (`obumu-verilerim.json`). |
 | GET | `profiles/<username>/` | Başka bir üyenin profili (giriş ister): `username, first_name, last_name, profile_photo, date_joined, total_reviews, average_score_given, is_me`. E-posta, telefon ve favoriler **asla** dönmez. Pasif/olmayan kullanıcı `404`. |
 | GET | `profiles/<username>/reviews/` | O üyenin yorumları ve puanları, en yeni önce (yorum formatı aşağıda; sayfalı). |
 
 Telefon: boşluk/tire/parantez atılır (`0555 111 22 33` → `05551112233`); en az 10 rakam,
 isteğe bağlı baştaki `+`, en fazla 15 karakter.
 `register` ve `login` oran sınırlıdır (varsayılan 10/dk ve 10/saat; aşılırsa `429`).
+
+**KVKK.**
+- *Metin onayı:* Render'da `LEGAL_TERMS_VERSION` (ör. `1`) ayarlanınca üyelikte `accept_terms: true`
+  zorunlu olur (yoksa `400 {"accept_terms": [...]}`) ve kim, hangi sürümü, ne zaman onayladı
+  kaydedilir (`/admin/` → *Metin onayları*, değiştirilemez). Boşken (metinler yayında değilken)
+  onay istenmez. Metin değişince sürüm artırılır; `profile/` → `terms.needs_acceptance: true`
+  olan kullanıcıya site yeniden onay ekranı gösterir ve `accept-terms/` çağırır.
+- *Hesap silme* (`delete-account/`): hesap, profil ve fotoğrafı, yorumlar ve fotoğrafları
+  (restoran puanları yeniden hesaplanır), favoriler, yorum şikâyetleri, işletme başvuruları ve
+  yetkileri, metin onayları silinir. Sorun bildirimleri ve tıklamalar kişiden ayrılır
+  (bildirimdeki e-posta da silinir). Yöneticiler kendini buradan silemez. Geri alınamaz.
+- *Verilerimi indir* (`my-data/`): `account, consents, reviews, favorites, review_reports,
+  business_applications, managed_restaurants, feedback, restaurant_clicks, exported_at`.
 
 ### Restoran — `/api/restaurants/` (salt okunur)
 

@@ -6,8 +6,12 @@ from django.db import IntegrityError, transaction
 
 from rest_framework import serializers
 
-from .models import UserProfile
+from .models import LegalConsent, UserProfile, terms_status
 from .utils import normalize_phone
+
+TERMS_REQUIRED_ERROR = (
+    "Aydınlatma Metni'ni okuduğunu ve Kullanım Koşulları'nı kabul ettiğini onaylamalısın."
+)
 
 PHONE_FORMAT_ERROR = (
     "Geçerli bir telefon numarası gir (en az 10 rakam, istersen başında +)."
@@ -51,6 +55,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         min_length=8
     )
 
+    # KVKK onay kutusu. LEGAL_TERMS_VERSION ayarlıysa zorunlu.
+    accept_terms = serializers.BooleanField(required=False, write_only=True)
+
     class Meta:
         model = User
         fields = [
@@ -59,7 +66,8 @@ class RegisterSerializer(serializers.ModelSerializer):
             'password',
             'first_name',
             'last_name',
-            'phone'
+            'phone',
+            'accept_terms',
         ]
         extra_kwargs = {
             # Doğrulama e-postası ve e-posta ile giriş için e-posta zorunlu.
@@ -93,6 +101,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         return phone
 
     def validate(self, attrs):
+        if settings.LEGAL_TERMS_VERSION and not attrs.get('accept_terms'):
+            raise serializers.ValidationError({'accept_terms': [TERMS_REQUIRED_ERROR]})
+
         # Parola doğrulaması kullanıcı bilgileriyle birlikte yapılır; böylece
         # parolanın kullanıcı adı/e-posta/ada benzerliği de denetlenir.
         candidate = User(
@@ -112,6 +123,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     @transaction.atomic
     def create(self, validated_data):
         phone = validated_data.pop('phone')
+        accepted = validated_data.pop('accept_terms', False)
 
         user = User.objects.create_user(
             username=validated_data['username'],
@@ -126,6 +138,9 @@ class RegisterSerializer(serializers.ModelSerializer):
             user=user,
             phone=phone
         )
+
+        if accepted and settings.LEGAL_TERMS_VERSION:
+            LegalConsent.objects.create(user=user, version=settings.LEGAL_TERMS_VERSION)
 
         return user
 
@@ -174,7 +189,8 @@ class UserProfileSerializer(serializers.Serializer):
             'first_name': instance.first_name,
             'last_name': instance.last_name,
             'phone': profile.phone if profile is not None else None,
-            'profile_photo': photo_url
+            'profile_photo': photo_url,
+            'terms': terms_status(instance),
         }
 
     def validate_phone(self, value):
