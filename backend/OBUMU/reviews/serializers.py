@@ -37,10 +37,16 @@ class ReviewAuthorSerializer(serializers.Serializer):
             if request is not None:
                 photo = request.build_absolute_uri(photo)
 
+        # Giriş yapmamış ziyaretçiler (ve Google) soyadının yalnızca baş harfini görür.
+        request = self.context.get("request")
+        last_name = user.last_name
+        if last_name and not (request and request.user.is_authenticated):
+            last_name = f"{last_name[0]}."
+
         return {
             "username": user.username,
             "first_name": user.first_name,
-            "last_name": user.last_name,
+            "last_name": last_name,
             "profile_photo": photo,
         }
 

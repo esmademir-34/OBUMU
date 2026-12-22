@@ -1,4 +1,5 @@
-"""Yorum ve puan API'leri — hepsi giriş ister (OBUMU kararları, madde 1 ve 5)."""
+"""Yorum ve puan API'leri (madde 5). Okumak herkese açık; yazmak, düzenlemek
+ve silmek giriş ister (ekip kararı, 22.12.2026)."""
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db.models import Avg
@@ -48,6 +49,7 @@ class RestaurantReviewListCreateView(generics.ListCreateAPIView):
     serializer_class = ReviewSerializer
     pagination_class = ReviewPagination
     parser_classes = PARSERS
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
         restaurant = active_restaurant(self.kwargs["pk"])
@@ -63,7 +65,7 @@ class ReviewDetailView(generics.RetrieveUpdateDestroyAPIView):
     """GET/PATCH/DELETE /api/reviews/<id>/ — düzenleme/silme yalnızca sahibine."""
 
     serializer_class = ReviewSerializer
-    permission_classes = [permissions.IsAuthenticated, IsOwnerOrReadOnly]
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly, IsOwnerOrReadOnly]
     parser_classes = PARSERS
     http_method_names = ["get", "patch", "delete", "head", "options"]
 
@@ -73,6 +75,8 @@ class ReviewDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 class RestaurantRatingSummaryView(APIView):
     """GET /api/restaurants/<id>/ratings/ — genel puan + kategori ortalamaları."""
+
+    permission_classes = [permissions.AllowAny]
 
     def get(self, request, pk):
         restaurant = active_restaurant(pk)

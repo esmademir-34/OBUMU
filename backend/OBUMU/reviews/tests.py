@@ -95,7 +95,9 @@ class ReviewApiTests(APITestCase):
         return f"/api/reviews/{review.pk}/"
 
     # --- erişim ----------------------------------------------------------
-    def test_endpoints_require_login(self):
+    def test_reading_is_public_writing_needs_login(self):
+        self.other.last_name = "Yılmaz"
+        self.other.save()
         review = make_review(self.other, self.restaurant)
         self.client.force_authenticate(None)
 
@@ -105,7 +107,22 @@ class ReviewApiTests(APITestCase):
             f"/api/restaurants/{self.restaurant.pk}/ratings/",
         ):
             with self.subTest(url=url):
-                self.assertEqual(self.client.get(url).status_code, 401)
+                self.assertEqual(self.client.get(url).status_code, 200)
+
+        # Girişsiz ziyaretçi soyadının yalnızca baş harfini görür.
+        author = self.client.get(self.list_url).json()["results"][0]["user"]
+        self.assertEqual(author["last_name"], "Y.")
+        self.assertFalse(self.client.get(self.list_url).json()["results"][0]["is_mine"])
+
+        self.assertEqual(self.client.post(self.list_url, {"comment": "x", **scores()},
+                                          format="json").status_code, 401)
+        self.assertEqual(self.client.patch(self.detail_url(review), {"comment": "y"},
+                                           format="json").status_code, 401)
+        self.assertEqual(self.client.delete(self.detail_url(review)).status_code, 401)
+
+        self.client.force_authenticate(self.user)
+        author = self.client.get(self.list_url).json()["results"][0]["user"]
+        self.assertEqual(author["last_name"], "Yılmaz")
 
     # --- yazma -----------------------------------------------------------
     def test_create_review_with_json(self):

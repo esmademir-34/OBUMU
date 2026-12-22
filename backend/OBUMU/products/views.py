@@ -1,6 +1,6 @@
 """Menü ve fiyat karşılaştırma API'leri (OBUMU kararları, madde 1 ve 4).
 
-Hepsi yalnızca giriş yapmış kullanıcılara açıktır (varsayılan IsAuthenticated).
+Hepsi herkese açıktır (ekip kararı, 22.12.2026: Google da görebilsin).
 Pasif restoranların ve satışta olmayan ürünlerin kayıtları görünmez.
 """
 from django.db.models import Count, Exists, F, IntegerField, OuterRef, Prefetch, Subquery
@@ -8,6 +8,7 @@ from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -105,6 +106,8 @@ class CategoryListView(generics.ListAPIView):
     in_menu=1: yalnızca menüde satışta olan çeşitler; çeşidi kalmayan tür gizlenir.
     """
 
+    permission_classes = [AllowAny]
+
     serializer_class = CategorySerializer
     pagination_class = None
 
@@ -122,6 +125,8 @@ class CategoryListView(generics.ListAPIView):
 
 class ProductListView(generics.ListAPIView):
     """GET /api/products/?search=&category=<id>&in_menu=1 — karşılaştırılabilir çeşitler."""
+
+    permission_classes = [AllowAny]
 
     serializer_class = ProductSerializer
     pagination_class = None
@@ -164,6 +169,8 @@ class ProductCompareView(APIView):
     var"), en ucuz önce; gramaj süzgeci bunlara uygulanmaz.
     """
 
+    permission_classes = [AllowAny]
+
     def get(self, request, pk):
         product = get_object_or_404(
             Product.objects.select_related("category"), pk=pk
@@ -200,6 +207,8 @@ class ProductCompareView(APIView):
 
 class RestaurantMenuView(generics.ListAPIView):
     """GET /api/restaurants/<id>/menu/?min_grams=&category=<id>"""
+
+    permission_classes = [AllowAny]
 
     serializer_class = MenuItemSerializer
     pagination_class = None

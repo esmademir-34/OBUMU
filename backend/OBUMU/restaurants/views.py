@@ -4,7 +4,7 @@ from django.db.models import (
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from rest_framework import generics
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 
 from .filters import RestaurantFilters
 from .models import Restaurant
@@ -68,9 +68,9 @@ def favorite_ids_for(user):
 class ActiveRestaurantMixin:
     """Salt okunur; yalnızca aktif restoranlar görünür.
 
-    Erişim kuralı (OBUMU kararları, madde 1): üye olmayanlar yalnızca ana
-    sayfayı görür. Ana sayfadaki restoran kartları ve harita için liste ve
-    yakındakiler herkese açıktır; detay, menü, fiyat ve yorumlar girişlidir.
+    Erişim kuralı (ekip kararı, 22.12.2026): restoranları, menüleri, fiyatları
+    ve yorumları okumak herkese açıktır (Google da görebilsin). Yorum yazmak,
+    favori eklemek ve şikâyet etmek giriş ister.
     """
 
     permission_classes = [AllowAny]
@@ -115,9 +115,7 @@ class RestaurantNearbyView(RestaurantListView):
 
 
 class RestaurantDetailView(ActiveRestaurantMixin, generics.RetrieveAPIView):
-    """GET /api/restaurants/<id>/ (yalnızca giriş yapmış kullanıcılar)"""
-
-    permission_classes = [IsAuthenticated]
+    """GET /api/restaurants/<id>/ (herkese açık)"""
 
     def get_queryset(self):
         return super().get_queryset().prefetch_related("photos")

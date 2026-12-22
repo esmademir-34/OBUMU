@@ -94,18 +94,19 @@ isteğe bağlı baştaki `+`, en fazla 15 karakter.
 
 ### Restoran — `/api/restaurants/` (salt okunur)
 
-Erişim: üye olmayanlar yalnızca ana sayfayı görür. Ana sayfa kartları ve harita için
-liste ve `nearby/` herkese açık; detay ve menü **giriş ister** (girişsiz `401`).
+Erişim (ekip kararı, 22.12.2026 — Google da görebilsin): restoranları, menüleri, fiyatları ve
+yorumları **okumak herkese açık**. Yorum yazmak/düzenlemek, favori ve şikâyet **giriş ister**
+(girişsiz `401`). Girişsiz ziyaretçi yorumcuların soyadının yalnızca baş harfini görür (`Y.`).
 
 | Yol | Giriş | Açıklama |
 |---|---|---|
 | `GET /` | — | Sayfalı liste (`count, next, previous, results`). |
 | `GET /nearby/?lat=&lon=[&radius=]` | — | Konuma göre en yakından uzağa. `radius` **kilometre**; verilmezse sınır yok. |
-| `GET /<id>/` | ✔ | Detay. Pasif restoran `404`. |
-| `GET /<id>/menu/[?category=&min_grams=]` | ✔ | Restoranın menüsü (yemek türü ve ada göre, Türk alfabesiyle sıralı). |
-| `GET /<id>/reviews/` | ✔ | Yorumlar, en yeni önce; sayfalı (10'ar, `page_size` en çok 50). |
+| `GET /<id>/` | — | Detay. Pasif restoran `404`. |
+| `GET /<id>/menu/[?category=&min_grams=]` | — | Restoranın menüsü (yemek türü ve ada göre, Türk alfabesiyle sıralı). |
+| `GET /<id>/reviews/` | — | Yorumlar, en yeni önce; sayfalı (10'ar, `page_size` en çok 50). |
 | `POST /<id>/reviews/` | ✔ | Yorum yaz (aşağıya bak). |
-| `GET /<id>/ratings/` | ✔ | Genel puan + 5 kategorinin ayrı ortalaması. |
+| `GET /<id>/ratings/` | — | Genel puan + 5 kategorinin ayrı ortalaması. |
 | `PUT /<id>/favorite/` | ✔ | Favorilere ekle (`201`; zaten favoriyse `200`). |
 | `DELETE /<id>/favorite/` | ✔ | Favorilerden çıkar (`200`; zaten değilse de `200`). |
 
@@ -142,7 +143,7 @@ average_price` JSON'da **sayı**dır. Konum verildiğinde her kayıtta `distance
 **Restoran kartı için alanlar (herkese açık liste):** `id, name, district, average_rating,
 total_reviews, starting_price, cover_image, is_open, has_delivery` (+ `is_sponsored`).
 `starting_price`: satıştaki en ucuz menü ürününün fiyatı ("…₺'den başlayan"); menü yoksa
-`null` (kartta fiyat gösterme). `cover_image` fotoğraf yoksa `null`. Detay (`/<id>/`, girişli)
+`null` (kartta fiyat gösterme). `cover_image` fotoğraf yoksa `null`. Detay (`/<id>/`)
 aynı alanlara ek olarak `latitude, longitude` (harita), telefon, adres, saatleri ve
 **galeriyi** verir: `photos: [{id, image, caption}]` (sıralı; galeri yoksa `[]`).
 
@@ -163,7 +164,7 @@ karışır. Her restoran kaydında (listede, detayda, favorilerde) `is_sponsored
 ise kartta **"Sponsorlu" etiketi** gösterilmeli. Sponsorluk puanı ve normal listedeki
 sıralamayı **etkilemez**; sponsor olmayanlar normal listede görünmeye devam eder.
 
-### Yorum ve puan — `/api/restaurants/<id>/reviews/`, `/api/reviews/<id>/` (hepsi giriş ister)
+### Yorum ve puan — `/api/restaurants/<id>/reviews/`, `/api/reviews/<id>/` (okumak herkese açık; yazmak giriş ister)
 
 Her yorumda 5 kategori, her biri **1–5** (hepsi zorunlu):
 `score_overall` (genel memnuniyet), `score_taste` (lezzet), `score_value` (fiyat performansı),
@@ -204,7 +205,7 @@ categories: [{key, label, average}]}` — yorum yoksa kategori ortalamaları `nu
 
 Şikâyet/moderasyon (madde 6) 4. aşamada eklenecek.
 
-### Ürün ve fiyat karşılaştırma — `/api/products/` (hepsi giriş ister)
+### Ürün ve fiyat karşılaştırma — `/api/products/` (herkese açık)
 
 Yapı: **yemek türü** (`Döner`) → **ürün çeşidi** (`Tavuk Döner`, `Et Döner`) →
 **menü ürünü** (bir restoranda o çeşit: fiyat, gramaj). Karşılaştırma çeşit üzerinden yapılır.

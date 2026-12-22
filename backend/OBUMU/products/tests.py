@@ -77,7 +77,8 @@ class ProductApiTestCase(APITestCase):
 
 
 class AccessTests(ProductApiTestCase):
-    def test_all_product_endpoints_require_login(self):
+    def test_all_product_endpoints_are_public(self):
+        # Ekip kararı (22.12.2026): menü ve fiyatlar girişsiz okunur.
         self.client.force_authenticate(None)
 
         for url in (
@@ -87,7 +88,7 @@ class AccessTests(ProductApiTestCase):
             f"/api/restaurants/{self.a.pk}/menu/",
         ):
             with self.subTest(url=url):
-                self.assertEqual(self.client.get(url).status_code, 401)
+                self.assertEqual(self.client.get(url).status_code, 200)
 
 
 class CatalogTests(ProductApiTestCase):

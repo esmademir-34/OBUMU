@@ -307,13 +307,14 @@ class RestaurantDetailTests(APITestCase):
         self.assertEqual(response.json()["id"], restaurant.pk)
         self.assertEqual(response.json()["description"], "Açıklama")
 
-    def test_detail_requires_login(self):
+    def test_detail_is_public(self):
         restaurant = make_restaurant("Detay")
         self.client.force_authenticate(None)
 
         response = self.client.get(f"/api/restaurants/{restaurant.pk}/")
 
-        self.assertEqual(response.status_code, 401, response.content)
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertFalse(response.json()["is_favorite"])
 
     def test_unknown_id_is_404(self):
         self.assertEqual(self.client.get("/api/restaurants/9999/").status_code, 404)
