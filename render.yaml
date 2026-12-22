@@ -43,6 +43,14 @@ services:
       - key: VITE_API_URL
         value: https://obumu-backend.onrender.com
     routes:
+      # Google için: site haritası ve robots.txt backend'de üretilir (restoranlar
+      # eklendikçe kendiliğinden güncellenir). Bu iki satır /* satırından ÖNCE olmalı.
+      - type: rewrite
+        source: /sitemap.xml
+        destination: https://obumu-backend.onrender.com/sitemap.xml
+      - type: rewrite
+        source: /robots.txt
+        destination: https://obumu-backend.onrender.com/robots.txt
       - type: rewrite                # React sayfa adresleri (/restoran/5) yenilenince 404 olmasın
         source: /*
         destination: /index.html

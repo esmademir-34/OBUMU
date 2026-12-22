@@ -258,6 +258,9 @@ EMAIL_VERIFICATION_BASE_URL = (
     or 'http://127.0.0.1:8000'
 )
 
+# Sitenin (frontend) herkese görünen adresi: site haritası ve robots.txt bununla yazılır.
+SITE_URL = os.environ.get('SITE_URL', 'https://obumu.com.tr')
+
 # KVKK: yayındaki Aydınlatma Metni / Kullanım Koşulları sürümü (ör. "1").
 # Boşsa (metinler henüz yayınlanmadıysa) üyelikte onay istenmez. Metin
 # değişince yeni sürüm yazılır; kullanıcılardan yeniden onay istenir.

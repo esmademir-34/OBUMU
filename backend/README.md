@@ -372,6 +372,15 @@ Bilinmesi gerekenler:
 - Backend'de `CORS_ALLOWED_ORIGINS` = `http://localhost:5173,https://obumu-frontend.onrender.com`
   (Render adı doluysa sonuna ek alır; gerçek adresi Render panelinden kontrol et).
 
+## Google: site haritası ve robots.txt
+
+Backend `GET /sitemap.xml` (ana sayfa, restoranlar, karşılaştırma, kampanyalar ve her aktif
+restoranın `/restoran/<id>` sayfası; 1 saat önbellek) ve `GET /robots.txt` üretir. Bağlantılar
+`SITE_URL` ayarına göre yazılır (varsayılan `https://obumu.com.tr`). `render.yaml`'daki frontend
+yönlendirmesi sayesinde ikisi de sitenin kendi adresinden açılır:
+`https://obumu.com.tr/sitemap.xml`. Frontend'e ayrıca `robots.txt` **eklenmemeli**.
+Google Search Console'da site haritası olarak `https://obumu.com.tr/sitemap.xml` gönderilir.
+
 ## SQL/pgAdmin ile veri girildikten sonra
 
 Menü veya yorum doğrudan SQL ile girilirse Django'nun otomatik hesaplaması çalışmaz
