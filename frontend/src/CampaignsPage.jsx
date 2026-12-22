@@ -16,12 +16,8 @@ function CampaignsPage() {
 
   const token = localStorage.getItem('obumu_token')
 
-  // Aktif kampanyaları getir (giriş yoksa Giriş sayfasına gönder)
+  // Aktif kampanyaları getir (giriş gerekmez)
   useEffect(() => {
-    if (!token) {
-      navigate('/giris')
-      return
-    }
     fetch(`${API_URL}/api/campaigns/`)
       .then((response) => {
         if (!response.ok) throw new Error('Sunucu hatası')
@@ -37,7 +33,7 @@ function CampaignsPage() {
   function restoranaGit(id) {
     fetch(`${API_URL}/api/restaurants/${id}/click/`, {
       method: 'POST',
-      headers: { Authorization: `Token ${token}` },
+      headers: token ? { Authorization: `Token ${token}` } : {},
     }).catch(() => {})
     navigate(`/restoran/${id}`)
   }

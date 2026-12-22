@@ -161,7 +161,7 @@ function CompareShowcase({ sonuclar, menuSonuclari = [], enUcuzFiyat, headers, r
 
   function kaydir(yon) {
     const serit = seritRef.current
-    if (serit) serit.scrollBy({ left: yon * 300, behavior: 'smooth' })
+    if (serit) serit.scrollBy({ left: yon * serit.clientWidth * 0.9, behavior: 'smooth' })
   }
 
   // Haritada bir etikete basılınca o restoranın kartını göster

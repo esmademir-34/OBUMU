@@ -1251,3 +1251,83 @@ main,
 .header-buttons a.header-greeting:hover {
   color: var(--altin);
 }
+/* TELEFONDA ORTA KISIM DAHA DAR VE KÜÇÜK: arka plandaki süsler iki yanda görünsün */
+@media (max-width: 700px) and (hover: none) {
+  .hero .search-area,
+  .comparison-section,
+  .restaurants-section,
+  .stats-section,
+  .campaigns-section {
+    width: 74%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .comparison-section,
+  .restaurants-section,
+  .stats-section,
+  .campaigns-section {
+    padding: 16px 13px;
+    border-radius: 16px;
+  }
+
+  .comparison-section h2,
+  .restaurants-section h2,
+  .stats-section h2,
+  .campaigns-section h2 {
+    font-size: 17px;
+  }
+
+  .comparison-section p,
+  .restaurants-section > p,
+  .campaigns-section p {
+    font-size: 12px;
+  }
+
+  .restaurant-list {
+    gap: 12px;
+  }
+
+  .restaurant-card {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .restaurant-image {
+    height: 76px;
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  .restaurant-card h3 {
+    font-size: 14px;
+  }
+
+  .restaurant-card p {
+    font-size: 12px;
+  }
+
+  .restaurant-card button,
+  .restaurant-card a,
+  .restaurant-card .status-open,
+  .restaurant-card .status-closed,
+  .restaurant-card .status-unknown {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .all-restaurants-button {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+
+  .stat-item strong,
+  .stat-number {
+    font-size: 19px;
+  }
+
+  .stat-item span,
+  .stat-label {
+    font-size: 11px;
+  }
+}

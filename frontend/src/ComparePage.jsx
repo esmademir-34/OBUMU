@@ -61,14 +61,15 @@ function ComparePage() {
   const [hata, setHata] = useState('')
 
   const token = localStorage.getItem('obumu_token')
-  const headers = { Authorization: `Token ${token}` }
+  // Karşılaştırma herkese açık; giriş yapılmışsa token da gönderilir
+  const headers = token ? { Authorization: `Token ${token}` } : {}
 
-  // Oturum yoksa ya da süresi dolduysa Giriş sayfasına gönder
+  // Oturumun süresi dolduysa: oturumu kapat, sayfayı misafir olarak yeniden aç
   function girisKontrol(response) {
     if (response.status === 401) {
       localStorage.removeItem('obumu_token')
       localStorage.removeItem('obumu_user')
-      navigate('/giris')
+      window.location.reload()
       return false
     }
     return true
@@ -76,10 +77,6 @@ function ComparePage() {
 
   // 1) Yemek türlerini getir (in_menu=1: sadece en az bir restoranın menüsünde olanlar)
   useEffect(() => {
-    if (!token) {
-      navigate('/giris')
-      return
-    }
     fetch(`${API_URL}/api/products/categories/?in_menu=1`, { headers })
       .then((response) => (girisKontrol(response) ? response.json() : []))
       .then((data) => {
@@ -92,7 +89,7 @@ function ComparePage() {
 
   // 2) Arama kutusuna yazıldıkça ürün ara
   useEffect(() => {
-    if (!token || arama.trim() === '') {
+    if (arama.trim() === '') {
       setAramaSonuclari(null)
       return
     }
@@ -131,10 +128,15 @@ function ComparePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seciliUrun, siralama, minGram, gramsizleriGoster])
 
-  // 4) Seçilen yemeğin adını içeren "Menü" çeşitlerini bul ve onların fiyatlarını da getir
+  // 4) "Menü olarak da var": backend bu çeşidi içeren menüleri in_menus ile veriyor.
+  //    (Eski backend'de in_menus yoksa, adında bu yemeğin adı geçen menü çeşitlerini ararız.)
   useEffect(() => {
+    if (sonuc && Array.isArray(sonuc.in_menus)) {
+      setMenuSonuclari(sonuc.in_menus)
+      return
+    }
     setMenuSonuclari([])
-    if (!seciliUrun || !seciliUrun.name) return
+    if (!sonuc || !seciliUrun || !seciliUrun.name) return
     const aranan = kucuk(seciliUrun.name)
     const menuCesitleri = kategoriler
       .filter((k) => kucuk(k.name).includes('menü'))
@@ -157,7 +159,7 @@ function ComparePage() {
       iptal = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seciliUrun, kategoriler])
+  }, [sonuc, kategoriler])
 
   // Restoran adına tıklanınca: tıklamayı kaydet ve detay sayfasına git
   function restoranaGit(id) {

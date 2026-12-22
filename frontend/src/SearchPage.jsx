@@ -20,14 +20,10 @@ function SearchPage() {
   const [hata, setHata] = useState(false)
 
   const token = localStorage.getItem('obumu_token')
-  const headers = { Authorization: `Token ${token}` }
+  const headers = token ? { Authorization: `Token ${token}` } : {}
 
   // Aranan kelime değişince restoranları ve yemekleri birlikte getir
   useEffect(() => {
-    if (!token) {
-      navigate('/giris')
-      return
-    }
     setKutu(aranan)
     if (aranan.trim() === '') {
       setRestoranlar([])
@@ -46,9 +42,10 @@ function SearchPage() {
       }),
       fetch(`${API_URL}/api/products/?search=${kelime}&in_menu=1`, { headers }).then((r) => {
         if (r.status === 401) {
+          // Oturumun süresi dolduysa: oturumu kapat, sayfayı misafir olarak yeniden aç
           localStorage.removeItem('obumu_token')
           localStorage.removeItem('obumu_user')
-          navigate('/giris')
+          window.location.reload()
           return []
         }
         if (!r.ok) throw new Error('Sunucu hatası')

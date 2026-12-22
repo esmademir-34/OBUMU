@@ -69,17 +69,13 @@ function App() {
   function sayiYaz(sayi) {
     return sayi === null || sayi === undefined ? '—' : Number(sayi).toLocaleString('tr-TR')
   } 
-  // ARAMA: giriş yapılmışsa sonuç sayfasına, yapılmamışsa Giriş sayfasına
+  // ARAMA: sonuç sayfasına git (giriş gerekmez)
   function aramaYap(e) {
     e.preventDefault()
     if (arama.trim() === '') return
-    if (!localStorage.getItem('obumu_token')) {
-      navigate('/giris')
-      return
-    }
     navigate(`/ara?q=${encodeURIComponent(arama.trim())}`)
   } 
-  // DETAY SAYFASINA GİT (giriş yoksa Giriş sayfasına)
+  // DETAY SAYFASINA GİT (giriş gerekmez)
   function detayaGit(id) {
     const token = localStorage.getItem('obumu_token')
 
@@ -89,7 +85,7 @@ function App() {
       headers: token ? { Authorization: `Token ${token}` } : {},
     }).catch(() => {})
 
-    navigate(token ? `/restoran/${id}` : '/giris')
+    navigate(`/restoran/${id}`)
   }
   return (
   <div className="app">

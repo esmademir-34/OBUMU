@@ -41,14 +41,7 @@ function RestaurantsPage() {
     return () => clearTimeout(bekle)
   }, [arama, sadeceAcik, sadecePaket])
 
-  // Giriş yapmamış biri filtreye dokunursa Giriş sayfasına gönder
-  function girisVarMi() {
-    if (localStorage.getItem('obumu_token')) return true
-    navigate('/giris')
-    return false
-  }
-
-  // DETAY SAYFASINA GİT (giriş yoksa Giriş sayfasına)
+  // DETAY SAYFASINA GİT (giriş gerekmez)
   function detayaGit(id) {
     const token = localStorage.getItem('obumu_token')
 
@@ -58,7 +51,7 @@ function RestaurantsPage() {
       headers: token ? { Authorization: `Token ${token}` } : {},
     }).catch(() => {})
 
-    navigate(token ? `/restoran/${id}` : '/giris')
+    navigate(`/restoran/${id}`)
   }
 
   return (
@@ -80,18 +73,17 @@ function RestaurantsPage() {
               type="text"
               placeholder="Restoran adı ara..."
               value={arama}
-              onFocus={girisVarMi}
               onChange={(e) => setArama(e.target.value)}
             />
             <button
               className={sadeceAcik ? 'filter-chip filter-chip-active' : 'filter-chip'}
-              onClick={() => girisVarMi() && setSadeceAcik(!sadeceAcik)}
+              onClick={() => setSadeceAcik(!sadeceAcik)}
             >
              🍴 Şu an açık
             </button>
             <button
               className={sadecePaket ? 'filter-chip filter-chip-active' : 'filter-chip'}
-              onClick={() => girisVarMi() && setSadecePaket(!sadecePaket)}
+              onClick={() => setSadecePaket(!sadecePaket)}
             >
               🛵 Paket servisi var
             </button>

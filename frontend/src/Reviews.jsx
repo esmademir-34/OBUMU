@@ -51,6 +51,8 @@ function YildizSec({ deger, degistir }) {
 function Reviews({ restaurantId }) {
   const navigate = useNavigate()
   const token = localStorage.getItem('obumu_token')
+  // Yorumları okumak herkese açık; giriş yapılmışsa token da gönderilir ("benim yorumum" için)
+  const okumaBasliklari = token ? { Authorization: `Token ${token}` } : {}
 
   const [puanlar, setPuanlar] = useState(null)
   const [yorumlar, setYorumlar] = useState([])
@@ -76,7 +78,7 @@ function Reviews({ restaurantId }) {
   const [sikayetHatasi, setSikayetHatasi] = useState('')
   const [sikayetEdilenler, setSikayetEdilenler] = useState([])
 
-  // Oturum yoksa ya da süresi dolduysa Giriş sayfasına gönder
+  // Oturumun süresi dolduysa Giriş sayfasına gönder
   function girisKontrol(response) {
     if (response.status === 401) {
       localStorage.removeItem('obumu_token')
@@ -89,9 +91,7 @@ function Reviews({ restaurantId }) {
 
   // Kategori ortalamalarını getir
   function puanlariGetir() {
-    fetch(`${API_URL}/api/restaurants/${restaurantId}/ratings/`, {
-      headers: { Authorization: `Token ${token}` },
-    })
+    fetch(`${API_URL}/api/restaurants/${restaurantId}/ratings/`, { headers: okumaBasliklari })
       .then((r) => (girisKontrol(r) && r.ok ? r.json() : null))
       .then((data) => setPuanlar(data))
       .catch(() => {})
@@ -100,7 +100,7 @@ function Reviews({ restaurantId }) {
   // Yorumları getir (sayfa 1 ya da "Daha fazla" ile sonraki sayfa)
   function yorumlariGetir(adres, ekle) {
     setYukleniyor(true)
-    fetch(adres, { headers: { Authorization: `Token ${token}` } })
+    fetch(adres, { headers: okumaBasliklari })
       .then((r) => (girisKontrol(r) && r.ok ? r.json() : null))
       .then((data) => {
         if (!data) return
@@ -117,13 +117,17 @@ function Reviews({ restaurantId }) {
   }
 
   useEffect(() => {
-    if (!token) return
     hepsiniYenile()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [restaurantId])
 
   // Formu aç: yeni yorum ya da kendi yorumunu düzenleme
   function formuAc(yorum) {
+    // Yorum yazmak giriş ister
+    if (!token) {
+      navigate('/giris')
+      return
+    }
     setFormHatasi('')
     setYeniFotolar([])
     setSilinecekFotolar([])
@@ -238,6 +242,11 @@ function Reviews({ restaurantId }) {
 
    // Şikâyet formunu aç (sebepler bir kez getirilir)
   function sikayetAc(yorumId) {
+    // Şikâyet etmek giriş ister
+    if (!token) {
+      navigate('/giris')
+      return
+    }
     setSikayetEdilen(yorumId)
     setSikayetSebebi('')
     setSikayetNotu('')

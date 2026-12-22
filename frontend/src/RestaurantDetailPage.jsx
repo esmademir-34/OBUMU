@@ -38,35 +38,39 @@ function RestaurantDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   useEffect(() => {
+    // Detay ve menü herkese açık; giriş yapılmışsa favori bilgisi için token da gönderilir
     const token = localStorage.getItem('obumu_token')
-
-    // Giriş yapılmamışsa Giriş sayfasına gönder
-    if (!token) {
-      navigate('/giris')
-      return
-    }
-
-    const headers = { Authorization: `Token ${token}` }
+    const headers = token ? { Authorization: `Token ${token}` } : {}
 
     Promise.all([
       fetch(`${API_URL}/api/restaurants/${id}/`, { headers }),
       fetch(`${API_URL}/api/restaurants/${id}/menu/`, { headers }),
     ])
       .then(async ([detayCevabi, menuCevabi]) => {
-        // Oturum süresi dolduysa tekrar giriş yaptır
+        // Oturum süresi dolduysa: oturumu kapat, sayfayı misafir olarak yeniden aç
         if (detayCevabi.status === 401) {
           localStorage.removeItem('obumu_token')
           localStorage.removeItem('obumu_user')
-          navigate('/giris')
+          window.location.reload()
           return
         }
         if (!detayCevabi.ok) throw new Error('Restoran bulunamadı')
-        setRestaurant(await detayCevabi.json())
+        const detay = await detayCevabi.json()
+        setRestaurant(detay)
+        // Sekme başlığı restoranın adı olsun (Google'da da böyle görünür)
+        document.title = `${detay.name} – O-BU-MU`
         if (menuCevabi.ok) setMenu(await menuCevabi.json())
       })
       .catch(() => setError(true))
       .finally(() => setLoading(false))
   }, [id, navigate])
+
+  // Sayfadan çıkınca sekme başlığını eski hâline getir
+  useEffect(() => {
+    return () => {
+      document.title = 'O-BU-MU'
+    }
+  }, [])
 
   const menuGruplari = menuyuGrupla(menu)
   return (

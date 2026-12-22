@@ -307,3 +307,45 @@
   border-radius: 10px;
   object-fit: cover;
 }
+
+/* TELEFONDA DAHA KÜÇÜK: kapak resmi, başlık ve kutular */
+@media (max-width: 700px) and (hover: none) {
+  .detail-page {
+    width: 84%;
+  }
+
+  .detail-hero {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .detail-cover {
+    height: 120px;
+  }
+
+  .detail-hero h1 {
+    font-size: 22px;
+  }
+
+  .detail-box {
+    padding: 16px;
+  }
+
+  .detail-box h2 {
+    font-size: 18px;
+  }
+
+  .menu-item {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .menu-thumb {
+    flex-basis: 48px;
+  }
+
+  .menu-thumb img {
+    width: 48px;
+    height: 48px;
+  }
+}

@@ -296,18 +296,103 @@
   box-shadow: 0 0 0 6px rgba(46, 107, 230, 0.25);
 }
 
-/* TELEFON */
+/* TELEFON: ekranda 1,4 kart kadar (yanındaki kartın ucu görünür), kaydırma okları görünür */
 @media (max-width: 700px) and (hover: none) {
+  .showcase-strip {
+    gap: 10px;
+    padding: 2px 2px 10px;
+  }
+
   .showcase-card {
-    flex-basis: 78%;
+    flex: 0 0 70%;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .showcase-photo {
+    width: calc(100% + 20px);
+    height: 78px;
+    margin: -10px -10px 8px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .showcase-card-top {
+    margin-bottom: 6px;
+  }
+
+  .showcase-rank {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .showcase-best {
+    padding: 2px 7px;
+    font-size: 9px;
+  }
+
+  .showcase-name {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .showcase-item {
+    font-size: 11px;
+  }
+
+  .showcase-item-desc {
+    font-size: 10px;
+  }
+
+  .showcase-price {
+    margin: 6px 0;
+    font-size: 21px;
+  }
+
+  .showcase-tags {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .showcase-tag {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .showcase-menu-tag {
+    margin-bottom: 8px;
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+
+  .showcase-info {
+    gap: 3px;
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+
+  .showcase-directions {
+    padding: 7px;
+    border-radius: 8px;
+    font-size: 12px;
   }
 
   .showcase-arrow {
-    display: none;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+
+  .showcase-arrow-left {
+    left: -12px;
+  }
+
+  .showcase-arrow-right {
+    right: -12px;
   }
 
   .showcase-map-inner {
-    height: 300px;
+    height: 260px;
   }
 }
 
