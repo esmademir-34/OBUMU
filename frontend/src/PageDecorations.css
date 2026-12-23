@@ -106,7 +106,7 @@
 }
 
 /* Telefonda yer olmadığı için gizli */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .page-decorations {
     display: none;
   }

@@ -290,6 +290,8 @@ function App() {
             />
             <button type="submit">Ara</button>
           </form>
+          {/* Telefonda: hamburger arama kutusunun altında sabit durur */}
+          <img src={hamburger} alt="" className="phone-deco phone-hamburger" />
         </section>
 
         {/* FİYAT KARŞILAŞTIRMASI */}
@@ -396,6 +398,9 @@ function App() {
         <section className="campaigns-section" id="kampanyalar" onClick={() => navigate('/kampanyalar')}>
           <h2>Kampanyalar <span className="campaigns-arrow">→</span></h2>
           <p>Erdemli'deki restoranların güncel fırsatlarını gör.</p>
+          {/* Telefonda: döner ve patates Kampanyalar kutusunun yanında sabit durur */}
+          <img src={tavukDoner} alt="" className="phone-deco phone-tavuk-doner" />
+          <img src={patates} alt="" className="phone-deco phone-patates" />
         </section>
         </main>
 

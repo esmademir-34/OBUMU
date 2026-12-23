@@ -283,7 +283,14 @@ function CompareShowcase({ sonuclar, menuSonuclari = [], enUcuzFiyat, headers, r
 
       {/* HARİTA */}
       <div className="showcase-map">
-        <MapContainer center={ERDEMLI} zoom={14} scrollWheelZoom={false} className="showcase-map-inner">
+        {/* Telefonda tek parmakla kaydırırken sayfa haritaya takılmasın: harita iki parmakla yakınlaşır */}
+        <MapContainer
+          center={ERDEMLI}
+          zoom={14}
+          scrollWheelZoom={false}
+          dragging={!L.Browser.mobile}
+          className="showcase-map-inner"
+        >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

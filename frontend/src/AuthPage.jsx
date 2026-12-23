@@ -220,7 +220,7 @@ function AuthPage() {
                     ? 'Giriş yapınca restoran başvuru formuna yönlendirileceksin.'
                     : 'Önce üye ol. E-postanı doğrulayıp giriş yapınca restoran başvuru formu açılacak.'
                   : mode === 'giris'
-                    ? 'Restoran detaylarını ve fiyat karşılaştırmasını görmek için giriş yap.'
+                    ? 'Yorum yazmak, favorilerini kaydetmek ve profilini görmek için giriş yap.'
                     : 'Üye ol, restoranları incele, fiyatları karşılaştır.'}
               </p>
             </>

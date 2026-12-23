@@ -148,7 +148,7 @@
   background-color: #5A1628;
 }
 
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .feedback-page {
     width: 92%;
   }

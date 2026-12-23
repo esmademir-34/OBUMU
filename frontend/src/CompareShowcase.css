@@ -297,7 +297,7 @@
 }
 
 /* TELEFON: ekranda 1,4 kart kadar (yanındaki kartın ucu görünür), kaydırma okları görünür */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .showcase-strip {
     gap: 10px;
     padding: 2px 2px 10px;

@@ -635,12 +635,13 @@ main,
   position: relative;
 }
 
-/* TELEFON GÖRÜNÜMÜ (sadece dokunmatik küçük ekranlar) */
-@media (max-width: 700px) and (hover: none) {
+/* TELEFON GÖRÜNÜMÜ (700 pikselden dar ekranlar) */
+@media (max-width: 700px) {
   .app {
     width: 100%;
     min-width: 0;
     overflow-x: hidden;
+    overflow-x: clip; /* yana taşmayı keser ama kaydırmayı bozmaz (destekleyen tarayıcılarda) */
   }
 
   .hamburger-decoration,
@@ -1029,7 +1030,7 @@ main,
 }
 
 /* TELEFONDA İSTATİSTİK VE KAMPANYA KUTULARI DA GENİŞ OLSUN */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .stats-section,
   .campaigns-section {
     width: 92%;
@@ -1048,7 +1049,7 @@ main,
 }
 
 /* TELEFONDA SÜSLEMELER */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .hamburger-decoration,
   .pizza-decoration,
   .tavuk-doner-decoration,
@@ -1252,7 +1253,7 @@ main,
   color: var(--altin);
 }
 /* TELEFONDA ORTA KISIM DAHA DAR VE KÜÇÜK: arka plandaki süsler iki yanda görünsün */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .hero .search-area,
   .comparison-section,
   .restaurants-section,
@@ -1331,3 +1332,82 @@ main,
     font-size: 11px;
   }
 }
+
+/* TELEFONDA SABİT SÜSLER: hamburger arama kutusuna, döner ve patates Kampanyalar kutusuna bağlı.
+   Ekran genişliği ya da yazıların uzunluğu değişse de yerlerinden kaymazlar. */
+.phone-deco {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .hamburger-decoration,
+  .tavuk-doner-decoration,
+  .patates-decoration {
+    display: none;
+  }
+
+  .phone-deco {
+    display: block;
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .hero {
+    position: relative;
+  }
+
+  .campaigns-section {
+    position: relative;
+  }
+
+  /* Hero kutusunun alt kenarına göre */
+  .phone-hamburger {
+    width: 60px;
+    bottom: -8px;
+    left: 8px;
+    z-index: 0;
+  }
+
+  /* Kampanyalar kutusunun üst kenarına göre, ekranın sağ kenarından 8px içeride */
+  .phone-tavuk-doner {
+    width: 64px;
+    top: -37px;
+    right: calc(8px - (100vw - 100%) / 2);
+    z-index: -1;
+  }
+
+  /* Kampanyalar kutusunun hemen altında, ekranın sol kenarından 10px içeride */
+  .phone-patates {
+    width: 46px;
+    top: calc(100% + 2px);
+    left: calc(10px - (100vw - 100%) / 2);
+    z-index: -1;
+  }
+}
+
+/* TELEFONDA GİRİŞ / ÜYE OL KUTUSU EKRANA SIĞSIN (önceden 460px sabitti, sağı kesiliyordu) */
+@media (max-width: 700px) {
+  .auth-section {
+    width: 92%;
+    max-width: 460px;
+    margin: 24px auto;
+    padding: 20px 16px;
+    box-sizing: border-box;
+  }
+
+  .auth-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .auth-tabs .auth-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 12px;
+    white-space: normal;
+  }
+}
+

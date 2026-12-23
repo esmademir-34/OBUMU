@@ -128,7 +128,7 @@
   font-weight: bold;
 }
 
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .campaigns-page {
     width: 92%;
   }

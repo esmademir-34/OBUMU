@@ -242,7 +242,7 @@
   margin-bottom: 14px;
 }
 
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .compare-page {
     width: 92%;
   }
@@ -258,7 +258,7 @@
 }
 
 /* TELEFONDA LİSTE KÜÇÜK VE SADE */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .compare-page {
     width: 92%;
   }
@@ -324,7 +324,7 @@
 }
 
 /* TELEFONDA ÜSTTEKİ SEÇİM KUTUSU KÜÇÜK: başlık, arama, yemek türleri ve yemek düğmeleri */
-@media (max-width: 700px) and (hover: none) {
+@media (max-width: 700px) {
   .compare-picker {
     padding: 16px 14px;
     margin-bottom: 14px;
@@ -369,6 +369,19 @@
 
   .product-chip small {
     font-size: 9px;
+  }
+}
+
+/* TELEFONDA SIRALAMA VE GRAMAJ KUTULARI DAR EKRANDA ALT ALTA GEÇEBİLSİN */
+@media (max-width: 700px) {
+  .compare-tools {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .compare-tools select {
+    max-width: 100%;
+    font-size: 12px;
   }
 }
 
