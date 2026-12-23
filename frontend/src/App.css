@@ -620,11 +620,13 @@ main,
   filter: brightness(0.98);
   transform: rotate(10deg);
 }
-/* TASARIMI ORANTILI ÖLÇEKLENDİRME */
+/* TASARIMI ORTALAMA
+   .app 1440px sabit; geniş ekranda "margin: 0 auto" ile ortalanır.
+   Ekran 1440'tan darsa (laptop, tablet) sola yaslanır ve sağa kaydırılarak
+   tamamı görülebilir. (Önceden flex ile ortalanınca sol taraf kesiliyordu.) */
 #root {
   width: 100%;
-  display: flex;
-  justify-content: center;
+  display: block;
 }
 
 .app {
@@ -633,6 +635,7 @@ main,
   min-height: 100vh;
   margin: 0 auto;
   position: relative;
+  overflow-x: clip; /* kenardaki süsler sayfanın dışına taşıp gereksiz yatay kaydırma açmasın */
 }
 
 /* TELEFON GÖRÜNÜMÜ (700 pikselden dar ekranlar) */
@@ -1411,3 +1414,43 @@ main,
   }
 }
 
+/* LAPTOP VE TABLET: site, Chrome yakınlaştırması gibi orantılı küçülüp ekrana tam sığar.
+   Tasarım ve süslerin yerleri değişmez; sadece her şey biraz küçük görünür.
+   (Kaydırma çubuğu payı için ekran genişliğinden 17px düşülür.) */
+@media (min-width: 1420px) and (max-width: 1439px) { .app { zoom: 0.974; } }
+@media (min-width: 1400px) and (max-width: 1419px) { .app { zoom: 0.96; } }
+@media (min-width: 1380px) and (max-width: 1399px) { .app { zoom: 0.946; } }
+@media (min-width: 1360px) and (max-width: 1379px) { .app { zoom: 0.932; } }
+@media (min-width: 1340px) and (max-width: 1359px) { .app { zoom: 0.918; } }
+@media (min-width: 1320px) and (max-width: 1339px) { .app { zoom: 0.904; } }
+@media (min-width: 1300px) and (max-width: 1319px) { .app { zoom: 0.89; } }
+@media (min-width: 1280px) and (max-width: 1299px) { .app { zoom: 0.877; } }
+@media (min-width: 1260px) and (max-width: 1279px) { .app { zoom: 0.863; } }
+@media (min-width: 1240px) and (max-width: 1259px) { .app { zoom: 0.849; } }
+@media (min-width: 1220px) and (max-width: 1239px) { .app { zoom: 0.835; } }
+@media (min-width: 1200px) and (max-width: 1219px) { .app { zoom: 0.821; } }
+@media (min-width: 1180px) and (max-width: 1199px) { .app { zoom: 0.807; } }
+@media (min-width: 1160px) and (max-width: 1179px) { .app { zoom: 0.793; } }
+@media (min-width: 1140px) and (max-width: 1159px) { .app { zoom: 0.779; } }
+@media (min-width: 1120px) and (max-width: 1139px) { .app { zoom: 0.765; } }
+@media (min-width: 1100px) and (max-width: 1119px) { .app { zoom: 0.752; } }
+@media (min-width: 1080px) and (max-width: 1099px) { .app { zoom: 0.738; } }
+@media (min-width: 1060px) and (max-width: 1079px) { .app { zoom: 0.724; } }
+@media (min-width: 1040px) and (max-width: 1059px) { .app { zoom: 0.71; } }
+@media (min-width: 1020px) and (max-width: 1039px) { .app { zoom: 0.696; } }
+@media (min-width: 1000px) and (max-width: 1019px) { .app { zoom: 0.682; } }
+@media (min-width: 980px) and (max-width: 999px) { .app { zoom: 0.668; } }
+@media (min-width: 960px) and (max-width: 979px) { .app { zoom: 0.654; } }
+@media (min-width: 940px) and (max-width: 959px) { .app { zoom: 0.64; } }
+@media (min-width: 920px) and (max-width: 939px) { .app { zoom: 0.627; } }
+@media (min-width: 900px) and (max-width: 919px) { .app { zoom: 0.613; } }
+@media (min-width: 880px) and (max-width: 899px) { .app { zoom: 0.599; } }
+@media (min-width: 860px) and (max-width: 879px) { .app { zoom: 0.585; } }
+@media (min-width: 840px) and (max-width: 859px) { .app { zoom: 0.571; } }
+@media (min-width: 820px) and (max-width: 839px) { .app { zoom: 0.557; } }
+@media (min-width: 800px) and (max-width: 819px) { .app { zoom: 0.543; } }
+@media (min-width: 780px) and (max-width: 799px) { .app { zoom: 0.529; } }
+@media (min-width: 760px) and (max-width: 779px) { .app { zoom: 0.515; } }
+@media (min-width: 740px) and (max-width: 759px) { .app { zoom: 0.502; } }
+@media (min-width: 720px) and (max-width: 739px) { .app { zoom: 0.488; } }
+@media (min-width: 701px) and (max-width: 719px) { .app { zoom: 0.475; } }
