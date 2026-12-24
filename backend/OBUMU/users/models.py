@@ -18,10 +18,24 @@ class UserProfile(models.Model):
         null=True
     )
 
+    # Hesap bir kez etkinleşince True olur (signals.py) ve öyle kalır. Etkin
+    # değilken True ise hesabı yönetici kapatmıştır: doğrulama e-postası veya
+    # eski bağlantı hesabı yeniden açamaz, yalnızca yönetici açar.
+    was_activated = models.BooleanField(
+        default=False, db_default=False, editable=False,
+        verbose_name='Daha önce etkinleşti',
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.user.username
+
+
+def is_closed(user):
+    """Hesap yönetici tarafından kapatılmış mı? (Doğrulanmamış hesap kapalı sayılmaz.)"""
+    return not user.is_active and UserProfile.objects.filter(
+        user=user, was_activated=True).exists()
 
 
 class LegalConsent(models.Model):

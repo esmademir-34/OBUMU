@@ -26,6 +26,7 @@ from reviews.models import SCORE_FIELDS, Review
 from reviews.serializers import ReviewSerializer
 from reviews.views import ReviewPagination, reviews_queryset
 
+from .models import is_closed
 from .serializers import (
     RegisterSerializer,
     UserProfileSerializer,
@@ -36,6 +37,10 @@ from .serializers import (
 logger = logging.getLogger(__name__)
 
 INVALID_LOGIN_MESSAGE = "E-posta veya şifre hatalı."
+CLOSED_ACCOUNT_MESSAGE = (
+    "Hesabın kapatılmış. Bunun bir hata olduğunu düşünüyorsan \"Sorun bildir\" "
+    "sayfasından bize yaz."
+)
 
 
 class VerificationEmailUnavailable(APIException):
@@ -141,6 +146,10 @@ class VerifyEmailView(APIView):
             })
 
         if default_token_generator.check_token(user, token):
+            if is_closed(user):
+                return Response({"error": CLOSED_ACCOUNT_MESSAGE},
+                                status=status.HTTP_403_FORBIDDEN)
+
             user.is_active = True
             user.save(update_fields=["is_active"])
 
@@ -176,6 +185,8 @@ class ResendVerificationView(APIView):
                             status=status.HTTP_400_BAD_REQUEST)
 
         for user in User.objects.filter(email__iexact=email.strip(), is_active=False):
+            if is_closed(user):
+                continue  # yanıt aynı kalır; kapatılan hesaba bağlantı gitmez
             try:
                 send_verification_email(user)
             except OSError:
@@ -230,6 +241,12 @@ class EmailLoginView(APIView):
             return Response(
                 {"error": INVALID_LOGIN_MESSAGE},
                 status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        if is_closed(user):
+            return Response(
+                {"error": CLOSED_ACCOUNT_MESSAGE, "code": "account_closed"},
+                status=status.HTTP_403_FORBIDDEN
             )
 
         if not user.is_active:

@@ -64,8 +64,8 @@ açıkça belirtilmiştir. Kimlik doğrulama: `Authorization: Token <token>`.
 |---|---|---|
 | POST | `register/` | `username, email, password, phone` zorunlu; `first_name, last_name` isteğe bağlı. `accept_terms: true` KVKK onay kutusu (metinler yayındaysa zorunlu, aşağıya bak). Hesap pasif açılır, doğrulama e-postası gider. Yanıt: `201` + `username, email, first_name, last_name` (parola/telefon dönmez). E-posta gönderilemezse `503` ve kayıt geri alınır. |
 | GET | `verify/<uidb64>/<token>/` | E-posta doğrulama. |
-| POST | `resend-verification/` | `email` → doğrulanmamış hesaba yeni bağlantı gönderir. E-posta kayıtlı olsun olmasın yanıt aynıdır (`200`); saatte 5 istek. Gönderilemezse `503`. |
-| POST | `login/` | `email, password` → `{message, token, user}`. Yanlış bilgi `401`, doğrulanmamış hesap `403`. |
+| POST | `resend-verification/` | `email` → doğrulanmamış hesaba yeni bağlantı gönderir. E-posta kayıtlı olsun olmasın yanıt aynıdır (`200`); saatte 5 istek. Yöneticinin kapattığı hesaba bağlantı gitmez. Gönderilemezse `503`. |
+| POST | `login/` | `email, password` → `{message, token, user}`. Yanlış bilgi `401`, doğrulanmamış hesap `403`. Yöneticinin kapattığı hesap da `403` döner, yanıtta `"code": "account_closed"` bulunur: doğrulama mesajı yerine `error` metnini göster. |
 | GET/PATCH | `profile/` | `first_name, last_name, phone, profile_photo` (multipart). `profile_photo: null` fotoğrafı kaldırır. Yanıtta ayrıca `terms: {current_version, accepted_version, needs_acceptance}`. |
 | POST | `change-password/` | `old_password, new_password`; eski token iptal edilir. |
 | POST | `logout/` | Token'ı siler. |

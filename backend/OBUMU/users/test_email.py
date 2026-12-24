@@ -12,6 +12,9 @@ from django.test import TestCase
 from rest_framework.test import APITestCase
 from rest_framework.throttling import ScopedRateThrottle
 
+from .models import UserProfile
+from .views import build_verification_link
+
 URL = "/api/users/resend-verification/"
 
 
@@ -118,3 +121,65 @@ class EmailSettingsTests(TestCase):
         self.assertEqual(sender, "OBUMU <obumu@gmail.com>")
         self.assertEqual(password, "abcdefghijklmnop")
         self.assertEqual(tls, "True")
+
+
+class ClosedAccountTests(APITestCase):
+    """Yöneticinin kapattığı hesap doğrulama e-postasıyla yeniden açılamaz."""
+
+    LOGIN = {"email": "ayse@example.com", "password": "Parola-123"}
+
+    def setUp(self):
+        cache.clear()
+        self.user = User.objects.create_user(
+            "ayse", "ayse@example.com", "Parola-123", is_active=False)
+        UserProfile.objects.create(user=self.user, phone="05550000001")
+        self.link = build_verification_link(self.user)
+        self.link = self.link[self.link.index("/api/"):]
+        self.admin = User.objects.create_superuser("yonetici", "y@example.com", "x")
+
+    def set_active(self, value):
+        """Yönetici panelindeki "Etkin" kutusu."""
+        user = User.objects.get(pk=self.user.pk)
+        self.client.force_login(self.admin)
+        data = {"username": user.username, "email": user.email, "first_name": "",
+                "last_name": "", "date_joined_0": "2026-12-01", "date_joined_1": "10:00:00"}
+        if value:
+            data["is_active"] = "on"
+        response = self.client.post(f"/admin/auth/user/{user.pk}/change/", data)
+        self.assertEqual(response.status_code, 302)
+        self.client.logout()
+        user.refresh_from_db()
+        self.assertEqual(user.is_active, value)
+
+    def assert_cannot_reopen(self):
+        self.assertEqual(self.client.post(URL, {"email": "ayse@example.com"}).status_code, 200)
+        self.assertEqual(mail.outbox, [])
+        # Daha önce gönderilmiş, süresi dolmamış bağlantı da işe yaramaz.
+        self.assertEqual(self.client.get(self.link).status_code, 403)
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+
+        response = self.client.post("/api/users/login/", self.LOGIN)
+        self.assertEqual((response.status_code, response.json()["code"]),
+                         (403, "account_closed"))
+
+    def test_verified_account_closed_by_admin(self):
+        self.assertEqual(self.client.get(self.link).status_code, 200)
+        self.set_active(False)
+        self.assert_cannot_reopen()
+
+    def test_account_activated_by_admin_then_closed(self):
+        self.set_active(True)
+        self.set_active(False)
+        self.assert_cannot_reopen()
+
+    def test_admin_can_reopen(self):
+        self.client.get(self.link)
+        self.set_active(False)
+        self.set_active(True)
+        self.assertEqual(self.client.post("/api/users/login/", self.LOGIN).status_code, 200)
+
+    def test_unverified_account_is_not_treated_as_closed(self):
+        response = self.client.post("/api/users/login/", self.LOGIN)
+        self.assertEqual(response.status_code, 403)
+        self.assertNotIn("code", response.json())
