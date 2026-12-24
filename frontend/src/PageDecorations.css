@@ -18,6 +18,19 @@
   height: auto;
 }
 
+/* Tekrarlanan desen bloğu: sayfa uzadıkça aşağıya doğru eklenir */
+.pd-tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1300px;
+}
+
+/* Her ikinci blok ayna görüntüsü: sol ve sağ yer değiştirir, desen tekdüze durmaz */
+.pd-tile-mirror {
+  transform: scaleX(-1);
+}
+
 /* Sol taraf */
 .pd-sol-ust-cizgi {
   top: 140px;

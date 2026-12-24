@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import './App.css'
 import Header from './Header.jsx'
@@ -46,6 +46,10 @@ function ComparePage() {
   const [arama, setArama] = useState('')
   const [aramaSonuclari, setAramaSonuclari] = useState(null)
   // Arama sayfasından bir yemekle gelindiyse o yemek seçili açılır
+  // Kullanıcı bir yemeğe basınca sonuçlar yüklenir yüklenmez sayfa oraya kayar
+  const sonucRef = useRef(null)
+  const [asagiKaydir, setAsagiKaydir] = useState(false)
+
   const [seciliUrun, setSeciliUrun] = useState(
     adresParametreleri.get('urun')
       ? { id: Number(adresParametreleri.get('urun')), name: adresParametreleri.get('ad') ?? '' }
@@ -161,6 +165,15 @@ function ComparePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sonuc, kategoriler])
 
+  // Yemek seçilip fiyatlar gelince sonuçlara kaydır (kullanıcı kendisi aşağı inmek zorunda kalmasın)
+  useEffect(() => {
+    if (!asagiKaydir || yukleniyor || !sonuc || !sonucRef.current) return
+    // Sabit üst menü yok; başlık biraz boşlukla görünsün
+    const ust = sonucRef.current.getBoundingClientRect().top + window.scrollY - 12
+    window.scrollTo({ top: ust, behavior: 'smooth' })
+    setAsagiKaydir(false)
+  }, [asagiKaydir, yukleniyor, sonuc])
+
   // Restoran adına tıklanınca: tıklamayı kaydet ve detay sayfasına git
   function restoranaGit(id) {
     fetch(`${API_URL}/api/restaurants/${id}/click/`, { method: 'POST', headers }).catch(() => {})
@@ -218,7 +231,10 @@ function ComparePage() {
               <button
                 key={urun.id}
                 className={seciliUrun?.id === urun.id ? 'product-chip product-chip-active' : 'product-chip'}
-                onClick={() => setSeciliUrun(urun)}
+                onClick={() => {
+                  setSeciliUrun(urun)
+                  setAsagiKaydir(true)
+                }}
               >
                 {urun.name}
               </button>
@@ -230,7 +246,7 @@ function ComparePage() {
 
         {/* SONUÇLAR */}
         {seciliUrun && (
-          <section className="compare-results">
+          <section className="compare-results" ref={sonucRef}>
             <div className="compare-results-head">
               <h2>
                 {seciliUrun.name}
