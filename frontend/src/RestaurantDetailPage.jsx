@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import './App.css'
 import Header from './Header.jsx'
 import PageDecorations from './PageDecorations.jsx'
+import { icecekMi } from './icecek.js'
 import Footer from './Footer.jsx'
 import './RestaurantDetailPage.css'
 import Reviews from './Reviews.jsx'
@@ -232,7 +233,10 @@ function RestaurantDetailPage() {
                             <strong>{urun.name}</strong>
                             {urun.description && <small>{urun.description}</small>}
                           </div>
-                          <span className="menu-grams">{urun.grams_display}</span>
+                          {/* İçeceklerde "Gramaj belirtilmemiş" yazmasın */}
+                          <span className="menu-grams">
+                            {urun.grams || !icecekMi(tur) ? urun.grams_display : ''}
+                          </span>
                           <span className="menu-price">{fiyatYaz(urun.price)}</span>
                         </li>
                       ))}

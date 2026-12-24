@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import './CompareShowcase.css'
+import { icecekMi } from './icecek.js'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -236,9 +237,12 @@ function CompareShowcase({ sonuclar, menuSonuclari = [], enUcuzFiyat, headers, r
                 <strong className="showcase-price">{fiyatYaz(kart.price)}</strong>
 
                 <div className="showcase-tags">
-                  <span className={kart.grams ? 'showcase-tag' : 'showcase-tag showcase-tag-muted'}>
-                    {kart.grams ? `⚖️ ${kart.grams_display}` : 'Gramaj belirtilmemiş'}
-                  </span>
+                  {/* İçeceklerde "Gramaj belirtilmemiş" yazmasın */}
+                  {(kart.grams || !icecekMi(kart.product?.category)) && (
+                    <span className={kart.grams ? 'showcase-tag' : 'showcase-tag showcase-tag-muted'}>
+                      {kart.grams ? `⚖️ ${kart.grams_display}` : 'Gramaj belirtilmemiş'}
+                    </span>
+                  )}
                   <span className="showcase-tag">
                     {kart.restaurant.total_reviews > 0
                       ? `⭐ ${Number(kart.restaurant.average_rating).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} (${kart.restaurant.total_reviews} yorum)`

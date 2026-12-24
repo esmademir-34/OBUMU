@@ -6,6 +6,7 @@ import PageDecorations from './PageDecorations.jsx'
 import Footer from './Footer.jsx'
 import './ComparePage.css'
 import CompareShowcase from './CompareShowcase.jsx'
+import { icecekMi } from './icecek.js'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -174,6 +175,17 @@ function ComparePage() {
     setAsagiKaydir(false)
   }, [asagiKaydir, yukleniyor, sonuc])
 
+  // Seçilen yemek bir içecek mi? (içeceklerde gramaj seçimi gösterilmez)
+  const seciliIcecek = icecekMi(sonuc?.results?.[0]?.product?.category ?? seciliKategori?.name)
+
+  // Sıralama ve gramaj varsayılandan farklıysa "Temizle" görünür
+  const filtreVar = siralama !== 'price' || minGram !== '' || gramsizleriGoster
+  function filtreleriTemizle() {
+    setSiralama('price')
+    setMinGram('')
+    setGramsizleriGoster(false)
+  }
+
   // Restoran adına tıklanınca: tıklamayı kaydet ve detay sayfasına git
   function restoranaGit(id) {
     fetch(`${API_URL}/api/restaurants/${id}/click/`, { method: 'POST', headers }).catch(() => {})
@@ -261,17 +273,24 @@ function ComparePage() {
                     </option>
                   ))}
                 </select>
-                <select value={minGram} onChange={(e) => setMinGram(e.target.value)}>
-                  {GRAMAJLAR.map((g) => (
-                    <option key={g.deger} value={g.deger}>
-                      {g.etiket}
-                    </option>
-                  ))}
-                </select>
+                {!seciliIcecek && (
+                  <select value={minGram} onChange={(e) => setMinGram(e.target.value)}>
+                    {GRAMAJLAR.map((g) => (
+                      <option key={g.deger} value={g.deger}>
+                        {g.etiket}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                {filtreVar && (
+                  <button type="button" className="filter-clear" onClick={filtreleriTemizle}>
+                    ✕ Temizle
+                  </button>
+                )}
               </div>
             </div>
 
-            {minGram && (
+            {minGram && !seciliIcecek && (
               <label className="compare-check">
                 <input
                   type="checkbox"
@@ -322,7 +341,7 @@ function ComparePage() {
 
                     {satir.grams ? (
                       <span className="compare-grams">{satir.grams_display}</span>
-                    ) : (
+                    ) : icecekMi(satir.product?.category) ? null : (
                       <span className="compare-grams compare-grams-unknown">Gramaj belirtilmemiş</span>
                     )}
 

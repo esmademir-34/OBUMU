@@ -87,6 +87,19 @@ function RestaurantsPage() {
             >
               🛵 Paket servisi var
             </button>
+            {/* Herhangi bir filtre açıksa hepsini tek tıkla sıfırla */}
+            {(arama || sadeceAcik || sadecePaket) && (
+              <button
+                className="filter-clear"
+                onClick={() => {
+                  setArama('')
+                  setSadeceAcik(false)
+                  setSadecePaket(false)
+                }}
+              >
+                ✕ Filtreleri temizle
+              </button>
+            )}
           </div>
 
           {!loading && !error && (
