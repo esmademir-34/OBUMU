@@ -5,4 +5,4 @@ class AuditConfig(AppConfig):
     name = 'audit'
 
     def ready(self):
-        from . import privacy  # noqa: F401 — hesap silme sinyali
+        from . import privacy, retention  # noqa: F401 — hesap silme ve saklama süresi sinyalleri

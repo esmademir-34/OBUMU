@@ -80,7 +80,7 @@ isteğe bağlı baştaki `+`, en fazla 15 karakter.
 `register` ve `login` oran sınırlıdır (varsayılan 10/dk ve 10/saat; aşılırsa `429`).
 
 **KVKK.**
-- *Metin onayı:* Render'da `LEGAL_TERMS_VERSION` (ör. `1`) ayarlanınca üyelikte `accept_terms: true`
+- *Metin onayı:* Render'da `LEGAL_TERMS_VERSION` (ör. `1.0`) ayarlanınca üyelikte `accept_terms: true`
   zorunlu olur (yoksa `400 {"accept_terms": [...]}`) ve kim, hangi sürümü, ne zaman onayladı
   kaydedilir (`/admin/` → *Metin onayları*, değiştirilemez). Boşken (metinler yayında değilken)
   onay istenmez. Metin değişince sürüm artırılır; `profile/` → `terms.needs_acceptance: true`
@@ -332,7 +332,8 @@ Kaldırılan yorum silinmez, **gizlenir**: listelerde, profilde ve puan hesabın
 Yönetici panelindeki her ekleme / değiştirme / silme, başvuru onayı / reddi ve geri alma
 *Yönetici işlem kayıtları*'na yazılır: yönetici, tarih, işlem türü, etkilenen kayıt,
 eski / yeni değerler (parolalar yazılmaz). Bu kayıtlar panelde **salt okunurdur**:
-değiştirilemez, silinemez. Çoka çok alanlar da (ör. menülerin "İçerdiği çeşitler"i) yazılır.
+değiştirilemez, silinemez. **2 yıldan eski** işlem kayıtları ve işletme değişiklikleri, yeni bir
+kayıt yazıldığında kendiliğinden silinir (`audit/retention.py`). Çoka çok alanlar da (ör. menülerin "İçerdiği çeşitler"i) yazılır.
 SQL/pgAdmin ile yapılan değişiklikler **kaydedilmez**.
 
 Bir hesap silinince (kendisi ya da yönetici silsin) kullanıcı adı işletme değişikliklerinden ve

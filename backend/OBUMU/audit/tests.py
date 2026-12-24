@@ -1,4 +1,5 @@
 import re
+from datetime import timedelta
 
 from django.contrib import admin
 from django.contrib.admin.models import LogEntry
@@ -6,6 +7,7 @@ from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from business.models import ChangeRecord, RestaurantManager
 from products.models import Category, Product
@@ -103,3 +105,33 @@ class ForgetUsernameTests(TestCase):
         log = AuditLog.objects.get(action="delete")
         self.assertEqual((log.target_id, log.target_repr, log.changes),
                          (str(pk), DELETED_USERNAME, {}))
+
+
+class RetentionTests(TestCase):
+    """İşlem kayıtları 2 yıl saklanır; süresi dolan, yeni kayıt yazılınca silinir."""
+
+    def test_only_records_older_than_two_years_are_deleted(self):
+        user = User.objects.create_user("ayse", "a@example.com", "x")
+        restaurant = Restaurant.objects.create(
+            name="Lokanta", address="Adres", latitude="36.6", longitude="34.3")
+
+        def make(days, name):
+            when = timezone.now() - timedelta(days=days)
+            log = AuditLog.objects.create(admin_username=name, action="other", target_type="t")
+            change = ChangeRecord.objects.create(
+                restaurant=restaurant, actor=user, actor_username=name,
+                target_type="restaurant", action="update")
+            entry = LogEntry.objects.create(user=user, object_repr=name, action_flag=2)
+            AuditLog.objects.filter(pk=log.pk).update(created_at=when)
+            ChangeRecord.objects.filter(pk=change.pk).update(created_at=when)
+            LogEntry.objects.filter(pk=entry.pk).update(action_time=when)
+
+        make(729, "yeni")
+        make(731, "eski")
+        log_admin_action(user, "other", target_type="t")
+
+        self.assertEqual(set(AuditLog.objects.values_list("admin_username", flat=True)),
+                         {"yeni", "ayse"})
+        self.assertEqual(list(ChangeRecord.objects.values_list("actor_username", flat=True)),
+                         ["yeni"])
+        self.assertEqual(list(LogEntry.objects.values_list("object_repr", flat=True)), ["yeni"])
