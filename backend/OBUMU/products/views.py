@@ -74,6 +74,21 @@ def visible_menu_items():
     )
 
 
+# Menüde yemeklerden sonra, bu sırayla en sona gelen türler (ekip kararı).
+# fold_text ile karşılaştırılır: "İçecek", "Soğuk İçecekler", "Kahveler" de uyar.
+DRINK_CATEGORY_WORDS = ("kahve", "icecek")
+
+
+def menu_category_key(name):
+    """Menüde tür sırası: önce yemekler (alfabetik), en sonda Kahve ve İçecek."""
+    folded = fold_text(name)
+    rank = 0
+    for position, word in enumerate(DRINK_CATEGORY_WORDS, start=1):
+        if any(part.startswith(word) for part in folded.split()):
+            rank = position
+    return rank, turkish_key(name)
+
+
 def wants_in_menu(params):
     """?in_menu=1: yalnızca en az bir aktif restoranda satışta olan çeşitler."""
     return (params.get("in_menu") or "").strip().lower() in ("1", "true", "evet")
@@ -206,7 +221,10 @@ class ProductCompareView(APIView):
 
 
 class RestaurantMenuView(generics.ListAPIView):
-    """GET /api/restaurants/<id>/menu/?min_grams=&category=<id>"""
+    """GET /api/restaurants/<id>/menu/?min_grams=&category=<id>
+
+    Yemek türüne göre alfabetik; kahve ve içecekler en sonda.
+    """
 
     permission_classes = [AllowAny]
 
@@ -228,7 +246,7 @@ class RestaurantMenuView(generics.ListAPIView):
         return sorted(
             apply_min_grams(items, params),
             key=lambda i: (
-                turkish_key(i.product.category.name),
+                menu_category_key(i.product.category.name),
                 turkish_key(i.product.name),
                 i.price,
                 i.id,

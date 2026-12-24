@@ -103,7 +103,7 @@ yorumları **okumak herkese açık**. Yorum yazmak/düzenlemek, favori ve şikâ
 | `GET /` | — | Sayfalı liste (`count, next, previous, results`). |
 | `GET /nearby/?lat=&lon=[&radius=]` | — | Konuma göre en yakından uzağa. `radius` **kilometre**; verilmezse sınır yok. |
 | `GET /<id>/` | — | Detay. Pasif restoran `404`. |
-| `GET /<id>/menu/[?category=&min_grams=]` | — | Restoranın menüsü (yemek türü ve ada göre, Türk alfabesiyle sıralı). |
+| `GET /<id>/menu/[?category=&min_grams=]` | — | Restoranın menüsü (yemek türü ve ada göre, Türk alfabesiyle sıralı; **Kahve ve İçecek en sonda**). |
 | `GET /<id>/reviews/` | — | Yorumlar, en yeni önce; sayfalı (10'ar, `page_size` en çok 50). |
 | `POST /<id>/reviews/` | ✔ | Yorum yaz (aşağıya bak). |
 | `GET /<id>/ratings/` | — | Genel puan + 5 kategorinin ayrı ortalaması. |

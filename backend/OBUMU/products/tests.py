@@ -204,6 +204,20 @@ class RestaurantMenuTests(ProductApiTestCase):
         self.assertEqual(body[0]["product"]["category"], "Çorba")
         self.assertEqual(body[0]["grams_display"], "Gramaj belirtilmemiş")
 
+    def test_drinks_come_last(self):
+        for category, product in (("İçecek", "Ayran"), ("Kahve", "Latte"),
+                                  ("Kahvaltı", "Menemen"), ("Tatlı", "Künefe")):
+            MenuItem.objects.create(
+                restaurant=self.a, price=Decimal("50"),
+                product=Product.objects.create(
+                    category=Category.objects.create(name=category), name=product),
+            )
+
+        body = self.client.get(f"/api/restaurants/{self.a.pk}/menu/").json()
+        categories = list(dict.fromkeys(i["product"]["category"] for i in body))
+        self.assertEqual(
+            categories, ["Çorba", "Döner", "Kahvaltı", "Tatlı", "Kahve", "İçecek"])
+
     def test_menu_filters(self):
         url = f"/api/restaurants/{self.a.pk}/menu/"
 
