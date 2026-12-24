@@ -32,8 +32,11 @@ class ProductAdmin(AuditedModelAdmin):
         return ", ".join(p.name for p in obj.includes.all()) or "—"
 
     def save_related(self, request, form, formsets, change):
+        # Menü kendini içeremez. Kayıttan önce çıkarılır ki işlem kaydına da düşmesin.
+        if "includes" in form.cleaned_data:
+            form.cleaned_data["includes"] = form.cleaned_data["includes"].exclude(
+                pk=form.instance.pk)
         super().save_related(request, form, formsets, change)
-        form.instance.includes.remove(form.instance)  # menü kendini içeremez
 
 
 @admin.register(MenuItem)

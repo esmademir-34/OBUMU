@@ -88,7 +88,7 @@ isteğe bağlı baştaki `+`, en fazla 15 karakter.
 - *Hesap silme* (`delete-account/`): hesap, profil ve fotoğrafı, yorumlar ve fotoğrafları
   (restoran puanları yeniden hesaplanır), favoriler, yorum şikâyetleri, işletme başvuruları ve
   yetkileri, metin onayları silinir. Sorun bildirimleri ve tıklamalar kişiden ayrılır
-  (bildirimdeki e-posta da silinir). Yöneticiler kendini buradan silemez. Geri alınamaz.
+  (bildirimdeki e-posta da silinir); işlem kayıtlarında kullanıcı adı "Silinmiş kullanıcı" olur. Yöneticiler kendini buradan silemez. Geri alınamaz.
 - *Verilerimi indir* (`my-data/`): `account, consents, reviews, favorites, review_reports,
   business_applications, managed_restaurants, feedback, restaurant_clicks, exported_at`.
 
@@ -332,7 +332,12 @@ Kaldırılan yorum silinmez, **gizlenir**: listelerde, profilde ve puan hesabın
 Yönetici panelindeki her ekleme / değiştirme / silme, başvuru onayı / reddi ve geri alma
 *Yönetici işlem kayıtları*'na yazılır: yönetici, tarih, işlem türü, etkilenen kayıt,
 eski / yeni değerler (parolalar yazılmaz). Bu kayıtlar panelde **salt okunurdur**:
-değiştirilemez, silinemez. Üç ekip üyesine yönetici hesabı:
+değiştirilemez, silinemez. Çoka çok alanlar da (ör. menülerin "İçerdiği çeşitler"i) yazılır.
+SQL/pgAdmin ile yapılan değişiklikler **kaydedilmez**.
+
+Bir hesap silinince (kendisi ya da yönetici silsin) kullanıcı adı işletme değişikliklerinden ve
+işlem kayıtlarından silinir, yerine "Silinmiş kullanıcı" yazılır; kaydın kendisi kalır. İşlemi
+yapan **yöneticinin** adı, izlenebilirlik için hesabı silinse de korunur. Üç ekip üyesine yönetici hesabı:
 `python manage.py createsuperuser` (her biri kendi hesabını açar).
 
 ## Yayına alma (Render + Neon + Cloudinary)

@@ -48,6 +48,7 @@ class DeleteAccountView(APIView):
     puanları yeniden hesaplanır), favoriler, yorum şikâyetleri, işletme
     başvuruları ve işletme yetkileri, metin onayları. Sorun bildirimleri ve
     restoran tıklamaları kişiden ayrılır (bildirimdeki e-posta da silinir).
+    İşlem kayıtlarında kullanıcı adı "Silinmiş kullanıcı" olur (audit/privacy.py).
     Yönetici hesapları buradan silinemez.
     """
 

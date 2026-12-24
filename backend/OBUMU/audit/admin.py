@@ -8,6 +8,7 @@ from django.contrib.auth.models import User
 from django.utils.html import format_html
 
 from .models import AuditLog
+from .privacy import DELETED_USERNAME
 from .utils import diff, log_admin_action, snapshot
 
 
@@ -37,6 +38,23 @@ class AuditedModelAdmin(admin.ModelAdmin):
             log_admin_action(
                 request.user, "update" if change else "create", obj, changes=changes
             )
+
+    def _m2m_snapshot(self, obj):
+        """{"alan": ["ad", ...]} — çoka çok alanlar (içerdiği çeşitler, gruplar)."""
+        return {f.name: sorted(str(o) for o in getattr(obj, f.name).all())
+                for f in obj._meta.many_to_many}
+
+    def save_related(self, request, form, formsets, change):
+        # Çoka çok alanlar save_model'den sonra, burada yazılır.
+        # Yeni sorgu: nesnedeki prefetch önbelleği eski değerleri döndürmesin.
+        def current():
+            return self._m2m_snapshot(type(form.instance).objects.get(pk=form.instance.pk))
+
+        before = current()
+        super().save_related(request, form, formsets, change)
+        changes = diff(before, current())
+        if changes:
+            log_admin_action(request.user, "update", form.instance, changes=changes)
 
     def delete_model(self, request, obj):
         old = self._snapshot(obj)
@@ -106,4 +124,9 @@ admin.site.unregister(User)
 
 @admin.register(User)
 class AuditedUserAdmin(AuditedModelAdmin, UserAdmin):
-    pass
+    def delete_model(self, request, obj):
+        # KVKK: silinen kişinin bilgileri silme kaydına yazılmaz, yalnızca numarası.
+        pk = obj.pk
+        admin.ModelAdmin.delete_model(self, request, obj)
+        log_admin_action(request.user, "delete", target_type=obj._meta.verbose_name,
+                         target_id=pk, target_repr=DELETED_USERNAME)

@@ -26,7 +26,7 @@ class AuditLog(models.Model):
         related_name="+",
         verbose_name="Yönetici",
     )
-    # Hesap silinse de kimin yaptığı okunabilsin.
+    # Yöneticinin hesabı silinse de kimin yaptığı okunabilsin (bkz. privacy.py).
     admin_username = models.CharField(max_length=150, verbose_name="Yönetici adı")
     action = models.CharField(max_length=20, choices=ACTION_CHOICES, verbose_name="İşlem")
     target_type = models.CharField(max_length=100, verbose_name="Kayıt türü")
