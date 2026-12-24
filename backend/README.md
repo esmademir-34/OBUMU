@@ -337,7 +337,8 @@ kayıt yazıldığında kendiliğinden silinir (`audit/retention.py`). Çoka ço
 SQL/pgAdmin ile yapılan değişiklikler **kaydedilmez**.
 
 Bir hesap silinince (kendisi ya da yönetici silsin) kullanıcı adı işletme değişikliklerinden ve
-işlem kayıtlarından silinir, yerine "Silinmiş kullanıcı" yazılır; kaydın kendisi kalır. İşlemi
+işlem kayıtlarından silinir, yerine "Silinmiş kullanıcı" yazılır. Kişinin ad, e-posta, telefon,
+adres ve yorum metni gibi eski/yeni değerleri de "Silindi" olur; kaydın kendisi kalır. İşlemi
 yapan **yöneticinin** adı, izlenebilirlik için hesabı silinse de korunur. Üç ekip üyesine yönetici hesabı:
 `python manage.py createsuperuser` (her biri kendi hesabını açar).
 

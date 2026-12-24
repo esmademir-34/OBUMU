@@ -47,4 +47,5 @@ def delete_photo_file(sender, instance, **kwargs):
     # Dosya, veritabanı işlemi kesinleşince silinir; işlem geri alınırsa kalır.
     if instance.image:
         storage, name = instance.image.storage, instance.image.name
-        transaction.on_commit(lambda: storage.delete(name))
+        # robust: bir dosya silinemezse hata günlüğe yazılır, diğerleri yine silinir.
+        transaction.on_commit(lambda: storage.delete(name), robust=True)

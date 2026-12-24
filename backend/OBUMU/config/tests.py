@@ -25,11 +25,16 @@ class CloudinaryStorageTests(SimpleTestCase):
         self.assertTrue(url.startswith("https://"))
         self.assertTrue(url.endswith("/obumu/review_photos/abc123.jpg"))
 
-        with mock.patch("cloudinary.uploader.destroy") as destroy:
+        with mock.patch("cloudinary.uploader.destroy",
+                        return_value={"result": "ok"}) as destroy:
             storage.delete(name)
         destroy.assert_called_once_with("obumu/review_photos/abc123",
                                         resource_type="image", invalidate=True)
         self.assertFalse(storage.exists(name))
+
+        with mock.patch("cloudinary.uploader.destroy", return_value={"result": "not found"}):
+            with self.assertLogs("config.storage", "ERROR"):
+                storage.delete(name)
 
 
 

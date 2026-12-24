@@ -3,6 +3,7 @@
 Yalnızca CLOUDINARY_URL ortam değişkeni verildiğinde kullanılır (settings.STORAGES).
 Kayıtta saklanan ad "klasör/benzersiz_id.uzantı" biçimindedir; adres bundan üretilir.
 """
+import logging
 import posixpath
 
 import cloudinary
@@ -10,6 +11,8 @@ import cloudinary.uploader
 import cloudinary.utils
 from django.core.files.storage import Storage
 from django.utils.deconstruct import deconstructible
+
+logger = logging.getLogger(__name__)
 
 
 @deconstructible
@@ -51,8 +54,11 @@ class CloudinaryMediaStorage(Storage):
 
     def delete(self, name):
         if name:
-            cloudinary.uploader.destroy(self._split(name)[0], resource_type="image",
-                                        invalidate=True)
+            result = cloudinary.uploader.destroy(
+                self._split(name)[0], resource_type="image", invalidate=True)
+            if result.get("result") != "ok":
+                logger.error("Cloudinary fotoğrafı silinemedi: %s (%s)",
+                             name, result.get("result"))
 
     def size(self, name):
         return 0

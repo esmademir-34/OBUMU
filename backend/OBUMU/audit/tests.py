@@ -1,5 +1,6 @@
 import re
 from datetime import timedelta
+from unittest import mock
 
 from django.contrib import admin
 from django.contrib.admin.models import LogEntry
@@ -9,9 +10,11 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from business.models import ChangeRecord, RestaurantManager
+from business.models import BusinessApplication, ChangeRecord, RestaurantManager
+from feedback.models import Feedback
 from products.models import Category, Product
 from restaurants.models import Restaurant
+from users.models import UserProfile
 
 from .models import AuditLog
 from .privacy import DELETED_USERNAME
@@ -135,3 +138,73 @@ class RetentionTests(TestCase):
         self.assertEqual(list(ChangeRecord.objects.values_list("actor_username", flat=True)),
                          ["yeni"])
         self.assertEqual(list(LogEntry.objects.values_list("object_repr", flat=True)), ["yeni"])
+
+
+class ForgetPersonalValuesTests(TestCase):
+    """Hesap silinince eski kişisel bilgiler işlem kayıtlarında kalmaz."""
+
+    def setUp(self):
+        cache.clear()
+        self.admin = User.objects.create_superuser("yonetici", "y@example.com", "x")
+        self.user = User.objects.create_user(
+            "ayse", "gizli@example.com", "x", first_name="GizliAd")
+        self.other = User.objects.create_user("can", "can@example.com", "x")
+        UserProfile.objects.create(user=self.user, phone="05550000001",
+                                   profile_photo="profile_photos/gizli.png")
+        self.restaurant = Restaurant.objects.create(name="Lokanta", address="a")
+        self.feedback = Feedback.objects.create(
+            user=self.user, message="Bir şey bozuk.", email="gizli@example.com")
+
+        def values(*fields):
+            return {f: {"old": f"gizli-{f}", "new": f"gizli2-{f}"} for f in fields}
+
+        for user in (self.user, self.other):
+            log_admin_action(self.admin, "update", user, changes={
+                **values("email", "first_name", "last_name"),
+                "is_active": {"old": False, "new": True}})
+        application = BusinessApplication.objects.create(
+            applicant=self.user, restaurant_name="Lokanta", phone="1", email="g@example.com",
+            contact_first_name="A", contact_last_name="B", address="C")
+        log_admin_action(self.admin, "update", application, note="gizli not",
+                         changes=values("phone", "address", "contact_first_name"))
+        log_admin_action(self.admin, "approve", application,
+                         changes={"manager": {"old": None, "new": "ayse"}})
+        # Yöneticinin daha önce sildiği başvuru ve onun eski güncelleme kaydı.
+        log_admin_action(self.admin, "update", target_type="İşletme başvurusu", target_id=999,
+                         changes=values("email"))
+        log_admin_action(self.admin, "delete", target_type="İşletme başvurusu", target_id=999,
+                         changes={"deleted": {"applicant_id": self.user.pk,
+                                              "phone": "gizli-tel"}})
+        log_admin_action(self.admin, "update", self.feedback, changes=values("email"))
+        log_admin_action(self.admin, "update", target_type="Yorum", target_id=5,
+                         target_repr="ayse → Lokanta (4.00)", changes=values("comment"))
+
+    def assert_forgotten(self):
+        user_type = str(User._meta.verbose_name)
+        logs = AuditLog.objects.exclude(target_type=user_type, target_id=str(self.other.pk))
+        text = " ".join(f"{log.target_repr} {log.note} {log.changes}" for log in logs)
+        self.assertNotIn("gizli", text.lower())
+        self.assertNotRegex(text, r"\bayse\b")
+        # Kişisel olmayan değişiklik kayıtta kalır.
+        kept = logs.get(target_type=user_type, target_id=str(self.user.pk), action="update")
+        self.assertEqual(kept.changes["is_active"], {"old": False, "new": True})
+        # Başka üyenin kaydına dokunulmaz.
+        other = AuditLog.objects.get(target_type=user_type, target_id=str(self.other.pk))
+        self.assertEqual(other.changes["email"]["old"], "gizli-email")
+        self.feedback.refresh_from_db()
+        self.assertEqual((self.feedback.user, self.feedback.email), (None, ""))
+
+    def test_own_deletion(self):
+        self.client.force_login(self.user)
+        response = self.client.post("/api/users/delete-account/", {"password": "x"})
+        self.assertEqual(response.status_code, 200)
+        self.assert_forgotten()
+
+    def test_admin_deletion_also_removes_photo_file(self):
+        self.client.force_login(self.admin)
+        with mock.patch("django.core.files.storage.FileSystemStorage.delete") as delete:
+            with self.captureOnCommitCallbacks(execute=True):
+                self.client.post(f"/admin/auth/user/{self.user.pk}/delete/", {"post": "yes"})
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+        delete.assert_called_once_with("profile_photos/gizli.png")
+        self.assert_forgotten()

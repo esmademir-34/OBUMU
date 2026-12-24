@@ -48,7 +48,7 @@ class DeleteAccountView(APIView):
     puanları yeniden hesaplanır), favoriler, yorum şikâyetleri, işletme
     başvuruları ve işletme yetkileri, metin onayları. Sorun bildirimleri ve
     restoran tıklamaları kişiden ayrılır (bildirimdeki e-posta da silinir).
-    İşlem kayıtlarında kullanıcı adı "Silinmiş kullanıcı" olur (audit/privacy.py).
+    İşlem kayıtlarındaki kişisel bilgiler de silinir (audit/privacy.py).
     Yönetici hesapları buradan silinemez.
     """
 
@@ -69,12 +69,8 @@ class DeleteAccountView(APIView):
             raise ValidationError({"password": ["Şifre hatalı."]})
 
         with transaction.atomic():
-            Feedback.objects.filter(user=user).update(email="")
-            profile = get_profile(user)
-            if profile is not None and profile.profile_photo:
-                storage = profile.profile_photo.storage
-                name = profile.profile_photo.name
-                transaction.on_commit(lambda: storage.delete(name))
+            # Fotoğraf dosyaları, bildirim e-postası ve işlem kayıtları sinyallerle
+            # temizlenir (users/signals.py, reviews/signals.py, audit/privacy.py).
             Token.objects.filter(user=user).delete()
             user.delete()
 
